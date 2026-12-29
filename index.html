@@ -4,17 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CALYPEL | Gestión de Oro e Inventario</title>
-    <!-- Icono de la pestaña del navegador (Favicon) -->
     <link rel="icon" type="image/jpeg" href="logo.jpeg">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Playfair Display para toque de lujo -->
+    <link rel="apple-touch-icon" href="logo.jpeg">
+
+    <!-- Fuentes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -25,99 +24,105 @@
                         serif: ['Playfair Display', 'serif'],
                     },
                     colors: {
-                        obsidian: '#0D0D0D',
-                        charcoal: '#161616',
-                        surface: '#1E1E1E',
+                        obsidian: '#0A0A0C',
+                        charcoal: '#121216',
                         gold: {
+                            light: '#F3D78B',
                             DEFAULT: '#D4AF37',
-                            light: '#F3E5AB',
-                            dark: '#997A15',
+                            dark: '#9A7B1C',
                         }
                     }
                 }
             }
         }
     </script>
+
+    <!-- Iconos Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
     <style>
         body {
-            background-color: #0D0D0D;
-            color: #FFFFFF;
+            background-color: #0A0A0C;
+            color: #F4F4F5;
             font-family: 'Inter', sans-serif;
-            -webkit-font-smoothing: antialiased;
-        }
-        /* Scrollbar minimalista */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0D0D0D;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #333333;
-            border-radius: 3px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #D4AF37;
         }
         .gold-gradient-text {
-            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA820A 100%);
+            background: linear-gradient(135deg, #F3D78B 0%, #D4AF37 50%, #9A7B1C 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
         .gold-btn {
-            background: linear-gradient(135deg, #D4AF37 0%, #B8962E 100%);
-            color: #0D0D0D;
+            background: linear-gradient(135deg, #E5C158 0%, #D4AF37 55%, #A6831E 100%);
+            color: #0A0A0C;
             transition: all 0.2s ease;
         }
         .gold-btn:hover {
-            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 100%);
-            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+            filter: brightness(1.08);
+            transform: translateY(-1px);
         }
         .card-border {
-            border: 1px solid #262626;
-            transition: border-color 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.06);
         }
-        .card-border:hover {
-            border-color: rgba(212, 175, 55, 0.4);
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0A0A0C;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #27272A;
+            border-radius: 9999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
         }
     </style>
 </head>
-<body class="bg-obsidian text-white min-h-screen flex flex-col md:flex-row overflow-x-hidden">
+<body class="min-h-screen flex flex-col lg:flex-row overflow-x-hidden custom-scrollbar">
 
-    <!-- Header Móvil -->
-    <header class="md:hidden bg-charcoal border-b border-neutral-800 px-4 py-3 flex items-center justify-between sticky top-0 z-30">
-        <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-gold-light to-gold-dark flex items-center justify-center text-obsidian font-serif font-bold text-lg overflow-hidden">
+    <!-- ========================================= -->
+    <!-- HEADER MÓVIL                              -->
+    <!-- ========================================= -->
+    <header class="lg:hidden sticky top-0 z-40 bg-charcoal/95 backdrop-blur border-b border-neutral-800/80 px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-light via-gold to-gold-dark flex items-center justify-center text-obsidian font-serif font-bold text-lg overflow-hidden shadow">
                 <img src="logo.jpeg" alt="CALYPEL" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                 <span class="hidden w-full h-full items-center justify-center">C</span>
             </div>
             <div>
-                <h1 class="font-serif font-bold text-sm tracking-widest gold-gradient-text leading-none">CALYPEL</h1>
+                <h1 class="font-serif font-bold text-lg tracking-widest gold-gradient-text leading-none">CALYPEL</h1>
                 <p class="text-[9px] text-neutral-400 tracking-[0.2em] uppercase mt-0.5">Gestión de Oro</p>
             </div>
         </div>
-        <button id="mobile-menu-btn" class="p-2 rounded-lg text-neutral-300 hover:bg-neutral-800 focus:outline-none">
+        <button id="mobile-menu-btn" class="p-2 rounded-xl bg-obsidian border border-neutral-800 text-neutral-300 hover:text-gold">
             <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
     </header>
 
-    <!-- Overlay para Menú Móvil -->
-    <div id="sidebar-overlay" class="fixed inset-0 bg-black/70 z-40 hidden md:hidden backdrop-blur-sm"></div>
+    <!-- Backdrop Menú Móvil -->
+    <div id="sidebar-backdrop" class="hidden fixed inset-0 z-40 bg-black/70 backdrop-blur-sm lg:hidden"></div>
 
-    <!-- Sidebar de Navegación -->
-    <aside id="sidebar" class="fixed md:sticky top-0 left-0 z-50 h-screen w-64 bg-charcoal border-r border-neutral-800/80 flex flex-col justify-between transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out">
+    <!-- ========================================= -->
+    <!-- SIDEBAR                                   -->
+    <!-- ========================================= -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-charcoal border-r border-neutral-800/80 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shrink-0">
         <div>
             <!-- Logo -->
-            <div class="p-6 border-b border-neutral-800/80 flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-light via-gold to-gold-dark flex items-center justify-center text-obsidian font-serif font-bold text-xl shadow-lg shadow-gold/10 overflow-hidden">
-                    <img src="logo.jpeg" alt="CALYPEL" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <span class="hidden w-full h-full items-center justify-center">C</span>
+            <div class="p-6 border-b border-neutral-800/80 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-light via-gold to-gold-dark flex items-center justify-center text-obsidian font-serif font-bold text-xl overflow-hidden shadow-lg shadow-gold/10">
+                        <img src="logo.jpeg" alt="CALYPEL" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <span class="hidden w-full h-full items-center justify-center">C</span>
+                    </div>
+                    <div>
+                        <h1 class="font-serif font-bold text-xl tracking-widest gold-gradient-text leading-none">CALYPEL</h1>
+                        <p class="text-[10px] text-neutral-400 tracking-[0.2em] uppercase mt-1">Gestión de Oro</p>
+                    </div>
                 </div>
-                <div>
-                    <h1 class="font-serif font-bold text-lg tracking-widest gold-gradient-text leading-none">CALYPEL</h1>
-                    <p class="text-[10px] text-neutral-400 tracking-[0.22em] uppercase mt-1">Gestión de Oro</p>
-                </div>
+                <button id="close-sidebar-btn" class="lg:hidden p-1.5 rounded-lg text-neutral-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
             </div>
 
             <!-- Navegación -->
@@ -138,11 +143,25 @@
                     <i data-lucide="badge-dollar-sign" class="w-4 h-4"></i>
                     <span>Ventas</span>
                 </button>
+                <button data-tab="usuarios" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-neutral-400 hover:text-white hover:bg-neutral-800/60 transition-colors border border-transparent">
+                    <i data-lucide="users" class="w-4 h-4"></i>
+                    <span>Usuarios</span>
+                </button>
             </nav>
         </div>
 
         <!-- Estado de Conexión / Pie de Sidebar -->
-        <div class="p-4 border-t border-neutral-800/80">
+        <div class="p-4 border-t border-neutral-800/80 space-y-2.5">
+            <!-- Perfil Activo -->
+            <div class="bg-obsidian/80 border border-neutral-800 rounded-xl p-3 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <p id="active-user-name" class="text-xs font-semibold text-white truncate">Administrador</p>
+                    <p id="active-user-role" class="text-[10px] text-gold truncate">Administrador</p>
+                </div>
+                <button id="logout-btn" title="Cerrar sesión" class="p-1.5 rounded-lg text-neutral-400 hover:text-red-400 hover:bg-red-500/10 transition-colors shrink-0">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                </button>
+            </div>
             <div class="bg-obsidian/80 border border-neutral-800 rounded-xl p-3">
                 <div class="flex items-center justify-between mb-1">
                     <span class="text-[11px] text-neutral-400 font-medium">Sincronización</span>
@@ -153,158 +172,102 @@
         </div>
     </aside>
 
-    <!-- Contenido Principal -->
+    <!-- ========================================= -->
+    <!-- CONTENIDO PRINCIPAL                       -->
+    <!-- ========================================= -->
     <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 space-y-6">
-        
-        <!-- Barra Superior de Sección -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-neutral-800/80">
+        <!-- Encabezado de Sección -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-                <h2 id="page-title" class="text-2xl font-serif font-semibold text-white tracking-wide">Panel Principal</h2>
-                <p id="page-subtitle" class="text-xs sm:text-sm text-neutral-400 mt-0.5">Resumen en tiempo real de tu inventario y valuación de oro</p>
+                <h2 id="page-title" class="text-2xl sm:text-3xl font-serif font-bold text-white">Panel Principal</h2>
+                <p id="page-subtitle" class="text-xs sm:text-sm text-neutral-400 mt-1">Resumen en tiempo real de tu inventario y valuación de oro</p>
             </div>
-            <div class="flex flex-wrap items-center gap-2.5">
-                <button id="export-csv-btn" class="px-4 py-2.5 rounded-xl bg-charcoal hover:bg-neutral-800 border border-neutral-700 text-neutral-200 text-xs sm:text-sm font-medium flex items-center gap-2 transition-colors">
-                    <i data-lucide="download" class="w-4 h-4 text-gold"></i>
-                    <span>Exportar CSV</span>
-                </button>
-                <button id="open-add-modal-btn" class="gold-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-lg">
-                    <i data-lucide="plus" class="w-4 h-4"></i>
-                    <span>Nueva Pieza</span>
-                </button>
-            </div>
+            <button id="open-add-modal-btn" class="gold-btn px-5 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 shadow-lg shadow-gold/10 shrink-0">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Nueva Pieza</span>
+            </button>
         </div>
 
         <!-- ========================================= -->
-        <!-- SECCIÓN: INICIO (DASHBOARD)               -->
+        <!-- SECCIÓN: PANEL PRINCIPAL (INICIO)         -->
         <!-- ========================================= -->
         <section id="tab-inicio" class="tab-content space-y-6">
-            <!-- Tarjetas KPI -->
+            <!-- KPIs -->
             <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-                <!-- KPI 1: Valor Total del Inventario -->
-                <div class="bg-charcoal card-border rounded-2xl p-5 flex flex-col justify-between">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-medium text-neutral-400 uppercase tracking-wider">Valor Inventario</span>
-                        <div class="w-8 h-8 rounded-lg bg-gold/10 flex items-center justify-center text-gold">
+                <div class="bg-charcoal card-border rounded-2xl p-5 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-neutral-400 font-medium">Piezas en Stock</span>
+                        <div class="w-8 h-8 rounded-lg bg-gold/10 text-gold flex items-center justify-center">
+                            <i data-lucide="gem" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <p id="kpi-count" class="text-2xl font-bold text-white">0</p>
+                    <p id="kpi-weight" class="text-[11px] text-neutral-400">0.00 g netos</p>
+                </div>
+
+                <div class="bg-charcoal card-border rounded-2xl p-5 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-neutral-400 font-medium">Inversión en Stock</span>
+                        <div class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center">
                             <i data-lucide="wallet" class="w-4 h-4"></i>
                         </div>
                     </div>
-                    <div>
-                        <p id="kpi-total-value" class="text-2xl font-bold text-white tracking-tight">$0.00</p>
-                        <p class="text-[11px] text-neutral-500 mt-1">Costo en stock y reservado (USD)</p>
-                    </div>
+                    <p id="kpi-cost" class="text-2xl font-bold text-white">$0.00</p>
+                    <p class="text-[11px] text-neutral-400">Costo total de piezas activas</p>
                 </div>
 
-                <!-- KPI 2: Gramos Totales en Stock -->
-                <div class="bg-charcoal card-border rounded-2xl p-5 flex flex-col justify-between">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-medium text-neutral-400 uppercase tracking-wider">Gramos Netos</span>
-                        <div class="w-8 h-8 rounded-lg bg-gold/10 flex items-center justify-center text-gold">
-                            <i data-lucide="scale" class="w-4 h-4"></i>
-                        </div>
-                    </div>
-                    <div>
-                        <p id="kpi-total-grams" class="text-2xl font-bold text-white tracking-tight">0.00 g</p>
-                        <p class="text-[11px] text-neutral-500 mt-1">Descontando peso de piedras</p>
-                    </div>
-                </div>
-
-                <!-- KPI 3: Costo Base del Oro (24K/g) -->
-                <div class="bg-charcoal card-border rounded-2xl p-5 flex flex-col justify-between">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-medium text-neutral-400 uppercase tracking-wider">Oro Base 24K / g</span>
-                        <div class="w-8 h-8 rounded-lg bg-gold/10 flex items-center justify-center text-gold">
+                <div class="bg-charcoal card-border rounded-2xl p-5 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-neutral-400 font-medium">Valor Estimado Venta</span>
+                        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
                             <i data-lucide="trending-up" class="w-4 h-4"></i>
                         </div>
                     </div>
-                    <div class="flex items-end justify-between">
-                        <div>
-                            <p id="kpi-base-24k" class="text-2xl font-bold gold-gradient-text tracking-tight">$114.09</p>
-                            <p class="text-[11px] text-neutral-500 mt-1">Configurable por kilataje</p>
-                        </div>
-                        <button onclick="switchTab('calculadora')" class="text-[11px] text-gold hover:text-gold-light underline underline-offset-2">
-                            Editar
-                        </button>
-                    </div>
+                    <p id="kpi-sale" class="text-2xl font-bold text-emerald-400">$0.00</p>
+                    <p id="kpi-profit" class="text-[11px] text-neutral-400">Ganancia est.: $0.00</p>
                 </div>
 
-                <!-- KPI 4: Ganancia Estimada -->
-                <div class="bg-charcoal card-border rounded-2xl p-5 flex flex-col justify-between">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-medium text-neutral-400 uppercase tracking-wider">Ganancia Estimada</span>
-                        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400">
-                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                <div class="bg-charcoal card-border rounded-2xl p-5 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-neutral-400 font-medium">Ganancias Realizadas</span>
+                        <div class="w-8 h-8 rounded-lg bg-gold/10 text-gold flex items-center justify-center">
+                            <i data-lucide="badge-dollar-sign" class="w-4 h-4"></i>
                         </div>
                     </div>
-                    <div>
-                        <p id="kpi-est-profit" class="text-2xl font-bold text-emerald-400 tracking-tight">$0.00</p>
-                        <p class="text-[11px] text-neutral-500 mt-1">Proyección sobre piezas activas</p>
-                    </div>
+                    <p id="kpi-realized-profit" class="text-2xl font-bold gold-gradient-text">$0.00</p>
+                    <p id="kpi-sold-count" class="text-[11px] text-neutral-400">0 piezas vendidas</p>
                 </div>
             </div>
 
-            <!-- Configurador Rápido de Precios por Kilataje -->
-            <div class="bg-charcoal card-border rounded-2xl p-5">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                    <div>
-                        <h3 class="text-sm font-semibold text-white flex items-center gap-2">
-                            <i data-lucide="sliders" class="w-4 h-4 text-gold"></i>
-                            Tabla de Precios por Gramo (USD)
-                        </h3>
-                        <p class="text-xs text-neutral-400 mt-0.5">Actualiza el precio base 24K para recalcular automáticamente, o ajusta cada kilataje manualmente.</p>
+            <!-- Desglose por Kilataje + Tarifas -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 bg-charcoal card-border rounded-2xl overflow-hidden">
+                    <div class="p-5 border-b border-neutral-800/80 flex items-center justify-between">
+                        <h3 class="text-sm font-semibold text-white">Últimas Piezas Registradas</h3>
+                        <button onclick="switchTab('inventario')" class="text-xs text-gold hover:underline">Ver todo</button>
                     </div>
-                    <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-                        <button id="refresh-gold-prices-btn" class="text-xs px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-gold-light/20 via-gold/20 to-gold-dark/20 text-gold border border-gold/40 hover:border-gold hover:bg-gold/30 transition-all flex items-center gap-1.5 font-semibold shadow-sm shadow-gold/10 active:scale-95">
-                            <i data-lucide="refresh-cw" id="refresh-gold-icon" class="w-3.5 h-3.5"></i>
-                            <span>Actualizar precio</span>
-                        </button>
-                        <button id="auto-calc-rates-btn" class="text-xs px-3 py-1.5 rounded-lg bg-gold/10 text-gold border border-gold/30 hover:bg-gold/20 transition-colors">
-                            Recalcular según 24K
-                        </button>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs sm:text-sm">
+                            <thead class="bg-obsidian/60 text-neutral-400 uppercase text-[11px] tracking-wider border-b border-neutral-800">
+                                <tr>
+                                    <th class="px-5 py-3 font-medium">Pieza</th>
+                                    <th class="px-4 py-3 font-medium">Kilataje</th>
+                                    <th class="px-4 py-3 font-medium text-right">Peso Neto</th>
+                                    <th class="px-4 py-3 font-medium text-right">Venta Est.</th>
+                                    <th class="px-5 py-3 font-medium text-center">Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-items-tbody" class="divide-y divide-neutral-800/60"></tbody>
+                        </table>
                     </div>
                 </div>
-                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3" id="quick-rates-grid">
-                    <!-- Generado por JS -->
-                </div>
-                <div class="mt-4 pt-3 border-t border-neutral-800/80 flex flex-wrap items-center gap-2 text-[11px]">
-                    <span class="text-neutral-400 mr-1 flex items-center gap-1">
-                        <i data-lucide="external-link" class="w-3.5 h-3.5 text-gold"></i>
-                        Referencias El Salvador (exchange-rates.org):
-                    </span>
-                    <a href="https://www.exchange-rates.org/es/metales-preciosos/oro/el-salvador/24k" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-obsidian border border-neutral-800 hover:border-gold text-gold transition-colors">24K</a>
-                    <a href="https://www.exchange-rates.org/es/metales-preciosos/oro/el-salvador/22k" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-obsidian border border-neutral-800 hover:border-gold text-gold transition-colors">22K</a>
-                    <a href="https://www.exchange-rates.org/es/metales-preciosos/oro/el-salvador/18k" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-obsidian border border-neutral-800 hover:border-gold text-gold transition-colors">18K</a>
-                    <a href="https://www.exchange-rates.org/es/metales-preciosos/oro/el-salvador/14k" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-obsidian border border-neutral-800 hover:border-gold text-gold transition-colors">14K</a>
-                    <a href="https://www.exchange-rates.org/es/metales-preciosos/oro/el-salvador/10k" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-obsidian border border-neutral-800 hover:border-gold text-gold transition-colors">10K</a>
-                </div>
-            </div>
 
-            <!-- Últimas Piezas Registradas -->
-            <div class="bg-charcoal card-border rounded-2xl overflow-hidden">
-                <div class="p-5 border-b border-neutral-800/80 flex items-center justify-between">
-                    <h3 class="text-sm font-semibold text-white flex items-center gap-2">
-                        <i data-lucide="clock" class="w-4 h-4 text-gold"></i>
-                        Últimas Piezas Registradas
-                    </h3>
-                    <button onclick="switchTab('inventario')" class="text-xs text-gold hover:text-gold-light transition-colors">
-                        Ver todo →
-                    </button>
-                </div>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left text-xs sm:text-sm">
-                        <thead class="bg-obsidian/60 text-neutral-400 uppercase text-[11px] tracking-wider border-b border-neutral-800">
-                            <tr>
-                                <th class="px-5 py-3.5 font-medium">Producto</th>
-                                <th class="px-4 py-3.5 font-medium">Kilataje</th>
-                                <th class="px-4 py-3.5 font-medium text-right">Peso Neto</th>
-                                <th class="px-4 py-3.5 font-medium text-right">Costo</th>
-                                <th class="px-4 py-3.5 font-medium text-right">Venta Sug.</th>
-                                <th class="px-5 py-3.5 font-medium text-center">Estado</th>
-                            </tr>
-                        </thead>
-                        <tbody id="recent-inventory-tbody" class="divide-y divide-neutral-800/60">
-                            <!-- Llenado por JS -->
-                        </tbody>
-                    </table>
+                <div class="bg-charcoal card-border rounded-2xl p-5 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-semibold text-white">Tarifas por Gramo</h3>
+                        <button onclick="switchTab('calculadora')" class="text-xs text-gold hover:underline">Editar</button>
+                    </div>
+                    <div id="rates-summary-list" class="space-y-2.5 text-xs"></div>
                 </div>
             </div>
         </section>
@@ -313,184 +276,126 @@
         <!-- SECCIÓN: INVENTARIO                       -->
         <!-- ========================================= -->
         <section id="tab-inventario" class="tab-content hidden space-y-5">
-            <!-- Barra de Búsqueda y Filtros -->
-            <div class="bg-charcoal card-border rounded-2xl p-4 flex flex-col md:flex-row gap-3">
+            <!-- Filtros -->
+            <div class="bg-charcoal card-border rounded-2xl p-4 flex flex-col sm:flex-row gap-3">
                 <div class="relative flex-1">
                     <i data-lucide="search" class="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                    <input type="text" id="search-input" placeholder="Buscar por nombre o descripción..." class="w-full bg-obsidian border border-neutral-800 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-gold">
+                    <input type="text" id="search-input" placeholder="Buscar por nombre, categoría o kilataje..." class="w-full bg-obsidian border border-neutral-800 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-gold">
                 </div>
-                <div class="flex flex-wrap sm:flex-nowrap gap-2.5">
-                    <select id="filter-type" class="bg-obsidian border border-neutral-800 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-neutral-200 focus:outline-none focus:border-gold">
-                        <option value="ALL">Todos los Tipos</option>
-                        <option value="Joya">Joya</option>
-                        <option value="Chatarra">Chatarra</option>
-                    </select>
-                    <select id="filter-karat" class="bg-obsidian border border-neutral-800 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-neutral-200 focus:outline-none focus:border-gold">
-                        <option value="ALL">Todos los Kilatajes</option>
-                        <option value="24K">24K</option>
-                        <option value="22K">22K</option>
-                        <option value="18K">18K</option>
-                        <option value="14K">14K</option>
-                        <option value="10K">10K</option>
-                    </select>
-                    <select id="filter-status" class="bg-obsidian border border-neutral-800 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-neutral-200 focus:outline-none focus:border-gold">
-                        <option value="ALL">Todos los Estados</option>
-                        <option value="En Stock">En Stock</option>
-                        <option value="Reservado">Reservado</option>
-                    </select>
-                </div>
+                <select id="filter-type" class="bg-obsidian border border-neutral-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
+                    <option value="Todos">Todos los tipos</option>
+                    <option value="Joya">Joya</option>
+                    <option value="Chatarra">Chatarra</option>
+                </select>
+                <select id="filter-karat" class="bg-obsidian border border-neutral-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
+                    <option value="Todos">Todos los kilatajes</option>
+                    <option value="10K">10K</option>
+                    <option value="14K">14K</option>
+                    <option value="18K">18K</option>
+                    <option value="24K">24K</option>
+                </select>
             </div>
 
-            <!-- Tabla Completa de Inventario -->
+            <!-- Tabla de Inventario -->
             <div class="bg-charcoal card-border rounded-2xl overflow-hidden">
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left text-xs sm:text-sm whitespace-nowrap">
+                    <table class="w-full text-left text-xs sm:text-sm">
                         <thead class="bg-obsidian/60 text-neutral-400 uppercase text-[11px] tracking-wider border-b border-neutral-800">
                             <tr>
-                                <th class="px-4 py-3.5 font-medium">Producto</th>
-                                <th class="px-3 py-3.5 font-medium text-center">Tipo</th>
-                                <th class="px-3 py-3.5 font-medium text-center">Kilataje</th>
-                                <th class="px-3 py-3.5 font-medium text-right">Peso Bruto</th>
-                                <th class="px-3 py-3.5 font-medium text-right">Piedra</th>
-                                <th class="px-3 py-3.5 font-medium text-right">Peso Neto</th>
-                                <th class="px-3 py-3.5 font-medium text-right">Costo / g</th>
-                                <th class="px-3 py-3.5 font-medium text-right">Costo Total</th>
-                                <th class="px-3 py-3.5 font-medium text-right">Venta Sug.</th>
-                                <th class="px-3 py-3.5 font-medium text-right">Ganancia</th>
-                                <th class="px-3 py-3.5 font-medium text-center">Estado</th>
-                                <th class="px-4 py-3.5 font-medium text-right">Acciones</th>
+                                <th class="px-5 py-3.5 font-medium">Pieza</th>
+                                <th class="px-4 py-3.5 font-medium">Tipo</th>
+                                <th class="px-4 py-3.5 font-medium">Kilataje</th>
+                                <th class="px-4 py-3.5 font-medium text-right">Peso Neto</th>
+                                <th class="px-4 py-3.5 font-medium text-right">Costo</th>
+                                <th class="px-4 py-3.5 font-medium text-right">Venta Est.</th>
+                                <th class="px-4 py-3.5 font-medium text-right">Ganancia</th>
+                                <th class="px-5 py-3.5 font-medium text-center">Acciones</th>
                             </tr>
                         </thead>
-                        <tbody id="full-inventory-tbody" class="divide-y divide-neutral-800/60">
-                            <!-- Llenado por JS -->
-                        </tbody>
+                        <tbody id="inventory-tbody" class="divide-y divide-neutral-800/60"></tbody>
                     </table>
-                </div>
-                <div id="empty-inventory-msg" class="hidden p-10 text-center text-neutral-500 text-sm">
-                    No se encontraron piezas con los filtros seleccionados.
                 </div>
             </div>
         </section>
 
         <!-- ========================================= -->
-        <!-- SECCIÓN: CALCULADORA DE COSTOS            -->
+        <!-- SECCIÓN: SIMULADOR DE COMPRAS             -->
         <!-- ========================================= -->
         <section id="tab-calculadora" class="tab-content hidden space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- Configurador de Precios por Kilataje -->
-                <div class="bg-charcoal card-border rounded-2xl p-6 space-y-5">
-                    <div>
-                        <h3 class="text-base font-semibold text-white flex items-center gap-2">
-                            <i data-lucide="coins" class="w-5 h-5 text-gold"></i>
-                            Configuración de Precios por Gramo
-                        </h3>
-                        <p class="text-xs text-neutral-400 mt-1">Define el costo de compra/valuación por gramo para cada pureza. Se guarda automáticamente.</p>
-                    </div>
-                    <div class="space-y-3" id="detailed-rates-list">
-                        <!-- Llenado por JS -->
-                    </div>
-                    <div class="pt-3 border-t border-neutral-800 flex items-center justify-between">
-                        <span class="text-xs text-neutral-400">Tarifas independientes por modalidad</span>
-                        <button id="calc-save-rates-btn" class="gold-btn px-4 py-2 rounded-xl text-xs font-semibold">
-                            Guardar Tarifas
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Simulador Rápido de Valuación -->
-                <div class="bg-charcoal card-border rounded-2xl p-6 space-y-5">
+                <!-- Simulador -->
+                <div class="bg-charcoal card-border rounded-2xl p-6 space-y-4">
                     <div>
                         <h3 class="text-base font-semibold text-white flex items-center gap-2">
                             <i data-lucide="calculator" class="w-5 h-5 text-gold"></i>
-                            Simulador de Compras (Joya / Chatarra)
+                            Simulador Rápido
                         </h3>
-                        <p class="text-xs text-neutral-400 mt-1">Elige si compras como Joya (con valor de hechura) o Chatarra (solo oro fundible) y guarda directo al inventario.</p>
+                        <p class="text-xs text-neutral-400 mt-1">Calcula costo, venta y ganancia antes de comprar.</p>
                     </div>
-
-                    <!-- Selector de Tipo de Compra -->
-                    <div>
-                        <label class="block text-xs text-neutral-400 mb-2">Modalidad de Compra</label>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <button type="button" id="sim-type-joya" class="sim-type-btn py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 border border-gold bg-gold/15 text-gold transition-all">
-                                <i data-lucide="gem" class="w-4 h-4"></i>
-                                <span>Joya (Con Hechura)</span>
-                            </button>
-                            <button type="button" id="sim-type-chatarra" class="sim-type-btn py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 border border-neutral-800 bg-obsidian text-neutral-400 hover:text-white transition-all">
-                                <i data-lucide="flame" class="w-4 h-4"></i>
-                                <span>Chatarra (Fundible)</span>
-                            </button>
-                        </div>
-                        <input type="hidden" id="sim-type" value="Joya">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs text-neutral-400 mb-1.5">Nombre / Descripción para guardar</label>
-                        <input type="text" id="sim-name" placeholder="Ej. Anillo 18k o Lote oro roto..." class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3 py-2 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-gold">
-                    </div>
-                    
-                    <div class="grid grid-cols-2 gap-4">
+                    <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs text-neutral-400 mb-1.5">Kilataje</label>
-                            <select id="sim-karat" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
-                                <option value="24K">24K (99.9%)</option>
-                                <option value="22K">22K (91.7%)</option>
-                                <option value="18K" selected>18K (75.0%)</option>
-                                <option value="14K">14K (58.3%)</option>
-                                <option value="10K">10K (41.7%)</option>
+                            <label class="block text-xs text-neutral-400 mb-1.5">Tipo</label>
+                            <select id="sim-type" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
+                                <option value="Joya">Joya</option>
+                                <option value="Chatarra">Chatarra</option>
                             </select>
                         </div>
                         <div>
-                            <label id="sim-margin-label" class="block text-xs text-neutral-400 mb-1.5">Precio de Venta (USD/g)</label>
-                            <input type="number" id="sim-margin" value="79.69" min="0" step="0.01" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
+                            <label class="block text-xs text-neutral-400 mb-1.5">Kilataje</label>
+                            <select id="sim-karat" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
+                                <option value="10K">10K</option>
+                                <option value="14K" selected>14K</option>
+                                <option value="18K">18K</option>
+                                <option value="24K">24K</option>
+                            </select>
                         </div>
                         <div>
                             <label class="block text-xs text-neutral-400 mb-1.5">Peso Bruto (g)</label>
-                            <input type="number" id="sim-gross" value="10.00" min="0" step="0.01" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
+                            <input type="number" id="sim-gross" step="0.01" value="10" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
                         </div>
                         <div>
-                            <label class="block text-xs text-neutral-400 mb-1.5">Deducción Piedra (g)</label>
-                            <input type="number" id="sim-stone" value="0.00" min="0" step="0.01" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
+                            <label class="block text-xs text-neutral-400 mb-1.5">Peso Piedra (g)</label>
+                            <input type="number" id="sim-stone" step="0.01" value="0" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-neutral-400 mb-1.5">Costo por Gramo ($)</label>
+                            <input type="number" id="sim-cost-gram" step="0.01" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
+                        </div>
+                        <div>
+                            <label id="sim-sale-label" class="block text-xs text-neutral-400 mb-1.5">Precio de Venta ($/g)</label>
+                            <input type="number" id="sim-sale-gram" step="0.01" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
                         </div>
                     </div>
-
-                    <div class="bg-obsidian border border-neutral-800 rounded-xl p-4 space-y-2.5 mt-2">
-                        <div class="flex justify-between text-xs">
-                            <span class="text-neutral-400">Modalidad Seleccionada:</span>
-                            <span id="sim-res-mode" class="font-semibold text-gold">Joya</span>
-                        </div>
-                        <div class="flex justify-between text-xs">
-                            <span class="text-neutral-400">Peso Neto en Oro:</span>
-                            <span id="sim-res-net" class="font-semibold text-white">10.00 g</span>
-                        </div>
-                        <div class="flex justify-between text-xs">
-                            <span class="text-neutral-400">Costo Base / g:</span>
-                            <span id="sim-res-rate" class="font-semibold text-neutral-300">$0.00</span>
-                        </div>
-                        <div class="flex justify-between text-sm pt-2 border-t border-neutral-800">
-                            <span class="text-neutral-300">Costo Sugerido Compra:</span>
-                            <span id="sim-res-cost" class="font-bold text-white">$0.00</span>
-                        </div>
-                        <div class="flex justify-between text-sm">
-                            <span class="text-neutral-300">Valor Reventa (Solo Oro):</span>
-                            <span id="sim-res-sale" class="font-bold gold-gradient-text">$0.00</span>
-                        </div>
-                        <div class="flex justify-between text-sm">
-                            <span class="text-neutral-300">Valor Reventa (Peso Total):</span>
-                            <span id="sim-res-sale-gross" class="font-bold text-gold-light">$0.00</span>
-                        </div>
-                        <div class="flex justify-between text-xs">
-                            <span class="text-neutral-400">Ganancia Proyectada:</span>
-                            <span id="sim-res-profit" class="font-semibold text-emerald-400">+$0.00 — +$0.00</span>
-                        </div>
-                        <div class="flex justify-between text-[11px] text-neutral-500">
-                            <span>Sin piedras (Solo Oro) / Con piedras (Total)</span>
-                        </div>
+                    <div class="bg-obsidian/80 border border-neutral-800 rounded-xl p-4 space-y-2 text-xs">
+                        <div class="flex justify-between"><span class="text-neutral-400">Peso Neto (Oro):</span><span id="sim-net" class="font-semibold text-white">0.00 g</span></div>
+                        <div class="flex justify-between"><span class="text-neutral-400">Costo Total:</span><span id="sim-total-cost" class="font-semibold text-white">$0.00</span></div>
+                        <div class="flex justify-between"><span class="text-neutral-400">Venta (Solo Oro):</span><span id="sim-total-sale" class="font-semibold text-emerald-400">$0.00</span></div>
+                        <div class="flex justify-between"><span class="text-neutral-400">Venta (Peso Total):</span><span id="sim-total-gross-sale" class="font-semibold text-gold">$0.00</span></div>
+                        <div class="border-t border-neutral-800 pt-2 flex justify-between text-sm"><span class="text-neutral-300 font-medium">Ganancia Estimada:</span><span id="sim-total-profit" class="font-bold gold-gradient-text">$0.00</span></div>
                     </div>
+                </div>
 
-                    <button type="button" id="sim-save-to-inv-btn" class="w-full gold-btn py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 shadow-lg">
-                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
-                        <span>Guardar Simulación al Inventario</span>
-                    </button>
+                <!-- Configuración de Tarifas -->
+                <div class="bg-charcoal card-border rounded-2xl p-6 space-y-4">
+                    <div>
+                        <h3 class="text-base font-semibold text-white flex items-center gap-2">
+                            <i data-lucide="settings-2" class="w-5 h-5 text-gold"></i>
+                            Tarifas Base por Gramo (USD)
+                        </h3>
+                        <p class="text-xs text-neutral-400 mt-1">Se sincronizan en la nube y se aplican automáticamente.</p>
+                    </div>
+                    <form id="rates-form" class="space-y-3 text-xs">
+                        <div class="grid grid-cols-4 gap-2 text-neutral-400 font-medium px-1">
+                            <span>Kilataje</span>
+                            <span>Compra $/g</span>
+                            <span>Venta Joya</span>
+                            <span>Venta Chatarra</span>
+                        </div>
+                        <div id="rates-inputs-container" class="space-y-2.5"></div>
+                        <button type="submit" class="w-full gold-btn py-2.5 rounded-xl text-sm font-semibold mt-3">
+                            Guardar Tarifas
+                        </button>
+                    </form>
                 </div>
             </div>
         </section>
@@ -501,23 +406,20 @@
         <section id="tab-ventas" class="tab-content hidden space-y-6">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div class="bg-charcoal card-border rounded-2xl p-5">
-                    <span class="text-xs text-neutral-400 uppercase tracking-wider">Total Vendido</span>
-                    <p id="sales-total-rev" class="text-2xl font-bold gold-gradient-text mt-2">$0.00</p>
+                    <p class="text-xs text-neutral-400">Total Vendido</p>
+                    <p id="sales-total-revenue" class="text-2xl font-bold text-white mt-1">$0.00</p>
                 </div>
                 <div class="bg-charcoal card-border rounded-2xl p-5">
-                    <span class="text-xs text-neutral-400 uppercase tracking-wider">Ganancia Realizada</span>
-                    <p id="sales-total-profit" class="text-2xl font-bold text-emerald-400 mt-2">$0.00</p>
+                    <p class="text-xs text-neutral-400">Costo de lo Vendido</p>
+                    <p id="sales-total-cost" class="text-2xl font-bold text-neutral-300 mt-1">$0.00</p>
                 </div>
                 <div class="bg-charcoal card-border rounded-2xl p-5">
-                    <span class="text-xs text-neutral-400 uppercase tracking-wider">Piezas Vendidas</span>
-                    <p id="sales-total-count" class="text-2xl font-bold text-white mt-2">0</p>
+                    <p class="text-xs text-neutral-400">Ganancia Total</p>
+                    <p id="sales-total-profit" class="text-2xl font-bold gold-gradient-text mt-1">$0.00</p>
                 </div>
             </div>
 
             <div class="bg-charcoal card-border rounded-2xl overflow-hidden">
-                <div class="p-5 border-b border-neutral-800/80">
-                    <h3 class="text-sm font-semibold text-white">Historial de Piezas Vendidas</h3>
-                </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs sm:text-sm">
                         <thead class="bg-obsidian/60 text-neutral-400 uppercase text-[11px] tracking-wider border-b border-neutral-800">
@@ -531,57 +433,149 @@
                                 <th class="px-5 py-3.5 font-medium text-center">Acción</th>
                             </tr>
                         </thead>
-                        <tbody id="sales-history-tbody" class="divide-y divide-neutral-800/60">
-                            <!-- Llenado por JS -->
-                        </tbody>
+                        <tbody id="sales-history-tbody" class="divide-y divide-neutral-800/60"></tbody>
                     </table>
                 </div>
             </div>
         </section>
 
+        <!-- ========================================= -->
+        <!-- SECCIÓN: USUARIOS                         -->
+        <!-- ========================================= -->
+        <section id="tab-usuarios" class="tab-content hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="bg-charcoal card-border rounded-2xl p-6 space-y-4">
+                    <div>
+                        <h3 class="text-base font-semibold text-white flex items-center gap-2">
+                            <i data-lucide="user-plus" class="w-5 h-5 text-gold"></i>
+                            Nuevo Usuario
+                        </h3>
+                        <p class="text-xs text-neutral-400 mt-1">Crea cuentas para tu equipo con acceso personalizado.</p>
+                    </div>
+                    <form id="user-form" class="space-y-3.5">
+                        <div>
+                            <label class="block text-xs text-neutral-400 mb-1.5">Nombre Completo *</label>
+                            <input type="text" id="new-user-name" required placeholder="Ej. Carlos Pérez" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-gold">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-neutral-400 mb-1.5">Usuario (para iniciar sesión) *</label>
+                            <input type="text" id="new-user-username" required placeholder="Ej. carlos" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-gold">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-neutral-400 mb-1.5">PIN / Contraseña *</label>
+                            <input type="password" id="new-user-pass" required placeholder="Mínimo 4 caracteres" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-gold">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-neutral-400 mb-1.5">Rol *</label>
+                            <select id="new-user-role" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
+                                <option value="Administrador">Administrador</option>
+                                <option value="Vendedor">Vendedor</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full gold-btn py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 mt-2">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            <span>Agregar Usuario</span>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="lg:col-span-2 bg-charcoal card-border rounded-2xl overflow-hidden">
+                    <div class="p-5 border-b border-neutral-800/80 flex items-center justify-between">
+                        <h3 class="text-sm font-semibold text-white flex items-center gap-2">
+                            <i data-lucide="users" class="w-4 h-4 text-gold"></i>
+                            Usuarios Registrados
+                        </h3>
+                        <span id="users-count-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-gold/10 text-gold border border-gold/20 font-medium">1 usuario</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs sm:text-sm">
+                            <thead class="bg-obsidian/60 text-neutral-400 uppercase text-[11px] tracking-wider border-b border-neutral-800">
+                                <tr>
+                                    <th class="px-5 py-3.5 font-medium">Nombre</th>
+                                    <th class="px-4 py-3.5 font-medium">Usuario</th>
+                                    <th class="px-4 py-3.5 font-medium text-center">Rol</th>
+                                    <th class="px-5 py-3.5 font-medium text-right">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-list-tbody" class="divide-y divide-neutral-800/60"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
+
+    <!-- ========================================= -->
+    <!-- PANTALLA DE INICIO DE SESIÓN              -->
+    <!-- ========================================= -->
+    <div id="login-overlay" class="fixed inset-0 z-[100] bg-obsidian flex items-center justify-center p-4">
+        <div class="bg-charcoal border border-neutral-800 rounded-2xl w-full max-w-sm p-7 space-y-6 shadow-2xl">
+            <div class="flex flex-col items-center text-center gap-3">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold-light via-gold to-gold-dark flex items-center justify-center text-obsidian font-serif font-bold text-3xl shadow-lg shadow-gold/10 overflow-hidden">
+                    <img src="logo.jpeg" alt="CALYPEL" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span class="hidden w-full h-full items-center justify-center">C</span>
+                </div>
+                <div>
+                    <h2 class="font-serif font-bold text-2xl tracking-widest gold-gradient-text leading-none">CALYPEL</h2>
+                    <p class="text-[11px] text-neutral-400 tracking-[0.22em] uppercase mt-1.5">Acceso al Sistema</p>
+                </div>
+            </div>
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs text-neutral-400 mb-1.5">Usuario</label>
+                    <input type="text" id="login-username" required autocomplete="username" placeholder="Ej. admin" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-gold">
+                </div>
+                <div>
+                    <label class="block text-xs text-neutral-400 mb-1.5">Contraseña / PIN</label>
+                    <input type="password" id="login-password" required autocomplete="current-password" placeholder="••••" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-gold">
+                </div>
+                <p id="login-error" class="hidden text-xs text-red-400 text-center">Usuario o contraseña incorrectos.</p>
+                <button type="submit" class="w-full gold-btn py-3 rounded-xl text-sm font-semibold shadow-lg">Ingresar</button>
+            </form>
+            <p class="text-[11px] text-neutral-500 text-center">Acceso inicial: <span class="text-gold font-semibold">admin</span> / <span class="text-gold font-semibold">1234</span></p>
+        </div>
+    </div>
 
     <!-- ========================================= -->
     <!-- MODAL: AGREGAR / EDITAR PIEZA             -->
     <!-- ========================================= -->
-    <div id="item-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="bg-charcoal border border-neutral-800 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-            <div class="px-6 py-4 border-b border-neutral-800 flex items-center justify-between">
-                <h3 id="modal-title" class="font-serif text-lg font-semibold gold-gradient-text">Registrar Nueva Pieza</h3>
-                <button id="close-modal-btn" class="text-neutral-400 hover:text-white p-1 rounded-lg hover:bg-neutral-800">
+    <div id="item-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-charcoal border border-neutral-800 rounded-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto custom-scrollbar shadow-2xl">
+            <div class="p-5 border-b border-neutral-800 flex items-center justify-between sticky top-0 bg-charcoal z-10">
+                <h3 id="modal-title" class="text-lg font-serif font-bold text-white">Registrar Nueva Pieza</h3>
+                <button id="close-modal-btn" class="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
-            
-            <form id="item-form" class="p-6 space-y-4">
-                <input type="hidden" id="edit-item-id">
+            <form id="item-form" class="p-5 space-y-4">
+                <input type="hidden" id="item-id">
+
                 <div>
                     <label class="block text-xs text-neutral-400 mb-1.5">Nombre / Descripción *</label>
-                    <input type="text" id="item-name" required placeholder="Ej. Cadena Cubana 60cm o Lote Oro" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-gold">
+                    <input type="text" id="item-name" required placeholder="Ej. Cadena cubana 14K" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-gold">
                 </div>
+
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs text-neutral-400 mb-1.5">Tipo *</label>
-                        <select id="item-type" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
+                        <select id="item-type" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
                             <option value="Joya">Joya</option>
                             <option value="Chatarra">Chatarra</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-xs text-neutral-400 mb-1.5">Kilataje *</label>
-                        <select id="item-karat" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
-                            <option value="24K">24K</option>
-                            <option value="22K">22K</option>
-                            <option value="18K" selected>18K</option>
-                            <option value="14K">14K</option>
+                        <select id="item-karat" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
                             <option value="10K">10K</option>
+                            <option value="14K" selected>14K</option>
+                            <option value="18K">18K</option>
+                            <option value="24K">24K</option>
                         </select>
                     </div>
                 </div>
 
-                <!-- Submenú dinámico: Categoría de Joya -->
-                <div id="item-category-wrapper">
-                    <label class="block text-xs text-neutral-400 mb-1.5">Categoría de Joya</label>
+                <div id="category-wrapper">
+                    <label class="block text-xs text-neutral-400 mb-1.5">Categoría de Joya *</label>
                     <select id="item-category" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
                         <option value="Anillo">Anillo</option>
                         <option value="Cadena">Cadena</option>
@@ -591,1203 +585,636 @@
                     </select>
                 </div>
 
-                <div class="grid grid-cols-2 gap-4">
+                <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs text-neutral-400 mb-1.5">Peso Bruto (g) *</label>
-                        <input type="number" id="item-gross" required min="0" step="0.01" placeholder="0.00" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
+                        <input type="number" id="item-gross" step="0.01" min="0" required placeholder="0.00" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
                     </div>
                     <div>
-                        <label class="block text-xs text-neutral-400 mb-1.5">Deducción Piedra (g)</label>
-                        <input type="number" id="item-stone" value="0.00" min="0" step="0.01" placeholder="0.00" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
+                        <label class="block text-xs text-neutral-400 mb-1.5">Peso Piedra (g)</label>
+                        <input type="number" id="item-stone" step="0.01" min="0" value="0" placeholder="0.00" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-4">
+                <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs text-neutral-400 mb-1.5">Costo por Gramo (USD)</label>
-                        <input type="number" id="item-cost-per-g" required min="0" step="0.01" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
+                        <label class="block text-xs text-neutral-400 mb-1.5">Costo por Gramo ($)</label>
+                        <input type="number" id="item-cost-gram" step="0.01" min="0" required class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
                     </div>
                     <div>
-                        <label id="item-sale-per-g-label" class="block text-xs text-neutral-400 mb-1.5">Precio de Venta (USD/g)</label>
-                        <input type="number" id="item-sale-per-g" required min="0" step="0.01" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
+                        <label id="item-sale-label" class="block text-xs text-neutral-400 mb-1.5">Precio de Venta (USD/g)</label>
+                        <input type="number" id="item-sale-gram" step="0.01" min="0" required class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
                     </div>
                 </div>
 
-                <!-- Resumen de Cálculo en Vivo (igual al Simulador) -->
-                <div class="bg-obsidian/90 border border-neutral-800 rounded-xl p-4 space-y-2 text-xs">
-                    <div class="flex justify-between">
-                        <span class="text-neutral-400">Peso Neto en Oro:</span>
-                        <span id="preview-net" class="font-semibold text-white">0.00 g</span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="text-neutral-400">Costo Total Compra:</span>
-                        <span id="preview-cost" class="font-semibold text-white">$0.00</span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="text-neutral-400">Venta (Solo Oro):</span>
-                        <span id="preview-sale" class="font-semibold gold-gradient-text">$0.00</span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="text-neutral-400">Venta (Peso Total):</span>
-                        <span id="preview-sale-gross" class="font-semibold text-gold-light">$0.00</span>
-                    </div>
-                    <div class="flex justify-between pt-2 border-t border-neutral-800">
-                        <span class="text-neutral-400">Ganancia Proyectada:</span>
-                        <span id="preview-profit" class="font-semibold text-emerald-400">$0.00</span>
-                    </div>
+                <!-- Vista Previa en Vivo -->
+                <div class="bg-obsidian/80 border border-neutral-800 rounded-xl p-4 space-y-1.5 text-xs">
+                    <div class="flex justify-between"><span class="text-neutral-400">Peso Neto (Oro):</span><span id="preview-net" class="font-semibold text-white">0.00 g</span></div>
+                    <div class="flex justify-between"><span class="text-neutral-400">Costo Total:</span><span id="preview-cost" class="font-semibold text-white">$0.00</span></div>
+                    <div class="flex justify-between"><span class="text-neutral-400">Venta (Solo Oro):</span><span id="preview-sale" class="font-semibold text-emerald-400">$0.00</span></div>
+                    <div class="flex justify-between"><span class="text-neutral-400">Venta (Peso Total):</span><span id="preview-gross-sale" class="font-semibold text-gold">$0.00</span></div>
+                    <div class="border-t border-neutral-800 pt-1.5 flex justify-between text-sm"><span class="text-neutral-300 font-medium">Ganancia Estimada:</span><span id="preview-profit" class="font-bold gold-gradient-text">$0.00</span></div>
                 </div>
 
-                <div class="flex justify-end gap-3 pt-2">
-                    <button type="button" id="cancel-modal-btn" class="px-4 py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-sm font-medium transition-colors">
-                        Cancelar
-                    </button>
-                    <button type="submit" class="gold-btn px-5 py-2.5 rounded-xl text-sm font-semibold">
-                        Guardar Pieza
-                    </button>
+                <div class="flex gap-3 pt-2">
+                    <button type="button" id="cancel-modal-btn" class="flex-1 py-2.5 rounded-xl text-sm font-medium bg-neutral-800 hover:bg-neutral-700 text-white transition-colors">Cancelar</button>
+                    <button type="submit" class="flex-1 gold-btn py-2.5 rounded-xl text-sm font-semibold">Guardar Pieza</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- ========================================= -->
-    <!-- MODAL DE CONFIRMACIÓN (ELIMINAR)          -->
+    <!-- TOAST DE NOTIFICACIONES                   -->
     <!-- ========================================= -->
-    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="bg-charcoal border border-neutral-800 rounded-2xl w-full max-w-sm p-6 text-center space-y-4 shadow-2xl">
-            <div class="w-12 h-12 rounded-full bg-red-500/10 text-red-400 flex items-center justify-center mx-auto">
-                <i data-lucide="trash-2" class="w-6 h-6"></i>
-            </div>
-            <div>
-                <h3 class="text-base font-semibold text-white">¿Eliminar esta pieza?</h3>
-                <p class="text-xs text-neutral-400 mt-1">Esta acción no se puede deshacer y el registro se borrará del inventario.</p>
-            </div>
-            <div class="flex gap-3 pt-2">
-                <button id="confirm-cancel-btn" class="flex-1 py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-sm text-neutral-200 transition-colors">Cancelar</button>
-                <button id="confirm-delete-btn" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-sm text-white font-semibold transition-colors">Eliminar</button>
-            </div>
-        </div>
+    <div id="toast" class="fixed bottom-5 right-5 z-[110] hidden bg-charcoal border border-gold/40 text-white px-4 py-3 rounded-xl shadow-2xl text-xs font-medium flex items-center gap-2">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-gold"></i>
+        <span id="toast-text">Listo</span>
     </div>
 
-    <!-- Toast de Notificaciones -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-charcoal border border-gold/40 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-sm">
-            <i data-lucide="check-circle-2" class="w-4 h-4 text-gold"></i>
-            <span id="toast-msg">Operación realizada</span>
-        </div>
-    </div>
-
-    <!-- Lógica de la Aplicación con Firebase Firestore -->
+    <!-- ========================================= -->
+    <!-- SCRIPT PRINCIPAL + FIREBASE               -->
+    <!-- ========================================= -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // ==========================================
-        // ESTADO GLOBAL Y CONFIGURACIÓN
-        // ==========================================
-        const KARATS = ['24K', '22K', '18K', '14K', '10K'];
-        const PURITY_FACTORS = { '24K': 1.0, '22K': 0.9167, '18K': 0.75, '14K': 0.5833, '10K': 0.4167 };
-
-        let rates = {
-            '24K': 114.09,
-            '22K': 104.59,
-            '18K': 85.57,
-            '14K': 66.55,
-            '10K': 47.54
+        const firebaseConfig = {
+            apiKey: "AIzaSyCpAPK1hVf1kHnOLfpk98lUQzN5dImkD_0",
+            authDomain: "calypel.firebaseapp.com",
+            projectId: "calypel",
+            storageBucket: "calypel.firebasestorage.app",
+            messagingSenderId: "914341031875",
+            appId: "1:914341031875:web:fb9b7d071e09eea9e0d776"
         };
 
-        let scrapRates = {
-            '24K': 96.98,
-            '22K': 88.90,
-            '18K': 72.73,
-            '14K': 56.57,
-            '10K': 40.41
+        const DEFAULT_RATES = {
+            '10K': { buy: 30, jewelrySale: 48, scrapSale: 36 },
+            '14K': { buy: 42, jewelrySale: 65, scrapSale: 50 },
+            '18K': { buy: 55, jewelrySale: 85, scrapSale: 64 },
+            '24K': { buy: 75, jewelrySale: 110, scrapSale: 88 }
         };
 
-        let saleRates = {
-            '24K': 142.61,
-            '22K': 130.74,
-            '18K': 106.96,
-            '14K': 83.19,
-            '10K': 59.43
-        };
-
-        let scrapSaleRates = {
-            '24K': 111.52,
-            '22K': 102.24,
-            '18K': 83.64,
-            '14K': 65.05,
-            '10K': 46.47
-        };
-
-        let inventory = [];
-        let itemToDeleteId = null;
-
-        // Variables Firebase
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'calypel-gestion-oro';
-        let db = null;
-        let auth = null;
-        let currentUser = null;
-        let useCloud = false;
-
-        // Datos de demostración iniciales si la base de datos está vacía
-        const sampleItems = [
-            {
-                id: 'demo-1',
-                name: 'Cadena Cubana 60cm',
-                type: 'Joya',
-                karat: '18K',
-                grossWeight: 18.50,
-                stoneWeight: 0,
-                costPerGram: 63.75,
-                marginPercent: 25,
-                status: 'En Stock',
-                createdAt: Date.now() - 86400000 * 3
-            },
-            {
-                id: 'demo-2',
-                name: 'Anillo Solitario Diamante',
-                type: 'Joya',
-                karat: '14K',
-                grossWeight: 5.20,
-                stoneWeight: 0.40,
-                costPerGram: 49.58,
-                marginPercent: 30,
-                status: 'En Stock',
-                createdAt: Date.now() - 86400000 * 2
-            },
-            {
-                id: 'demo-3',
-                name: 'Lote Cadenas Rotas',
-                type: 'Chatarra',
-                karat: '18K',
-                grossWeight: 12.10,
-                stoneWeight: 0,
-                costPerGram: 54.19,
-                marginPercent: 18,
-                status: 'Reservado',
-                createdAt: Date.now() - 86400000
-            },
-            {
-                id: 'demo-4',
-                name: 'Aretes Argolla Lisa',
-                type: 'Joya',
-                karat: '10K',
-                grossWeight: 3.40,
-                stoneWeight: 0,
-                costPerGram: 35.42,
-                marginPercent: 35,
-                status: 'Vendido',
-                createdAt: Date.now() - 43200000
-            }
+        const DEFAULT_USERS = [
+            { id: 'user-admin', name: 'Administrador', username: 'admin', pass: '1234', role: 'Administrador', createdAt: Date.now() },
+            { id: 'user-ivan', name: 'Iván', username: 'ivan.admin', pass: 'p3loncill0$$$', role: 'Administrador', createdAt: Date.now() + 1 },
+            { id: 'user-humberto', name: 'Humberto', username: 'humberto.admin', pass: 'p3loncill0$$$', role: 'Administrador', createdAt: Date.now() + 2 }
         ];
 
-        // ==========================================
-        // UTILIDADES Y CÁLCULOS
-        // ==========================================
-        const fmtMoney = (val) => '$' + (Number(val) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        const fmtGrams = (val) => (Number(val) || 0).toFixed(2) + ' g';
+        const LOCAL_KEYS = {
+            inventory: 'calypel_inventory_v1',
+            rates: 'calypel_rates_v1',
+            users: 'calypel_users_v1',
+            session: 'calypel_session_v1'
+        };
 
-        function calcItemMetrics(item) {
-            const netWeight = Math.max(0, (Number(item.grossWeight) || 0) - (Number(item.stoneWeight) || 0));
-            const costPerGram = Number(item.costPerGram) || 0;
-            const totalCost = netWeight * costPerGram;
-            const margin = Number(item.marginPercent) || 0;
-            const salePrice = totalCost * (1 + margin / 100);
-            const profit = salePrice - totalCost;
-            return { netWeight, totalCost, salePrice, profit };
-        }
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'calypel-gestion-oro';
+        let db = null, auth = null, currentUser = null, useCloud = false;
+        let rates = JSON.parse(JSON.stringify(DEFAULT_RATES));
+        let inventory = [];
+        let appUsers = [...DEFAULT_USERS];
+        let activeSessionUser = null;
+
+        const fmtUSD = (v) => '$' + (Number(v) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const fmtG = (v) => (Number(v) || 0).toFixed(2) + ' g';
 
         function showToast(msg) {
             const toast = document.getElementById('toast');
-            document.getElementById('toast-msg').textContent = msg;
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 2600);
+            document.getElementById('toast-text').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
         }
 
         function setSyncStatus(connected, text) {
             const dot = document.getElementById('sync-status-dot');
             const label = document.getElementById('sync-status-text');
-            dot.className = `w-2 h-2 rounded-full ${connected ? 'bg-emerald-500' : 'bg-gold'}`;
+            if (!dot || !label) return;
+            dot.className = `w-2 h-2 rounded-full ${connected ? 'bg-emerald-400' : 'bg-yellow-500 animate-pulse'}`;
             label.textContent = text;
         }
 
-        // ==========================================
-        // INICIALIZACIÓN FIREBASE
-        // ==========================================
-        const LOCAL_KEYS = {
-            inventory: 'calypel_inventory_v1',
-            rates: 'calypel_rates_v1'
-        };
-
         function loadFromLocal() {
             try {
-                const savedRates = localStorage.getItem(LOCAL_KEYS.rates);
-                if (savedRates) {
-                    const data = JSON.parse(savedRates);
-                    if (data.joya) rates = { ...rates, ...data.joya };
-                    if (data.chatarra) scrapRates = { ...scrapRates, ...data.chatarra };
-                    if (data.ventaJoya) saleRates = { ...saleRates, ...data.ventaJoya };
-                    if (data.ventaChatarra) scrapSaleRates = { ...scrapSaleRates, ...data.ventaChatarra };
-                }
-                const savedInv = localStorage.getItem(LOCAL_KEYS.inventory);
-                if (savedInv) {
-                    inventory = JSON.parse(savedInv);
-                } else {
-                    inventory = [...sampleItems];
-                    saveToLocalInventory();
-                }
-            } catch (err) {
-                console.warn('Error leyendo datos locales:', err);
-                inventory = [...sampleItems];
-            }
+                const r = localStorage.getItem(LOCAL_KEYS.rates);
+                if (r) rates = { ...DEFAULT_RATES, ...JSON.parse(r) };
+                const inv = localStorage.getItem(LOCAL_KEYS.inventory);
+                if (inv) inventory = JSON.parse(inv);
+            } catch (e) {}
         }
-
-        function saveToLocalRates() {
+        function saveToLocalInventory() { try { localStorage.setItem(LOCAL_KEYS.inventory, JSON.stringify(inventory)); } catch (e) {} }
+        function saveToLocalRates() { try { localStorage.setItem(LOCAL_KEYS.rates, JSON.stringify(rates)); } catch (e) {} }
+        function loadUsersLocal() {
             try {
-                localStorage.setItem(LOCAL_KEYS.rates, JSON.stringify({
-                    joya: rates,
-                    chatarra: scrapRates,
-                    ventaJoya: saleRates,
-                    ventaChatarra: scrapSaleRates
-                }));
-            } catch (err) {
-                console.warn('Error guardando tarifas locales:', err);
-            }
+                const saved = localStorage.getItem(LOCAL_KEYS.users);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        appUsers = parsed;
+                    }
+                }
+                // Asegurar que los usuarios por defecto existan
+                DEFAULT_USERS.forEach(def => {
+                    if (!appUsers.some(u => u.username.toLowerCase() === def.username.toLowerCase())) {
+                        appUsers.push(def);
+                    }
+                });
+                const sess = localStorage.getItem(LOCAL_KEYS.session);
+                if (sess) {
+                    const parsedSess = JSON.parse(sess);
+                    activeSessionUser = appUsers.find(u => u.id === parsedSess.id || u.username === parsedSess.username) || null;
+                }
+            } catch (e) {}
         }
-
-        function saveToLocalInventory() {
-            try {
-                localStorage.setItem(LOCAL_KEYS.inventory, JSON.stringify(inventory));
-            } catch (err) {
-                console.warn('Error guardando inventario local:', err);
-            }
-        }
+        function saveUsersLocal() { try { localStorage.setItem(LOCAL_KEYS.users, JSON.stringify(appUsers)); } catch (e) {} }
 
         async function initFirebase() {
             try {
-                // Configuración real de tu proyecto Firebase (CALYPEL)
-                const defaultFirebaseConfig = {
-                    apiKey: "AIzaSyCpAPK1hVf1kHnOLfpk98lUQzN5dImkD_0",
-                    authDomain: "calypel.firebaseapp.com",
-                    projectId: "calypel",
-                    storageBucket: "calypel.firebasestorage.app",
-                    messagingSenderId: "914341031875",
-                    appId: "1:914341031875:web:fb9b7d071e09eea9e0d776"
-                };
-
-                const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
-                    ? JSON.parse(__firebase_config)
-                    : defaultFirebaseConfig;
-
                 const app = initializeApp(firebaseConfig);
                 auth = getAuth(app);
                 db = getFirestore(app);
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-
-                currentUser = auth.currentUser;
-                if (!currentUser) return;
-
+                const cred = await signInAnonymously(auth);
+                currentUser = cred.user;
                 useCloud = true;
                 setSyncStatus(true, 'Guardado en la nube activo');
 
-                // Escuchar tarifas en ruta pública compartida de tu proyecto
-                const ratesDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'rates');
-                onSnapshot(ratesDocRef, (snap) => {
+                onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'settings_rates'), (snap) => {
                     if (snap.exists()) {
-                        const data = snap.data();
-                        if (data.joya) {
-                            rates = { ...rates, ...data.joya };
-                        } else {
-                            KARATS.forEach(k => {
-                                if (data[k] !== undefined) rates[k] = Number(data[k]);
-                            });
-                        }
-                        if (data.chatarra) {
-                            scrapRates = { ...scrapRates, ...data.chatarra };
-                        }
-                        if (data.ventaJoya) {
-                            saleRates = { ...saleRates, ...data.ventaJoya };
-                        }
-                        if (data.ventaChatarra) {
-                            scrapSaleRates = { ...scrapSaleRates, ...data.ventaChatarra };
-                        }
+                        rates = { ...DEFAULT_RATES, ...snap.data() };
                         saveToLocalRates();
                         renderRates();
-                        renderAll();
-                    } else {
-                        setDoc(ratesDocRef, { joya: rates, chatarra: scrapRates, ventaJoya: saleRates, ventaChatarra: scrapSaleRates }).catch((err) => {
-                            console.error('Error inicializando tarifas:', err);
-                        });
+                        syncSimRates();
                     }
-                }, (err) => {
-                    console.error('Error escuchando tarifas:', err);
-                    setSyncStatus(false, 'Error de permisos en la nube');
-                });
+                }, () => setSyncStatus(false, 'Error leyendo tarifas'));
 
-                // Escuchar inventario en ruta pública compartida de tu proyecto
-                const itemsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'inventory');
-                onSnapshot(itemsColRef, (snapshot) => {
-                    if (snapshot.empty) {
-                        inventory = [];
-                    } else {
-                        inventory = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-                        inventory.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    }
+                onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'inventory'), (snapshot) => {
+                    inventory = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                    inventory.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
                     saveToLocalInventory();
                     renderAll();
-                }, (err) => {
-                    console.error('Error escuchando inventario:', err);
-                    setSyncStatus(false, 'Error de permisos en la nube');
-                });
+                }, () => setSyncStatus(false, 'Error de permisos en Firestore'));
 
+                onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'users'), (snapshot) => {
+                    if (!snapshot.empty) {
+                        appUsers = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                        appUsers.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+                        DEFAULT_USERS.forEach(def => {
+                            if (!appUsers.some(u => u.username.toLowerCase() === def.username.toLowerCase())) {
+                                appUsers.push(def);
+                                setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'users', def.id), def).catch(() => {});
+                            }
+                        });
+                        saveUsersLocal();
+                        renderUsers();
+                    } else {
+                        DEFAULT_USERS.forEach(def => {
+                            setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'users', def.id), def).catch(() => {});
+                        });
+                    }
+                }, () => {});
             } catch (e) {
-                console.warn('Iniciando con guardado local permanente:', e.message);
-                useCloud = false;
-                loadFromLocal();
-                setSyncStatus(true, 'Guardado local permanente activo');
-                renderRates();
-                renderAll();
+                console.warn('Modo local activo:', e);
+                setSyncStatus(false, 'Modo local (sin conexión nube)');
             }
         }
 
         async function saveRatesToCloud() {
             saveToLocalRates();
             if (!useCloud || !currentUser) return;
-            try {
-                const ratesDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'rates');
-                await setDoc(ratesDocRef, { joya: rates, chatarra: scrapRates, ventaJoya: saleRates, ventaChatarra: scrapSaleRates });
-            } catch (e) {
-                console.error('Error guardando tarifas:', e);
-                showToast('Error al guardar en la nube (revisa reglas de Firestore)');
-            }
+            try { await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings_rates'), rates); }
+            catch (e) { showToast('Error al guardar tarifas en la nube'); }
         }
 
         async function saveItemToCloud(item) {
             const idx = inventory.findIndex(i => i.id === item.id);
-            if (idx >= 0) inventory[idx] = item;
-            else inventory.unshift(item);
+            if (idx >= 0) inventory[idx] = item; else inventory.unshift(item);
             saveToLocalInventory();
             renderAll();
-
             if (!useCloud || !currentUser) return;
-            try {
-                const itemRef = doc(db, 'artifacts', appId, 'public', 'data', 'inventory', item.id);
-                await setDoc(itemRef, item);
-            } catch (e) {
-                console.error('Error guardando pieza:', e);
-                showToast('Error al guardar pieza en la nube');
-            }
+            try { await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'inventory', item.id), item); }
+            catch (e) { showToast('Error al guardar pieza en la nube'); }
         }
 
         async function deleteItemFromCloud(id) {
             inventory = inventory.filter(i => i.id !== id);
             saveToLocalInventory();
             renderAll();
-
             if (!useCloud || !currentUser) return;
-            try {
-                const itemRef = doc(db, 'artifacts', appId, 'public', 'data', 'inventory', id);
-                await deleteDoc(itemRef);
-            } catch (e) {
-                console.error('Error eliminando pieza:', e);
-                showToast('Error al eliminar en la nube');
-            }
+            try { await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'inventory', id)); }
+            catch (e) { showToast('Error al eliminar en la nube'); }
         }
 
-        // ==========================================
-        // RENDERIZADO DE LA INTERFAZ
-        // ==========================================
-        function getStatusBadge(status) {
-            const map = {
-                'En Stock': 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20',
-                'Reservado': 'bg-yellow-500/10 text-yellow-400 border border-yellow-500/20',
-                'Vendido': 'bg-neutral-500/10 text-neutral-400 border border-neutral-500/20'
-            };
-            const cls = map[status] || map['En Stock'];
-            return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium ${cls}">${status}</span>`;
+        async function saveUserToCloud(userObj) {
+            const idx = appUsers.findIndex(u => u.id === userObj.id);
+            if (idx >= 0) appUsers[idx] = userObj; else appUsers.push(userObj);
+            saveUsersLocal();
+            renderUsers();
+            if (!useCloud || !currentUser) return;
+            try { await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'users', userObj.id), userObj); }
+            catch (e) { showToast('Error al guardar usuario en la nube'); }
         }
 
-        function renderRates() {
-            // Grid rápido en Inicio
-            const quickGrid = document.getElementById('quick-rates-grid');
-            quickGrid.innerHTML = KARATS.map(k => `
-                <div class="bg-obsidian border border-neutral-800 rounded-xl p-3 flex flex-col gap-1.5">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-gold">${k}</span>
-                        <span class="text-[10px] text-neutral-500">${(PURITY_FACTORS[k] * 100).toFixed(1)}%</span>
-                    </div>
-                    <div class="flex items-center gap-1">
-                        <span class="text-xs text-neutral-500">$</span>
-                        <input type="number" step="0.01" min="0" data-karat="${k}" value="${Number(rates[k]).toFixed(2)}" class="quick-rate-input w-full bg-transparent text-sm font-semibold text-white focus:outline-none focus:text-gold">
-                    </div>
-                </div>
-            `).join('');
-
-            // Lista detallada en Calculadora (separada en Prenda y Chatarra)
-            const detailedList = document.getElementById('detailed-rates-list');
-            detailedList.innerHTML = `
-                <div class="space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <h4 class="text-xs font-semibold uppercase tracking-wider text-gold flex items-center gap-1.5">
-                            <i data-lucide="gem" class="w-3.5 h-3.5"></i>
-                            Como Prenda (Joya)
-                        </h4>
-                        <div class="flex items-center gap-2 pr-1">
-                            <span class="w-24 text-right text-[10px] uppercase tracking-wider text-neutral-500 font-medium">Compra / g</span>
-                            <span class="w-24 text-right text-[10px] uppercase tracking-wider text-emerald-400/80 font-medium">Venta / g</span>
-                        </div>
-                    </div>
-                    <div class="space-y-2">
-                        ${KARATS.map(k => `
-                            <div class="flex items-center justify-between bg-obsidian border border-neutral-800 rounded-xl px-4 py-2.5">
-                                <div>
-                                    <span class="font-bold text-gold text-sm">${k}</span>
-                                    <span class="text-xs text-neutral-500 ml-2 hidden sm:inline">Pureza ${(PURITY_FACTORS[k] * 100).toFixed(1)}%</span>
-                                </div>
-                                <div class="flex items-center gap-2">
-                                    <div class="relative">
-                                        <span class="text-[10px] text-neutral-500 absolute left-2 top-1/2 -translate-y-1/2">$</span>
-                                        <input type="number" step="0.01" min="0" data-mode="joya" data-kind="buy" data-karat="${k}" value="${Number(rates[k]).toFixed(2)}" title="Compra / g" class="detail-rate-input w-24 bg-charcoal border border-neutral-700 rounded-lg pl-5 pr-2 py-1.5 text-right text-sm font-semibold text-white focus:outline-none focus:border-gold">
-                                    </div>
-                                    <div class="relative">
-                                        <span class="text-[10px] text-emerald-500/70 absolute left-2 top-1/2 -translate-y-1/2">$</span>
-                                        <input type="number" step="0.01" min="0" data-mode="joya" data-kind="sale" data-karat="${k}" value="${Number(saleRates[k]).toFixed(2)}" title="Venta / g" class="detail-rate-input w-24 bg-charcoal border border-emerald-500/30 rounded-lg pl-5 pr-2 py-1.5 text-right text-sm font-semibold text-emerald-400 focus:outline-none focus:border-emerald-400">
-                                    </div>
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-                <div class="space-y-2.5 pt-4 border-t border-neutral-800/80">
-                    <div class="flex items-center justify-between">
-                        <h4 class="text-xs font-semibold uppercase tracking-wider text-orange-400 flex items-center gap-1.5">
-                            <i data-lucide="flame" class="w-3.5 h-3.5"></i>
-                            Como Chatarra (Fundible)
-                        </h4>
-                        <div class="flex items-center gap-2 pr-1">
-                            <span class="w-24 text-right text-[10px] uppercase tracking-wider text-neutral-500 font-medium">Compra / g</span>
-                            <span class="w-24 text-right text-[10px] uppercase tracking-wider text-emerald-400/80 font-medium">Venta / g</span>
-                        </div>
-                    </div>
-                    <div class="space-y-2">
-                        ${KARATS.map(k => `
-                            <div class="flex items-center justify-between bg-obsidian border border-neutral-800 rounded-xl px-4 py-2.5">
-                                <div>
-                                    <span class="font-bold text-orange-400 text-sm">${k}</span>
-                                    <span class="text-xs text-neutral-500 ml-2 hidden sm:inline">Pureza ${(PURITY_FACTORS[k] * 100).toFixed(1)}%</span>
-                                </div>
-                                <div class="flex items-center gap-2">
-                                    <div class="relative">
-                                        <span class="text-[10px] text-neutral-500 absolute left-2 top-1/2 -translate-y-1/2">$</span>
-                                        <input type="number" step="0.01" min="0" data-mode="chatarra" data-kind="buy" data-karat="${k}" value="${Number(scrapRates[k]).toFixed(2)}" title="Compra / g" class="detail-rate-input w-24 bg-charcoal border border-neutral-700 rounded-lg pl-5 pr-2 py-1.5 text-right text-sm font-semibold text-white focus:outline-none focus:border-orange-400">
-                                    </div>
-                                    <div class="relative">
-                                        <span class="text-[10px] text-emerald-500/70 absolute left-2 top-1/2 -translate-y-1/2">$</span>
-                                        <input type="number" step="0.01" min="0" data-mode="chatarra" data-kind="sale" data-karat="${k}" value="${Number(scrapSaleRates[k]).toFixed(2)}" title="Venta / g" class="detail-rate-input w-24 bg-charcoal border border-emerald-500/30 rounded-lg pl-5 pr-2 py-1.5 text-right text-sm font-semibold text-emerald-400 focus:outline-none focus:border-emerald-400">
-                                    </div>
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-            `;
-
-            lucide.createIcons();
-
-            // Eventos para inputs de tarifas rápidas
-            document.querySelectorAll('.quick-rate-input').forEach(inp => {
-                inp.addEventListener('change', (e) => {
-                    const k = e.target.dataset.karat;
-                    rates[k] = parseFloat(e.target.value) || 0;
-                    saveRatesToCloud();
-                    renderRates();
-                    renderKPIs();
-                    updateSimulator();
-                    showToast(`Precio ${k} actualizado`);
-                });
-            });
-
-            updateSimulator();
+        async function deleteUserFromCloud(id) {
+            appUsers = appUsers.filter(u => u.id !== id);
+            saveUsersLocal();
+            renderUsers();
+            if (!useCloud || !currentUser) return;
+            try { await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'users', id)); }
+            catch (e) { showToast('Error al eliminar usuario en la nube'); }
         }
 
-        function renderKPIs() {
-            const activeItems = inventory.filter(i => i.status !== 'Vendido');
-            let totalValue = 0;
-            let totalGrams = 0;
-            let estProfit = 0;
-
-            activeItems.forEach(item => {
-                const m = calcItemMetrics(item);
-                totalValue += m.totalCost;
-                totalGrams += m.netWeight;
-                estProfit += m.profit;
-            });
-
-            document.getElementById('kpi-total-value').textContent = fmtMoney(totalValue);
-            document.getElementById('kpi-total-grams').textContent = fmtGrams(totalGrams);
-            document.getElementById('kpi-base-24k').textContent = fmtMoney(rates['24K']);
-            document.getElementById('kpi-est-profit').textContent = fmtMoney(estProfit);
-        }
-
-        function renderRecentInventory() {
-            const tbody = document.getElementById('recent-inventory-tbody');
-            if (!tbody) return;
-            const recent = inventory.filter(i => i.status !== 'Vendido').slice(0, 5);
-            if (recent.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="px-5 py-8 text-center text-neutral-500 text-xs">No hay piezas disponibles en inventario. Haz clic en "Nueva Pieza" para comenzar.</td></tr>`;
-                return;
-            }
-            tbody.innerHTML = recent.map(item => {
-                const m = calcItemMetrics(item);
-                const quickSoldBtn = `<button onclick="toggleSoldStatus('${item.id}')" title="Marcar como Vendido" class="ml-1.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 transition-colors"><i data-lucide="check-circle-2" class="w-3 h-3"></i> Vender</button>`;
-                return `
-                    <tr class="hover:bg-neutral-800/30 transition-colors">
-                        <td class="px-5 py-3.5 font-medium text-white">${item.name}</td>
-                        <td class="px-4 py-3.5 text-gold font-semibold">${item.karat}</td>
-                        <td class="px-4 py-3.5 text-right text-neutral-300">${fmtGrams(m.netWeight)}</td>
-                        <td class="px-4 py-3.5 text-right text-neutral-300">${fmtMoney(m.totalCost)}</td>
-                        <td class="px-4 py-3.5 text-right font-semibold text-white">${fmtMoney(m.salePrice)}</td>
-                        <td class="px-5 py-3.5 text-center whitespace-nowrap">
-                            ${getStatusBadge(item.status)}
-                            ${quickSoldBtn}
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        function renderFullInventory() {
-            const searchEl = document.getElementById('search-input');
-            const typeEl = document.getElementById('filter-type');
-            const karatEl = document.getElementById('filter-karat');
-            const statusEl = document.getElementById('filter-status');
-            if (!searchEl || !typeEl || !karatEl || !statusEl) return;
-
-            const search = searchEl.value.toLowerCase().trim();
-            const typeFilter = typeEl.value;
-            const karatFilter = karatEl.value;
-            const statusFilter = statusEl.value;
-
-            const filtered = inventory.filter(item => {
-                if (item.status === 'Vendido') return false;
-                const matchSearch = (item.name || '').toLowerCase().includes(search);
-                const matchType = typeFilter === 'ALL' || (item.type || 'Joya') === typeFilter;
-                const matchKarat = karatFilter === 'ALL' || item.karat === karatFilter;
-                const matchStatus = statusFilter === 'ALL' || item.status === statusFilter;
-                return matchSearch && matchType && matchKarat && matchStatus;
-            });
-
-            const tbody = document.getElementById('full-inventory-tbody');
-            const emptyMsg = document.getElementById('empty-inventory-msg');
-
-            if (filtered.length === 0) {
-                tbody.innerHTML = '';
-                emptyMsg.classList.remove('hidden');
-                return;
-            }
-
-            emptyMsg.classList.add('hidden');
-            tbody.innerHTML = filtered.map(item => {
-                const m = calcItemMetrics(item);
-                const itemType = item.type || 'Joya';
-                const typeBadge = itemType === 'Chatarra'
-                    ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-medium bg-orange-500/10 text-orange-400 border border-orange-500/20">Chatarra</span>`
-                    : `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-medium bg-gold/10 text-gold border border-gold/20">Joya</span>`;
-                return `
-                    <tr class="hover:bg-neutral-800/30 transition-colors">
-                        <td class="px-4 py-3 font-medium text-white">${item.name}</td>
-                        <td class="px-3 py-3 text-center">${typeBadge}</td>
-                        <td class="px-3 py-3 text-center"><span class="text-gold font-semibold">${item.karat}</span></td>
-                        <td class="px-3 py-3 text-right text-neutral-300">${fmtGrams(item.grossWeight)}</td>
-                        <td class="px-3 py-3 text-right text-neutral-500">${fmtGrams(item.stoneWeight)}</td>
-                        <td class="px-3 py-3 text-right font-semibold text-gold-light">${fmtGrams(m.netWeight)}</td>
-                        <td class="px-3 py-3 text-right text-neutral-400">${fmtMoney(item.costPerGram)}</td>
-                        <td class="px-3 py-3 text-right text-white font-medium">${fmtMoney(m.totalCost)}</td>
-                        <td class="px-3 py-3 text-right font-semibold text-white">${fmtMoney(m.salePrice)}</td>
-                        <td class="px-3 py-3 text-right text-emerald-400 font-medium">+${fmtMoney(m.profit)}</td>
-                        <td class="px-3 py-3 text-center">${getStatusBadge(item.status)}</td>
-                        <td class="px-4 py-3 text-right">
-                            <div class="inline-flex items-center gap-1.5">
-                                ${item.status !== 'Vendido'
-                                    ? `<button onclick="toggleSoldStatus('${item.id}')" title="Marcar como Vendido" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 transition-colors">
-                                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
-                                        <span>Vender</span>
-                                    </button>`
-                                    : `<button onclick="toggleSoldStatus('${item.id}')" title="Revertir a En Stock" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-neutral-800 hover:bg-neutral-700 text-neutral-300 border border-neutral-700 transition-colors">
-                                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                                        <span>Reabrir</span>
-                                    </button>`
-                                }
-                                <button onclick="openEditModal('${item.id}')" title="Editar" class="p-1.5 rounded-lg text-neutral-400 hover:text-gold hover:bg-gold/10 transition-colors">
-                                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                                </button>
-                                <button onclick="promptDelete('${item.id}')" title="Eliminar" class="p-1.5 rounded-lg text-neutral-400 hover:text-red-400 hover:bg-red-500/10 transition-colors">
-                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                                </button>
-                            </div>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-
-            lucide.createIcons();
-        }
-
-        function renderSales() {
-            const soldItems = inventory.filter(i => i.status === 'Vendido');
-            let totalRev = 0;
-            let totalProfit = 0;
-
-            soldItems.forEach(item => {
-                const m = calcItemMetrics(item);
-                totalRev += m.salePrice;
-                totalProfit += m.profit;
-            });
-
-            document.getElementById('sales-total-rev').textContent = fmtMoney(totalRev);
-            document.getElementById('sales-total-profit').textContent = fmtMoney(totalProfit);
-            document.getElementById('sales-total-count').textContent = soldItems.length;
-
-            const tbody = document.getElementById('sales-history-tbody');
-            if (soldItems.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="px-5 py-8 text-center text-neutral-500 text-xs">Aún no hay piezas marcadas como vendidas.</td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = soldItems.map(item => {
-                const m = calcItemMetrics(item);
-                return `
-                    <tr class="hover:bg-neutral-800/30 transition-colors">
-                        <td class="px-5 py-3.5 font-medium text-white">${item.name}</td>
-                        <td class="px-4 py-3.5 text-gold font-semibold">${item.karat}</td>
-                        <td class="px-4 py-3.5 text-right text-neutral-300">${fmtGrams(m.netWeight)}</td>
-                        <td class="px-4 py-3.5 text-right text-neutral-400">${fmtMoney(m.totalCost)}</td>
-                        <td class="px-4 py-3.5 text-right font-semibold text-white">${fmtMoney(m.salePrice)}</td>
-                        <td class="px-4 py-3.5 text-right text-emerald-400 font-semibold">+${fmtMoney(m.profit)}</td>
-                        <td class="px-5 py-3.5 text-center">
-                            <button onclick="toggleSoldStatus('${item.id}')" title="Devolver al inventario (En Stock)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-neutral-800 hover:bg-neutral-700 text-neutral-300 border border-neutral-700 transition-colors">
-                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                                <span>Reabrir</span>
-                            </button>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        function renderAll() {
-            renderKPIs();
-            renderRecentInventory();
-            renderFullInventory();
-            renderSales();
-            lucide.createIcons();
-        }
-
-        // ==========================================
-        // MARCAR COMO VENDIDO / REABRIR (1 CLIC)
-        // ==========================================
-        window.toggleSoldStatus = async function(id) {
-            const item = inventory.find(i => i.id === id);
-            if (!item) return;
-            const newStatus = item.status === 'Vendido' ? 'En Stock' : 'Vendido';
-            const updatedItem = { ...item, status: newStatus };
-            await saveItemToCloud(updatedItem);
-            showToast(newStatus === 'Vendido' ? `"${item.name}" marcada como Vendida` : `"${item.name}" regresó a En Stock`);
-        };
-
-        // ==========================================
-        // SIMULADOR DE COMPRAS (JOYA / CHATARRA)
-        // ==========================================
-        function syncSimSaleRateInput() {
-            const type = document.getElementById('sim-type').value;
-            const karat = document.getElementById('sim-karat').value;
-            const rate = type === 'Chatarra' ? (scrapSaleRates[karat] || 0) : (saleRates[karat] || 0);
-            const marginInput = document.getElementById('sim-margin');
-            if (marginInput) {
-                marginInput.value = Number(rate).toFixed(2);
-            }
-        }
-
-        function updateSimulator() {
-            const typeEl = document.getElementById('sim-type');
-            if (!typeEl) return;
-
-            const type = typeEl.value;
-            const karat = document.getElementById('sim-karat').value;
-            const gross = parseFloat(document.getElementById('sim-gross').value) || 0;
-            const stone = parseFloat(document.getElementById('sim-stone').value) || 0;
-            const salePerGram = parseFloat(document.getElementById('sim-margin').value) || 0;
-
-            const net = Math.max(0, gross - stone);
-            const buyRate = type === 'Chatarra' ? (scrapRates[karat] || 0) : (rates[karat] || 0);
-            const totalCost = net * buyRate;
-
-            const saleNet = net * salePerGram;
-            const saleGross = gross * salePerGram;
-            const profitNet = saleNet - totalCost;
-            const profitGross = saleGross - totalCost;
-
-            document.getElementById('sim-res-mode').textContent = type === 'Chatarra' ? 'Chatarra (Fundible)' : 'Joya (Con Hechura)';
-            document.getElementById('sim-res-net').textContent = fmtGrams(net);
-            document.getElementById('sim-res-rate').textContent = fmtMoney(buyRate) + ' / g';
-            document.getElementById('sim-res-cost').textContent = fmtMoney(totalCost);
-            document.getElementById('sim-res-sale').textContent = fmtMoney(saleNet);
-            document.getElementById('sim-res-sale-gross').textContent = fmtMoney(saleGross);
-
-            const profitEl = document.getElementById('sim-res-profit');
-            if (stone > 0) {
-                const pNetStr = (profitNet >= 0 ? '+' : '') + fmtMoney(profitNet);
-                const pGrossStr = (profitGross >= 0 ? '+' : '') + fmtMoney(profitGross);
-                profitEl.textContent = `${pNetStr} — ${pGrossStr}`;
-            } else {
-                profitEl.textContent = (profitNet >= 0 ? '+' : '') + fmtMoney(profitNet);
-            }
-        }
-
-        // Selector Joya / Chatarra
-        const simTypeJoyaBtn = document.getElementById('sim-type-joya');
-        const simTypeChatarraBtn = document.getElementById('sim-type-chatarra');
-        const simMarginLabel = document.getElementById('sim-margin-label');
-
-        function setSimType(mode) {
-            document.getElementById('sim-type').value = mode;
-            if (mode === 'Joya') {
-                simTypeJoyaBtn.className = 'sim-type-btn py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 border border-gold bg-gold/15 text-gold transition-all';
-                simTypeChatarraBtn.className = 'sim-type-btn py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 border border-neutral-800 bg-obsidian text-neutral-400 hover:text-white transition-all';
-                if (simMarginLabel) simMarginLabel.textContent = 'Precio de Venta (USD/g)';
-            } else {
-                simTypeChatarraBtn.className = 'sim-type-btn py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 border border-orange-400 bg-orange-500/15 text-orange-400 transition-all';
-                simTypeJoyaBtn.className = 'sim-type-btn py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 border border-neutral-800 bg-obsidian text-neutral-400 hover:text-white transition-all';
-                if (simMarginLabel) simMarginLabel.textContent = 'Precio de compra joyería (USD/g)';
-            }
-            syncSimSaleRateInput();
-            updateSimulator();
-        }
-
-        if (simTypeJoyaBtn && simTypeChatarraBtn) {
-            simTypeJoyaBtn.addEventListener('click', () => setSimType('Joya'));
-            simTypeChatarraBtn.addEventListener('click', () => setSimType('Chatarra'));
-        }
-
-        ['sim-karat', 'sim-gross', 'sim-stone', 'sim-margin'].forEach(id => {
-            const el = document.getElementById(id);
-            if (!el) return;
-            el.addEventListener('input', () => {
-                if (id === 'sim-karat') syncSimSaleRateInput();
-                updateSimulator();
-            });
-            el.addEventListener('change', () => {
-                if (id === 'sim-karat') syncSimSaleRateInput();
-                updateSimulator();
-            });
-        });
-
-        // Guardar tarifas detalladas
-        const calcSaveRatesBtn = document.getElementById('calc-save-rates-btn');
-        if (calcSaveRatesBtn) {
-            calcSaveRatesBtn.addEventListener('click', () => {
-                document.querySelectorAll('.detail-rate-input').forEach(inp => {
-                    const mode = inp.dataset.mode;
-                    const kind = inp.dataset.kind;
-                    const k = inp.dataset.karat;
-                    const val = parseFloat(inp.value) || 0;
-                    if (mode === 'joya') {
-                        if (kind === 'buy') rates[k] = val;
-                        else saleRates[k] = val;
-                    } else {
-                        if (kind === 'buy') scrapRates[k] = val;
-                        else scrapSaleRates[k] = val;
-                    }
-                });
-                saveRatesToCloud();
-                renderRates();
-                renderKPIs();
-                syncSimSaleRateInput();
-                updateSimulator();
-                showToast('Tarifas de prenda y chatarra guardadas');
-            });
-        }
-
-        // Guardar simulación al inventario
-        const simSaveToInvBtn = document.getElementById('sim-save-to-inv-btn');
-        if (simSaveToInvBtn) {
-            simSaveToInvBtn.addEventListener('click', async () => {
-                const nameInput = document.getElementById('sim-name');
-                const type = document.getElementById('sim-type').value;
-                const karat = document.getElementById('sim-karat').value;
-                const grossWeight = parseFloat(document.getElementById('sim-gross').value) || 0;
-                const stoneWeight = parseFloat(document.getElementById('sim-stone').value) || 0;
-                const salePerGram = parseFloat(document.getElementById('sim-margin').value) || 0;
-                const netWeight = Math.max(0, grossWeight - stoneWeight);
-
-                if (grossWeight <= 0) {
-                    showToast('Ingresa un peso bruto mayor a 0');
-                    return;
-                }
-
-                const costPerGram = type === 'Chatarra' ? (scrapRates[karat] || 0) : (rates[karat] || 0);
-                const totalCost = netWeight * costPerGram;
-                const saleTotal = netWeight * salePerGram;
-                const marginPercent = totalCost > 0 ? ((saleTotal - totalCost) / totalCost) * 100 : 0;
-
-                const newItem = {
-                    id: 'item-' + Date.now(),
-                    name: nameInput.value.trim() || `${type} ${karat} (${netWeight.toFixed(2)}g)`,
-                    type,
-                    karat,
-                    grossWeight,
-                    stoneWeight,
-                    costPerGram,
-                    marginPercent: Number(marginPercent.toFixed(2)),
-                    status: 'En Stock',
-                    createdAt: Date.now()
-                };
-
-                await saveItemToCloud(newItem);
-                nameInput.value = '';
-                showToast('Simulación guardada al inventario');
-            });
-        }
-
-        // ==========================================
-        // NAVEGACIÓN ENTRE PESTAÑAS
-        // ==========================================
-        window.switchTab = function(tabName) {
-            document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
-            const target = document.getElementById(`tab-${tabName}`);
+        // Navegación
+        window.switchTab = function(tab) {
+            document.querySelectorAll('.tab-content').forEach(s => s.classList.add('hidden'));
+            const target = document.getElementById('tab-' + tab);
             if (target) target.classList.remove('hidden');
 
             document.querySelectorAll('.nav-item').forEach(btn => {
-                if (btn.dataset.tab === tabName) {
-                    btn.className = 'nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors bg-gold/10 text-gold border border-gold/20';
-                } else {
-                    btn.className = 'nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-neutral-400 hover:text-white hover:bg-neutral-800/60 transition-colors border border-transparent';
-                }
+                const active = btn.dataset.tab === tab;
+                btn.className = active
+                    ? 'nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors bg-gold/10 text-gold border border-gold/20'
+                    : 'nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-neutral-400 hover:text-white hover:bg-neutral-800/60 transition-colors border border-transparent';
             });
 
             const titles = {
                 inicio: ['Panel Principal', 'Resumen en tiempo real de tu inventario y valuación de oro'],
                 inventario: ['Inventario', 'Control completo de piezas, pesos netos y valuaciones'],
                 calculadora: ['Simulador de Compras', 'Configura tarifas por gramo y simula compras de joya o chatarra'],
-                ventas: ['Ventas', 'Historial de piezas vendidas y ganancias realizadas']
+                ventas: ['Ventas', 'Historial de piezas vendidas y ganancias realizadas'],
+                usuarios: ['Usuarios', 'Administra los accesos y roles de tu equipo']
             };
-            if (titles[tabName]) {
-                document.getElementById('page-title').textContent = titles[tabName][0];
-                document.getElementById('page-subtitle').textContent = titles[tabName][1];
+            if (titles[tab]) {
+                document.getElementById('page-title').textContent = titles[tab][0];
+                document.getElementById('page-subtitle').textContent = titles[tab][1];
             }
-
-            // Cerrar sidebar en móvil
-            document.getElementById('sidebar').classList.add('-translate-x-full');
-            document.getElementById('sidebar-overlay').classList.add('hidden');
+            closeSidebar();
         };
 
-        document.querySelectorAll('.nav-item').forEach(btn => {
-            btn.addEventListener('click', () => window.switchTab(btn.dataset.tab));
+        document.querySelectorAll('.nav-item').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebar-backdrop');
+        function openSidebar() { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); }
+        function closeSidebar() { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); }
+        document.getElementById('mobile-menu-btn').addEventListener('click', openSidebar);
+        document.getElementById('close-sidebar-btn').addEventListener('click', closeSidebar);
+        backdrop.addEventListener('click', closeSidebar);
+
+        // Renderizado
+        function renderAll() {
+            const stock = inventory.filter(i => i.status !== 'Vendido');
+            const sold = inventory.filter(i => i.status === 'Vendido');
+
+            const stockWeight = stock.reduce((s, i) => s + (Number(i.netWeight) || 0), 0);
+            const stockCost = stock.reduce((s, i) => s + (Number(i.totalCost) || 0), 0);
+            const stockSale = stock.reduce((s, i) => s + (Number(i.totalSale) || 0), 0);
+            const soldCost = sold.reduce((s, i) => s + (Number(i.totalCost) || 0), 0);
+            const soldRev = sold.reduce((s, i) => s + (Number(i.totalSale) || 0), 0);
+
+            document.getElementById('kpi-count').textContent = stock.length;
+            document.getElementById('kpi-weight').textContent = `${stockWeight.toFixed(2)} g netos`;
+            document.getElementById('kpi-cost').textContent = fmtUSD(stockCost);
+            document.getElementById('kpi-sale').textContent = fmtUSD(stockSale);
+            document.getElementById('kpi-profit').textContent = `Ganancia est.: ${fmtUSD(stockSale - stockCost)}`;
+            document.getElementById('kpi-realized-profit').textContent = fmtUSD(soldRev - soldCost);
+            document.getElementById('kpi-sold-count').textContent = `${sold.length} piezas vendidas`;
+
+            document.getElementById('sales-total-revenue').textContent = fmtUSD(soldRev);
+            document.getElementById('sales-total-cost').textContent = fmtUSD(soldCost);
+            document.getElementById('sales-total-profit').textContent = fmtUSD(soldRev - soldCost);
+
+            const recentTbody = document.getElementById('recent-items-tbody');
+            recentTbody.innerHTML = inventory.slice(0, 6).map(i => `
+                <tr class="hover:bg-neutral-800/30">
+                    <td class="px-5 py-3 font-medium text-white">${i.name}${i.category ? ` <span class="text-[10px] text-neutral-400">(${i.category})</span>` : ''}</td>
+                    <td class="px-4 py-3 text-gold font-semibold">${i.karat}</td>
+                    <td class="px-4 py-3 text-right text-neutral-300">${fmtG(i.netWeight)}</td>
+                    <td class="px-4 py-3 text-right text-emerald-400 font-medium">${fmtUSD(i.totalSale)}</td>
+                    <td class="px-5 py-3 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${i.status === 'Vendido' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-gold/15 text-gold'}">${i.status || 'En Stock'}</span></td>
+                </tr>
+            `).join('') || `<tr><td colspan="5" class="px-5 py-6 text-center text-neutral-500">No hay piezas registradas aún.</td></tr>`;
+
+            renderInventory();
+            renderSales(sold);
+            lucide.createIcons();
+        }
+
+        function renderInventory() {
+            const q = document.getElementById('search-input').value.trim().toLowerCase();
+            const fType = document.getElementById('filter-type').value;
+            const fKarat = document.getElementById('filter-karat').value;
+            const list = inventory.filter(i => {
+                if (i.status === 'Vendido') return false;
+                if (fType !== 'Todos' && i.type !== fType) return false;
+                if (fKarat !== 'Todos' && i.karat !== fKarat) return false;
+                if (q && !`${i.name} ${i.category || ''} ${i.karat}`.toLowerCase().includes(q)) return false;
+                return true;
+            });
+
+            document.getElementById('inventory-tbody').innerHTML = list.map(i => `
+                <tr class="hover:bg-neutral-800/30">
+                    <td class="px-5 py-3.5 font-medium text-white">${i.name}${i.category ? ` <span class="block text-[10px] text-neutral-400">${i.category}</span>` : ''}</td>
+                    <td class="px-4 py-3.5 text-neutral-300">${i.type}</td>
+                    <td class="px-4 py-3.5 text-gold font-semibold">${i.karat}</td>
+                    <td class="px-4 py-3.5 text-right text-neutral-300">${fmtG(i.netWeight)}</td>
+                    <td class="px-4 py-3.5 text-right text-neutral-300">${fmtUSD(i.totalCost)}</td>
+                    <td class="px-4 py-3.5 text-right text-emerald-400 font-medium">${fmtUSD(i.totalSale)}</td>
+                    <td class="px-4 py-3.5 text-right gold-gradient-text font-semibold">${fmtUSD(i.totalSale - i.totalCost)}</td>
+                    <td class="px-5 py-3.5">
+                        <div class="flex items-center justify-center gap-1.5">
+                            <button onclick="markSold('${i.id}')" title="Marcar como Vendida" class="p-1.5 rounded-lg text-emerald-400 hover:bg-emerald-500/10"><i data-lucide="check" class="w-4 h-4"></i></button>
+                            <button onclick="openEditModal('${i.id}')" title="Editar" class="p-1.5 rounded-lg text-gold hover:bg-gold/10"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                            <button onclick="removeItem('${i.id}')" title="Eliminar" class="p-1.5 rounded-lg text-red-400 hover:bg-red-500/10"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('') || `<tr><td colspan="8" class="px-5 py-8 text-center text-neutral-500">No hay piezas en stock que coincidan.</td></tr>`;
+        }
+
+        function renderSales(sold) {
+            document.getElementById('sales-history-tbody').innerHTML = sold.map(i => `
+                <tr class="hover:bg-neutral-800/30">
+                    <td class="px-5 py-3.5 font-medium text-white">${i.name}</td>
+                    <td class="px-4 py-3.5 text-gold font-semibold">${i.karat}</td>
+                    <td class="px-4 py-3.5 text-right text-neutral-300">${fmtG(i.netWeight)}</td>
+                    <td class="px-4 py-3.5 text-right text-neutral-300">${fmtUSD(i.totalCost)}</td>
+                    <td class="px-4 py-3.5 text-right text-emerald-400 font-medium">${fmtUSD(i.totalSale)}</td>
+                    <td class="px-4 py-3.5 text-right gold-gradient-text font-semibold">${fmtUSD(i.totalSale - i.totalCost)}</td>
+                    <td class="px-5 py-3.5 text-center">
+                        <button onclick="restoreStock('${i.id}')" title="Regresar a stock" class="px-2.5 py-1 rounded-lg text-[11px] bg-neutral-800 hover:bg-neutral-700 text-neutral-200">Restaurar</button>
+                    </td>
+                </tr>
+            `).join('') || `<tr><td colspan="7" class="px-5 py-8 text-center text-neutral-500">Aún no hay ventas registradas.</td></tr>`;
+        }
+
+        function renderRates() {
+            const karats = ['10K', '14K', '18K', '24K'];
+            document.getElementById('rates-summary-list').innerHTML = karats.map(k => `
+                <div class="bg-obsidian/80 border border-neutral-800 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+                    <span class="font-semibold text-gold">${k}</span>
+                    <span class="text-neutral-300">Compra: <b class="text-white">$${rates[k].buy}</b></span>
+                    <span class="text-emerald-400">Joya: <b>$${rates[k].jewelrySale}</b></span>
+                </div>
+            `).join('');
+
+            document.getElementById('rates-inputs-container').innerHTML = karats.map(k => `
+                <div class="grid grid-cols-4 gap-2 items-center">
+                    <span class="font-semibold text-gold pl-1">${k}</span>
+                    <input type="number" step="0.01" data-rate="${k}-buy" value="${rates[k].buy}" class="bg-obsidian border border-neutral-800 rounded-lg px-2.5 py-2 text-white focus:outline-none focus:border-gold">
+                    <input type="number" step="0.01" data-rate="${k}-jewelrySale" value="${rates[k].jewelrySale}" class="bg-obsidian border border-neutral-800 rounded-lg px-2.5 py-2 text-white focus:outline-none focus:border-gold">
+                    <input type="number" step="0.01" data-rate="${k}-scrapSale" value="${rates[k].scrapSale}" class="bg-obsidian border border-neutral-800 rounded-lg px-2.5 py-2 text-white focus:outline-none focus:border-gold">
+                </div>
+            `).join('');
+        }
+
+        // Simulador
+        function syncSimRates() {
+            const type = document.getElementById('sim-type').value;
+            const karat = document.getElementById('sim-karat').value;
+            const r = rates[karat] || DEFAULT_RATES['14K'];
+            document.getElementById('sim-cost-gram').value = r.buy;
+            document.getElementById('sim-sale-gram').value = type === 'Joya' ? r.jewelrySale : r.scrapSale;
+            document.getElementById('sim-sale-label').textContent = type === 'Joya' ? 'Precio de Venta ($/g)' : 'Compra Joyería ($/g)';
+            updateSimulator();
+        }
+        function updateSimulator() {
+            const gross = parseFloat(document.getElementById('sim-gross').value) || 0;
+            const stone = parseFloat(document.getElementById('sim-stone').value) || 0;
+            const net = Math.max(0, gross - stone);
+            const cGram = parseFloat(document.getElementById('sim-cost-gram').value) || 0;
+            const sGram = parseFloat(document.getElementById('sim-sale-gram').value) || 0;
+            const cost = net * cGram;
+            const sale = net * sGram;
+            const grossSale = gross * sGram;
+            document.getElementById('sim-net').textContent = fmtG(net);
+            document.getElementById('sim-total-cost').textContent = fmtUSD(cost);
+            document.getElementById('sim-total-sale').textContent = fmtUSD(sale);
+            document.getElementById('sim-total-gross-sale').textContent = fmtUSD(grossSale);
+            document.getElementById('sim-total-profit').textContent = fmtUSD(sale - cost);
+        }
+        ['sim-type', 'sim-karat'].forEach(id => document.getElementById(id).addEventListener('change', syncSimRates));
+        ['sim-gross', 'sim-stone', 'sim-cost-gram', 'sim-sale-gram'].forEach(id => document.getElementById(id).addEventListener('input', updateSimulator));
+
+        document.getElementById('rates-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            ['10K', '14K', '18K', '24K'].forEach(k => {
+                rates[k].buy = parseFloat(document.querySelector(`[data-rate="${k}-buy"]`).value) || 0;
+                rates[k].jewelrySale = parseFloat(document.querySelector(`[data-rate="${k}-jewelrySale"]`).value) || 0;
+                rates[k].scrapSale = parseFloat(document.querySelector(`[data-rate="${k}-scrapSale"]`).value) || 0;
+            });
+            await saveRatesToCloud();
+            renderRates();
+            syncSimRates();
+            showToast('Tarifas actualizadas');
         });
 
-        // Menú móvil
-        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-            document.getElementById('sidebar').classList.remove('-translate-x-full');
-            document.getElementById('sidebar-overlay').classList.remove('hidden');
-        });
-        document.getElementById('sidebar-overlay').addEventListener('click', () => {
-            document.getElementById('sidebar').classList.add('-translate-x-full');
-            document.getElementById('sidebar-overlay').classList.add('hidden');
-        });
+        ['search-input', 'filter-type', 'filter-karat'].forEach(id => document.getElementById(id).addEventListener('input', renderInventory));
 
-        // ==========================================
-        // ELIMINACIÓN CON MODAL PERSONALIZADO
-        // ==========================================
-        const confirmModal = document.getElementById('confirm-modal');
-        window.promptDelete = function(id) {
-            itemToDeleteId = id;
-            confirmModal.classList.remove('hidden');
-            confirmModal.classList.add('flex');
-        };
-        document.getElementById('confirm-cancel-btn').addEventListener('click', () => {
-            itemToDeleteId = null;
-            confirmModal.classList.add('hidden');
-            confirmModal.classList.remove('flex');
-        });
-        document.getElementById('confirm-delete-btn').addEventListener('click', async () => {
-            if (itemToDeleteId) {
-                await deleteItemFromCloud(itemToDeleteId);
-                showToast('Pieza eliminada');
-            }
-            itemToDeleteId = null;
-            confirmModal.classList.add('hidden');
-            confirmModal.classList.remove('flex');
-        });
-
-        // ==========================================
-        // MODAL: AGREGAR / EDITAR PIEZA
-        // ==========================================
-        const itemModal = document.getElementById('item-modal');
-        const itemForm = document.getElementById('item-form');
-
+        // Modal Agregar / Editar Pieza
+        const modal = document.getElementById('item-modal');
+        function toggleCategoryField() {
+            const isJoya = document.getElementById('item-type').value === 'Joya';
+            document.getElementById('category-wrapper').classList.toggle('hidden', !isJoya);
+            document.getElementById('item-sale-label').textContent = isJoya ? 'Precio de Venta (USD/g)' : 'Precio de compra joyería (USD/g)';
+        }
+        function syncModalRates() {
+            const type = document.getElementById('item-type').value;
+            const karat = document.getElementById('item-karat').value;
+            const r = rates[karat] || DEFAULT_RATES['14K'];
+            document.getElementById('item-cost-gram').value = r.buy;
+            document.getElementById('item-sale-gram').value = type === 'Joya' ? r.jewelrySale : r.scrapSale;
+            toggleCategoryField();
+            updateModalPreview();
+        }
         function updateModalPreview() {
             const gross = parseFloat(document.getElementById('item-gross').value) || 0;
             const stone = parseFloat(document.getElementById('item-stone').value) || 0;
-            const costPerG = parseFloat(document.getElementById('item-cost-per-g').value) || 0;
-            const salePerG = parseFloat(document.getElementById('item-sale-per-g').value) || 0;
-
             const net = Math.max(0, gross - stone);
-            const totalCost = net * costPerG;
-            const saleNet = net * salePerG;
-            const saleGross = gross * salePerG;
-            const profitNet = saleNet - totalCost;
-            const profitGross = saleGross - totalCost;
-
-            document.getElementById('preview-net').textContent = fmtGrams(net);
-            document.getElementById('preview-cost').textContent = fmtMoney(totalCost);
-            document.getElementById('preview-sale').textContent = fmtMoney(saleNet);
-            document.getElementById('preview-sale-gross').textContent = fmtMoney(saleGross);
-
-            const profitEl = document.getElementById('preview-profit');
-            if (stone > 0) {
-                const pNetStr = (profitNet >= 0 ? '+' : '') + fmtMoney(profitNet);
-                const pGrossStr = (profitGross >= 0 ? '+' : '') + fmtMoney(profitGross);
-                profitEl.textContent = `${pNetStr} — ${pGrossStr}`;
-            } else {
-                profitEl.textContent = (profitNet >= 0 ? '+' : '') + fmtMoney(profitNet);
-            }
+            const cGram = parseFloat(document.getElementById('item-cost-gram').value) || 0;
+            const sGram = parseFloat(document.getElementById('item-sale-gram').value) || 0;
+            const cost = net * cGram;
+            const sale = net * sGram;
+            document.getElementById('preview-net').textContent = fmtG(net);
+            document.getElementById('preview-cost').textContent = fmtUSD(cost);
+            document.getElementById('preview-sale').textContent = fmtUSD(sale);
+            document.getElementById('preview-gross-sale').textContent = fmtUSD(gross * sGram);
+            document.getElementById('preview-profit').textContent = fmtUSD(sale - cost);
         }
-
-        function syncModalCostPerGram() {
-            const type = document.getElementById('item-type').value;
-            const karat = document.getElementById('item-karat').value;
-            const buyRate = type === 'Chatarra' ? (scrapRates[karat] || 0) : (rates[karat] || 0);
-            const saleRate = type === 'Chatarra' ? (scrapSaleRates[karat] || 0) : (saleRates[karat] || 0);
-            const label = document.getElementById('item-sale-per-g-label');
-
-            document.getElementById('item-cost-per-g').value = Number(buyRate).toFixed(2);
-            document.getElementById('item-sale-per-g').value = Number(saleRate).toFixed(2);
-            if (label) {
-                label.textContent = type === 'Chatarra' ? 'Precio de compra joyería (USD/g)' : 'Precio de Venta (USD/g)';
-            }
-            toggleCategoryField();
-            updateModalPreview();
-        }
-
-        function toggleCategoryField() {
-            const type = document.getElementById('item-type').value;
-            const wrapper = document.getElementById('item-category-wrapper');
-            if (wrapper) {
-                wrapper.classList.toggle('hidden', type !== 'Joya');
-            }
-        }
-
         function openAddModal() {
-            itemForm.reset();
-            document.getElementById('edit-item-id').value = '';
             document.getElementById('modal-title').textContent = 'Registrar Nueva Pieza';
+            document.getElementById('item-form').reset();
+            document.getElementById('item-id').value = '';
             document.getElementById('item-type').value = 'Joya';
-            document.getElementById('item-category').value = 'Anillo';
-            document.getElementById('item-karat').value = '18K';
-            document.getElementById('item-stone').value = '0.00';
-            syncModalCostPerGram();
-            itemModal.classList.remove('hidden');
-            itemModal.classList.add('flex');
+            document.getElementById('item-karat').value = '14K';
+            document.getElementById('item-stone').value = '0';
+            syncModalRates();
+            modal.classList.remove('hidden');
         }
-
         window.openEditModal = function(id) {
             const item = inventory.find(i => i.id === id);
             if (!item) return;
-            const typeVal = item.type || 'Joya';
-            const costPerG = Number(item.costPerGram || 0);
-            const salePerG = costPerG * (1 + (Number(item.marginPercent || 0) / 100));
-            const label = document.getElementById('item-sale-per-g-label');
-
-            document.getElementById('edit-item-id').value = item.id;
             document.getElementById('modal-title').textContent = 'Editar Pieza';
-            document.getElementById('item-name').value = item.name || '';
-            document.getElementById('item-type').value = typeVal;
-            document.getElementById('item-category').value = item.category || 'Anillo';
-            document.getElementById('item-karat').value = item.karat || '18K';
-            document.getElementById('item-gross').value = Number(item.grossWeight || 0).toFixed(2);
-            document.getElementById('item-stone').value = Number(item.stoneWeight || 0).toFixed(2);
-            document.getElementById('item-cost-per-g').value = costPerG.toFixed(2);
-            document.getElementById('item-sale-per-g').value = salePerG.toFixed(2);
-            if (label) {
-                label.textContent = typeVal === 'Chatarra' ? 'Precio de compra joyería (USD/g)' : 'Precio de Venta (USD/g)';
-            }
+            document.getElementById('item-id').value = item.id;
+            document.getElementById('item-name').value = item.name;
+            document.getElementById('item-type').value = item.type;
+            document.getElementById('item-karat').value = item.karat;
+            if (item.category) document.getElementById('item-category').value = item.category;
+            document.getElementById('item-gross').value = item.grossWeight;
+            document.getElementById('item-stone').value = item.stoneWeight || 0;
+            document.getElementById('item-cost-gram').value = item.costPerGram;
+            document.getElementById('item-sale-gram').value = item.salePerGram;
             toggleCategoryField();
             updateModalPreview();
-            itemModal.classList.remove('hidden');
-            itemModal.classList.add('flex');
+            modal.classList.remove('hidden');
         };
+        function closeModal() { modal.classList.add('hidden'); }
+        document.getElementById('open-add-modal-btn').addEventListener('click', openAddModal);
+        document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+        document.getElementById('cancel-modal-btn').addEventListener('click', closeModal);
+        document.getElementById('item-type').addEventListener('change', syncModalRates);
+        document.getElementById('item-karat').addEventListener('change', syncModalRates);
+        ['item-gross', 'item-stone', 'item-cost-gram', 'item-sale-gram'].forEach(id => document.getElementById(id).addEventListener('input', updateModalPreview));
 
-        function closeItemModal() {
-            itemModal.classList.add('hidden');
-            itemModal.classList.remove('flex');
-        }
-
-        const openAddBtn = document.getElementById('open-add-modal-btn');
-        if (openAddBtn) openAddBtn.addEventListener('click', openAddModal);
-
-        const closeModalBtn = document.getElementById('close-modal-btn');
-        if (closeModalBtn) closeModalBtn.addEventListener('click', closeItemModal);
-
-        const cancelModalBtn = document.getElementById('cancel-modal-btn');
-        if (cancelModalBtn) cancelModalBtn.addEventListener('click', closeItemModal);
-
-        const itemTypeEl = document.getElementById('item-type');
-        if (itemTypeEl) {
-            itemTypeEl.addEventListener('change', () => {
-                toggleCategoryField();
-                syncModalCostPerGram();
-            });
-        }
-
-        const itemKaratEl = document.getElementById('item-karat');
-        if (itemKaratEl) {
-            itemKaratEl.addEventListener('change', syncModalCostPerGram);
-        }
-
-        ['item-gross', 'item-stone', 'item-cost-per-g', 'item-sale-per-g'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.addEventListener('input', updateModalPreview);
-        });
-
-        itemForm.addEventListener('submit', async (e) => {
+        document.getElementById('item-form').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const existingId = document.getElementById('edit-item-id').value;
-            const existing = existingId ? inventory.find(i => i.id === existingId) : null;
-            const typeVal = document.getElementById('item-type').value;
+            const id = document.getElementById('item-id').value || ('item-' + Date.now());
+            const existing = inventory.find(i => i.id === id);
+            const type = document.getElementById('item-type').value;
             const grossWeight = parseFloat(document.getElementById('item-gross').value) || 0;
             const stoneWeight = parseFloat(document.getElementById('item-stone').value) || 0;
-            const costPerGram = parseFloat(document.getElementById('item-cost-per-g').value) || 0;
-            const salePerGram = parseFloat(document.getElementById('item-sale-per-g').value) || 0;
             const netWeight = Math.max(0, grossWeight - stoneWeight);
+            const costPerGram = parseFloat(document.getElementById('item-cost-gram').value) || 0;
+            const salePerGram = parseFloat(document.getElementById('item-sale-gram').value) || 0;
             const totalCost = netWeight * costPerGram;
-            const saleTotal = netWeight * salePerGram;
-            const marginPercent = totalCost > 0 ? ((saleTotal - totalCost) / totalCost) * 100 : 0;
+            const totalSale = netWeight * salePerGram;
+            const marginPercent = costPerGram > 0 ? ((salePerGram - costPerGram) / costPerGram) * 100 : 0;
 
-            const itemData = {
-                id: existingId || ('item-' + Date.now()),
+            const itemObj = {
+                id,
                 name: document.getElementById('item-name').value.trim(),
-                type: typeVal,
-                category: typeVal === 'Joya' ? document.getElementById('item-category').value : '',
+                type,
+                category: type === 'Joya' ? document.getElementById('item-category').value : '',
                 karat: document.getElementById('item-karat').value,
-                status: existing ? (existing.status || 'En Stock') : 'En Stock',
                 grossWeight,
                 stoneWeight,
+                netWeight,
                 costPerGram,
-                marginPercent: Number(marginPercent.toFixed(2)),
-                createdAt: existing ? (existing.createdAt || Date.now()) : Date.now()
+                salePerGram,
+                marginPercent,
+                totalCost,
+                totalSale,
+                status: existing ? existing.status : 'En Stock',
+                createdAt: existing ? existing.createdAt : Date.now()
             };
-
-            await saveItemToCloud(itemData);
-            closeItemModal();
-            showToast(existingId ? 'Pieza actualizada' : 'Nueva pieza registrada');
+            await saveItemToCloud(itemObj);
+            closeModal();
+            showToast(existing ? 'Pieza actualizada' : 'Pieza agregada al inventario');
         });
 
-        // Recalcular automáticamente según 24K
-        const autoCalcBtn = document.getElementById('auto-calc-rates-btn');
-        if (autoCalcBtn) {
-            autoCalcBtn.addEventListener('click', () => {
-                const base24 = Number(rates['24K']) || 0;
-                KARATS.forEach(k => {
-                    rates[k] = Number((base24 * PURITY_FACTORS[k]).toFixed(2));
-                });
-                saveRatesToCloud();
-                renderRates();
-                renderKPIs();
-                syncSimSaleRateInput();
-                updateSimulator();
-                showToast('Tarifas recalculadas según 24K');
-            });
-        }
+        window.markSold = async function(id) {
+            const item = inventory.find(i => i.id === id);
+            if (!item) return;
+            await saveItemToCloud({ ...item, status: 'Vendido', soldAt: Date.now() });
+            showToast('Pieza marcada como vendida');
+        };
+        window.restoreStock = async function(id) {
+            const item = inventory.find(i => i.id === id);
+            if (!item) return;
+            await saveItemToCloud({ ...item, status: 'En Stock' });
+            showToast('Pieza restaurada a inventario');
+        };
+        window.removeItem = async function(id) {
+            await deleteItemFromCloud(id);
+            showToast('Pieza eliminada');
+        };
 
-        // Filtros y búsqueda
-        ['search-input', 'filter-type', 'filter-karat', 'filter-status'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.addEventListener('input', renderFullInventory);
-        });
-
-        // ==========================================
-        // EXPORTAR A CSV / EXCEL
-        // ==========================================
-        document.getElementById('export-csv-btn').addEventListener('click', () => {
-            if (inventory.length === 0) {
-                showToast('No hay datos para exportar');
-                return;
+        // Usuarios & Auth
+        function updateAuthUI() {
+            const overlay = document.getElementById('login-overlay');
+            if (activeSessionUser) {
+                overlay.classList.add('hidden');
+                document.getElementById('active-user-name').textContent = activeSessionUser.name;
+                document.getElementById('active-user-role').textContent = activeSessionUser.role;
+            } else {
+                overlay.classList.remove('hidden');
             }
-            const headers = ['Producto', 'Tipo', 'Kilataje', 'Peso Bruto (g)', 'Piedra (g)', 'Peso Neto (g)', 'Costo/g (USD)', 'Costo Total (USD)', 'Venta Sugerida (USD)', 'Ganancia (USD)', 'Estado'];
-            const rows = inventory.map(item => {
-                const m = calcItemMetrics(item);
-                return [
-                    `"${item.name.replace(/"/g, '""')}"`,
-                    item.type || 'Joya',
-                    item.karat,
-                    Number(item.grossWeight).toFixed(2),
-                    Number(item.stoneWeight).toFixed(2),
-                    m.netWeight.toFixed(2),
-                    Number(item.costPerGram).toFixed(2),
-                    m.totalCost.toFixed(2),
-                    m.salePrice.toFixed(2),
-                    m.profit.toFixed(2),
-                    item.status
-                ].join(',');
-            });
+        }
+        function renderUsers() {
+            const tbody = document.getElementById('users-list-tbody');
+            const badge = document.getElementById('users-count-badge');
+            badge.textContent = `${appUsers.length} ${appUsers.length === 1 ? 'usuario' : 'usuarios'}`;
+            tbody.innerHTML = appUsers.map(u => {
+                const isSelf = activeSessionUser && activeSessionUser.id === u.id;
+                const roleBadge = u.role === 'Administrador'
+                    ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-gold/15 text-gold border border-gold/30">Administrador</span>`
+                    : `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-neutral-700/40 text-neutral-300 border border-neutral-600/40">Vendedor</span>`;
+                return `
+                    <tr class="hover:bg-neutral-800/30">
+                        <td class="px-5 py-3.5 font-medium text-white">${u.name}${isSelf ? ' <span class="text-[10px] text-emerald-400">(Tú)</span>' : ''}</td>
+                        <td class="px-4 py-3.5 text-neutral-300 font-mono text-xs">${u.username}</td>
+                        <td class="px-4 py-3.5 text-center">${roleBadge}</td>
+                        <td class="px-5 py-3.5 text-right">
+                            ${!isSelf && appUsers.length > 1
+                                ? `<button onclick="removeUser('${u.id}')" class="p-1.5 rounded-lg text-neutral-400 hover:text-red-400 hover:bg-red-500/10"><i data-lucide="trash-2" class="w-4 h-4"></i></button>`
+                                : `<span class="text-[10px] text-neutral-500">Activo</span>`
+                            }
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+        window.removeUser = async function(id) {
+            await deleteUserFromCloud(id);
+            showToast('Usuario eliminado');
+        };
 
-            const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = url;
-            link.setAttribute('download', `CALYPEL_Inventario_${new Date().toISOString().slice(0,10)}.csv`);
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            showToast('Inventario exportado a CSV');
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value.trim().toLowerCase();
+            const pass = document.getElementById('login-password').value;
+            const found = appUsers.find(u => u.username.toLowerCase() === username && u.pass === pass);
+            if (found) {
+                activeSessionUser = found;
+                localStorage.setItem(LOCAL_KEYS.session, JSON.stringify({ id: found.id, username: found.username }));
+                document.getElementById('login-error').classList.add('hidden');
+                e.target.reset();
+                updateAuthUI();
+                renderUsers();
+                showToast(`Bienvenido, ${found.name}`);
+            } else {
+                document.getElementById('login-error').classList.remove('hidden');
+            }
+        });
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            activeSessionUser = null;
+            localStorage.removeItem(LOCAL_KEYS.session);
+            updateAuthUI();
+            showToast('Sesión cerrada');
+        });
+        document.getElementById('user-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('new-user-name').value.trim();
+            const username = document.getElementById('new-user-username').value.trim().toLowerCase();
+            const pass = document.getElementById('new-user-pass').value;
+            const role = document.getElementById('new-user-role').value;
+            if (pass.length < 4) return showToast('La contraseña debe tener al menos 4 caracteres');
+            if (appUsers.some(u => u.username.toLowerCase() === username)) return showToast('Ese nombre de usuario ya existe');
+            await saveUserToCloud({ id: 'user-' + Date.now(), name, username, pass, role, createdAt: Date.now() });
+            e.target.reset();
+            showToast(`Usuario "${name}" creado`);
         });
 
-        // ==========================================
-        // BOTÓN ACTUALIZAR SOLO PRECIOS DEL ORO
-        // ==========================================
-        const refreshGoldBtn = document.getElementById('refresh-gold-prices-btn');
-        if (refreshGoldBtn) {
-            refreshGoldBtn.addEventListener('click', () => {
-                const icon = document.getElementById('refresh-gold-icon');
-                if (icon) icon.classList.add('animate-spin');
-
-                // Leer los valores actuales de los inputs rápidos en pantalla
-                document.querySelectorAll('.quick-rate-input').forEach(inp => {
-                    const k = inp.dataset.karat;
-                    const val = parseFloat(inp.value);
-                    if (!isNaN(val) && val >= 0) {
-                        rates[k] = val;
-                    }
-                });
-
-                // Actualizar solo los precios, KPIs y simulador sin recargar la página
-                setTimeout(() => {
-                    saveRatesToCloud();
-                    renderRates();
-                    renderKPIs();
-                    syncSimSaleRateInput();
-                    updateSimulator();
-                    const newIcon = document.getElementById('refresh-gold-icon');
-                    if (newIcon) newIcon.classList.remove('animate-spin');
-                    showToast('Precios del oro actualizados');
-                }, 450);
-            });
-        }
-
-        // Arrancar aplicación
+        // Arranque
         lucide.createIcons();
         loadFromLocal();
+        loadUsersLocal();
+        updateAuthUI();
         renderRates();
+        syncSimRates();
         renderAll();
+        renderUsers();
         initFirebase();
     </script>
 </body>

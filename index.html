@@ -805,12 +805,71 @@
         // ==========================================
         // INICIALIZACIÓN FIREBASE
         // ==========================================
+        const LOCAL_KEYS = {
+            inventory: 'calypel_inventory_v1',
+            rates: 'calypel_rates_v1'
+        };
+
+        function loadFromLocal() {
+            try {
+                const savedRates = localStorage.getItem(LOCAL_KEYS.rates);
+                if (savedRates) {
+                    const data = JSON.parse(savedRates);
+                    if (data.joya) rates = { ...rates, ...data.joya };
+                    if (data.chatarra) scrapRates = { ...scrapRates, ...data.chatarra };
+                    if (data.ventaJoya) saleRates = { ...saleRates, ...data.ventaJoya };
+                    if (data.ventaChatarra) scrapSaleRates = { ...scrapSaleRates, ...data.ventaChatarra };
+                }
+                const savedInv = localStorage.getItem(LOCAL_KEYS.inventory);
+                if (savedInv) {
+                    inventory = JSON.parse(savedInv);
+                } else {
+                    inventory = [...sampleItems];
+                    saveToLocalInventory();
+                }
+            } catch (err) {
+                console.warn('Error leyendo datos locales:', err);
+                inventory = [...sampleItems];
+            }
+        }
+
+        function saveToLocalRates() {
+            try {
+                localStorage.setItem(LOCAL_KEYS.rates, JSON.stringify({
+                    joya: rates,
+                    chatarra: scrapRates,
+                    ventaJoya: saleRates,
+                    ventaChatarra: scrapSaleRates
+                }));
+            } catch (err) {
+                console.warn('Error guardando tarifas locales:', err);
+            }
+        }
+
+        function saveToLocalInventory() {
+            try {
+                localStorage.setItem(LOCAL_KEYS.inventory, JSON.stringify(inventory));
+            } catch (err) {
+                console.warn('Error guardando inventario local:', err);
+            }
+        }
+
         async function initFirebase() {
             try {
-                if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-                    throw new Error('Modo local temporal');
-                }
-                const firebaseConfig = JSON.parse(__firebase_config);
+                // Configuración real de tu proyecto Firebase (CALYPEL)
+                const defaultFirebaseConfig = {
+                    apiKey: "AIzaSyCpAPK1hVf1kHnOLfpk98lUQzN5dImkD_0",
+                    authDomain: "calypel.firebaseapp.com",
+                    projectId: "calypel",
+                    storageBucket: "calypel.firebasestorage.app",
+                    messagingSenderId: "914341031875",
+                    appId: "1:914341031875:web:fb9b7d071e09eea9e0d776"
+                };
+
+                const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
+                    ? JSON.parse(__firebase_config)
+                    : defaultFirebaseConfig;
+
                 const app = initializeApp(firebaseConfig);
                 auth = getAuth(app);
                 db = getFirestore(app);
@@ -868,17 +927,20 @@
                 }, (err) => console.error('Error escuchando inventario:', err));
 
             } catch (e) {
-                console.warn('Iniciando con datos de demostración en sesión:', e.message);
+                console.warn('Iniciando con guardado local permanente:', e.message);
                 useCloud = false;
-                inventory = [...sampleItems];
-                setSyncStatus(false, 'Modo demostración (sesión actual)');
+                loadFromLocal();
+                setSyncStatus(true, 'Guardado local permanente activo');
                 renderRates();
                 renderAll();
             }
         }
 
         async function saveRatesToCloud() {
-            if (!useCloud || !currentUser) return;
+            if (!useCloud || !currentUser) {
+                saveToLocalRates();
+                return;
+            }
             try {
                 const ratesDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'rates');
                 await setDoc(ratesDocRef, { joya: rates, chatarra: scrapRates, ventaJoya: saleRates, ventaChatarra: scrapSaleRates });
@@ -892,6 +954,7 @@
                 const idx = inventory.findIndex(i => i.id === item.id);
                 if (idx >= 0) inventory[idx] = item;
                 else inventory.unshift(item);
+                saveToLocalInventory();
                 renderAll();
                 return;
             }
@@ -902,6 +965,7 @@
         async function deleteItemFromCloud(id) {
             if (!useCloud || !currentUser) {
                 inventory = inventory.filter(i => i.id !== id);
+                saveToLocalInventory();
                 renderAll();
                 return;
             }

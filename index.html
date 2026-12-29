@@ -555,7 +555,7 @@
                     <label class="block text-xs text-neutral-400 mb-1.5">Nombre / Descripción *</label>
                     <input type="text" id="item-name" required placeholder="Ej. Cadena Cubana 60cm o Lote Oro" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-gold">
                 </div>
-                <div class="grid grid-cols-3 gap-3">
+                <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs text-neutral-400 mb-1.5">Tipo *</label>
                         <select id="item-type" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
@@ -573,24 +573,28 @@
                             <option value="10K">10K</option>
                         </select>
                     </div>
-                    <div>
-                        <label class="block text-xs text-neutral-400 mb-1.5">Estado *</label>
-                        <select id="item-status" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
-                            <option value="En Stock">En Stock</option>
-                            <option value="Reservado">Reservado</option>
-                            <option value="Vendido">Vendido</option>
-                        </select>
-                    </div>
+                </div>
+
+                <!-- Submenú dinámico: Categoría de Joya -->
+                <div id="item-category-wrapper">
+                    <label class="block text-xs text-neutral-400 mb-1.5">Categoría de Joya</label>
+                    <select id="item-category" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
+                        <option value="Anillo">Anillo</option>
+                        <option value="Cadena">Cadena</option>
+                        <option value="Pulsera">Pulsera</option>
+                        <option value="Tobillera">Tobillera</option>
+                        <option value="Dije">Dije</option>
+                    </select>
                 </div>
 
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs text-neutral-400 mb-1.5">Peso Bruto (g) *</label>
-                        <input type="number" id="item-gross" required min="0.01" step="0.01" placeholder="0.00" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
+                        <input type="number" id="item-gross" required min="0" step="0.01" placeholder="0.00" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
                     </div>
                     <div>
                         <label class="block text-xs text-neutral-400 mb-1.5">Deducción Piedra (g)</label>
-                        <input type="number" id="item-stone" min="0" step="0.01" value="0.00" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
+                        <input type="number" id="item-stone" value="0.00" min="0" step="0.01" placeholder="0.00" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
                     </div>
                 </div>
 
@@ -600,28 +604,32 @@
                         <input type="number" id="item-cost-per-g" required min="0" step="0.01" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
                     </div>
                     <div>
-                        <label class="block text-xs text-neutral-400 mb-1.5">Margen Venta (%)</label>
-                        <input type="number" id="item-margin" value="25" min="0" step="1" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
+                        <label id="item-sale-per-g-label" class="block text-xs text-neutral-400 mb-1.5">Precio de Venta (USD/g)</label>
+                        <input type="number" id="item-sale-per-g" required min="0" step="0.01" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
                     </div>
                 </div>
 
-                <!-- Resumen de Cálculo en Vivo -->
-                <div class="bg-obsidian/90 border border-neutral-800 rounded-xl p-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-                    <div>
-                        <span class="block text-[10px] text-neutral-500 uppercase">Peso Neto</span>
-                        <span id="preview-net" class="text-sm font-semibold text-white">0.00 g</span>
+                <!-- Resumen de Cálculo en Vivo (igual al Simulador) -->
+                <div class="bg-obsidian/90 border border-neutral-800 rounded-xl p-4 space-y-2 text-xs">
+                    <div class="flex justify-between">
+                        <span class="text-neutral-400">Peso Neto en Oro:</span>
+                        <span id="preview-net" class="font-semibold text-white">0.00 g</span>
                     </div>
-                    <div>
-                        <span class="block text-[10px] text-neutral-500 uppercase">Costo Total</span>
-                        <span id="preview-cost" class="text-sm font-semibold text-white">$0.00</span>
+                    <div class="flex justify-between">
+                        <span class="text-neutral-400">Costo Total Compra:</span>
+                        <span id="preview-cost" class="font-semibold text-white">$0.00</span>
                     </div>
-                    <div>
-                        <span class="block text-[10px] text-neutral-500 uppercase">Venta Sug.</span>
-                        <span id="preview-sale" class="text-sm font-semibold gold-gradient-text">$0.00</span>
+                    <div class="flex justify-between">
+                        <span class="text-neutral-400">Venta (Solo Oro):</span>
+                        <span id="preview-sale" class="font-semibold gold-gradient-text">$0.00</span>
                     </div>
-                    <div>
-                        <span class="block text-[10px] text-neutral-500 uppercase">Ganancia</span>
-                        <span id="preview-profit" class="text-sm font-semibold text-emerald-400">$0.00</span>
+                    <div class="flex justify-between">
+                        <span class="text-neutral-400">Venta (Peso Total):</span>
+                        <span id="preview-sale-gross" class="font-semibold text-gold-light">$0.00</span>
+                    </div>
+                    <div class="flex justify-between pt-2 border-t border-neutral-800">
+                        <span class="text-neutral-400">Ganancia Proyectada:</span>
+                        <span id="preview-profit" class="font-semibold text-emerald-400">$0.00</span>
                     </div>
                 </div>
 
@@ -886,8 +894,8 @@
                 useCloud = true;
                 setSyncStatus(true, 'Guardado en la nube activo');
 
-                // Escuchar tarifas
-                const ratesDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'rates');
+                // Escuchar tarifas en ruta pública compartida de tu proyecto
+                const ratesDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'rates');
                 onSnapshot(ratesDocRef, (snap) => {
                     if (snap.exists()) {
                         const data = snap.data();
@@ -907,15 +915,21 @@
                         if (data.ventaChatarra) {
                             scrapSaleRates = { ...scrapSaleRates, ...data.ventaChatarra };
                         }
+                        saveToLocalRates();
                         renderRates();
                         renderAll();
                     } else {
-                        setDoc(ratesDocRef, { joya: rates, chatarra: scrapRates, ventaJoya: saleRates, ventaChatarra: scrapSaleRates }).catch(() => {});
+                        setDoc(ratesDocRef, { joya: rates, chatarra: scrapRates, ventaJoya: saleRates, ventaChatarra: scrapSaleRates }).catch((err) => {
+                            console.error('Error inicializando tarifas:', err);
+                        });
                     }
-                }, (err) => console.error('Error escuchando tarifas:', err));
+                }, (err) => {
+                    console.error('Error escuchando tarifas:', err);
+                    setSyncStatus(false, 'Error de permisos en la nube');
+                });
 
-                // Escuchar inventario
-                const itemsColRef = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'inventory');
+                // Escuchar inventario en ruta pública compartida de tu proyecto
+                const itemsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'inventory');
                 onSnapshot(itemsColRef, (snapshot) => {
                     if (snapshot.empty) {
                         inventory = [];
@@ -923,8 +937,12 @@
                         inventory = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
                         inventory.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
                     }
+                    saveToLocalInventory();
                     renderAll();
-                }, (err) => console.error('Error escuchando inventario:', err));
+                }, (err) => {
+                    console.error('Error escuchando inventario:', err);
+                    setSyncStatus(false, 'Error de permisos en la nube');
+                });
 
             } catch (e) {
                 console.warn('Iniciando con guardado local permanente:', e.message);
@@ -937,40 +955,47 @@
         }
 
         async function saveRatesToCloud() {
-            if (!useCloud || !currentUser) {
-                saveToLocalRates();
-                return;
-            }
+            saveToLocalRates();
+            if (!useCloud || !currentUser) return;
             try {
-                const ratesDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'rates');
+                const ratesDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'rates');
                 await setDoc(ratesDocRef, { joya: rates, chatarra: scrapRates, ventaJoya: saleRates, ventaChatarra: scrapSaleRates });
             } catch (e) {
                 console.error('Error guardando tarifas:', e);
+                showToast('Error al guardar en la nube (revisa reglas de Firestore)');
             }
         }
 
         async function saveItemToCloud(item) {
-            if (!useCloud || !currentUser) {
-                const idx = inventory.findIndex(i => i.id === item.id);
-                if (idx >= 0) inventory[idx] = item;
-                else inventory.unshift(item);
-                saveToLocalInventory();
-                renderAll();
-                return;
+            const idx = inventory.findIndex(i => i.id === item.id);
+            if (idx >= 0) inventory[idx] = item;
+            else inventory.unshift(item);
+            saveToLocalInventory();
+            renderAll();
+
+            if (!useCloud || !currentUser) return;
+            try {
+                const itemRef = doc(db, 'artifacts', appId, 'public', 'data', 'inventory', item.id);
+                await setDoc(itemRef, item);
+            } catch (e) {
+                console.error('Error guardando pieza:', e);
+                showToast('Error al guardar pieza en la nube');
             }
-            const itemRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'inventory', item.id);
-            await setDoc(itemRef, item);
         }
 
         async function deleteItemFromCloud(id) {
-            if (!useCloud || !currentUser) {
-                inventory = inventory.filter(i => i.id !== id);
-                saveToLocalInventory();
-                renderAll();
-                return;
+            inventory = inventory.filter(i => i.id !== id);
+            saveToLocalInventory();
+            renderAll();
+
+            if (!useCloud || !currentUser) return;
+            try {
+                const itemRef = doc(db, 'artifacts', appId, 'public', 'data', 'inventory', id);
+                await deleteDoc(itemRef);
+            } catch (e) {
+                console.error('Error eliminando pieza:', e);
+                showToast('Error al eliminar en la nube');
             }
-            const itemRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'inventory', id);
-            await deleteDoc(itemRef);
         }
 
         // ==========================================
@@ -1498,6 +1523,186 @@
             confirmModal.classList.remove('flex');
         });
 
+        // ==========================================
+        // MODAL: AGREGAR / EDITAR PIEZA
+        // ==========================================
+        const itemModal = document.getElementById('item-modal');
+        const itemForm = document.getElementById('item-form');
+
+        function updateModalPreview() {
+            const gross = parseFloat(document.getElementById('item-gross').value) || 0;
+            const stone = parseFloat(document.getElementById('item-stone').value) || 0;
+            const costPerG = parseFloat(document.getElementById('item-cost-per-g').value) || 0;
+            const salePerG = parseFloat(document.getElementById('item-sale-per-g').value) || 0;
+
+            const net = Math.max(0, gross - stone);
+            const totalCost = net * costPerG;
+            const saleNet = net * salePerG;
+            const saleGross = gross * salePerG;
+            const profitNet = saleNet - totalCost;
+            const profitGross = saleGross - totalCost;
+
+            document.getElementById('preview-net').textContent = fmtGrams(net);
+            document.getElementById('preview-cost').textContent = fmtMoney(totalCost);
+            document.getElementById('preview-sale').textContent = fmtMoney(saleNet);
+            document.getElementById('preview-sale-gross').textContent = fmtMoney(saleGross);
+
+            const profitEl = document.getElementById('preview-profit');
+            if (stone > 0) {
+                const pNetStr = (profitNet >= 0 ? '+' : '') + fmtMoney(profitNet);
+                const pGrossStr = (profitGross >= 0 ? '+' : '') + fmtMoney(profitGross);
+                profitEl.textContent = `${pNetStr} — ${pGrossStr}`;
+            } else {
+                profitEl.textContent = (profitNet >= 0 ? '+' : '') + fmtMoney(profitNet);
+            }
+        }
+
+        function syncModalCostPerGram() {
+            const type = document.getElementById('item-type').value;
+            const karat = document.getElementById('item-karat').value;
+            const buyRate = type === 'Chatarra' ? (scrapRates[karat] || 0) : (rates[karat] || 0);
+            const saleRate = type === 'Chatarra' ? (scrapSaleRates[karat] || 0) : (saleRates[karat] || 0);
+            const label = document.getElementById('item-sale-per-g-label');
+
+            document.getElementById('item-cost-per-g').value = Number(buyRate).toFixed(2);
+            document.getElementById('item-sale-per-g').value = Number(saleRate).toFixed(2);
+            if (label) {
+                label.textContent = type === 'Chatarra' ? 'Precio de compra joyería (USD/g)' : 'Precio de Venta (USD/g)';
+            }
+            toggleCategoryField();
+            updateModalPreview();
+        }
+
+        function toggleCategoryField() {
+            const type = document.getElementById('item-type').value;
+            const wrapper = document.getElementById('item-category-wrapper');
+            if (wrapper) {
+                wrapper.classList.toggle('hidden', type !== 'Joya');
+            }
+        }
+
+        function openAddModal() {
+            itemForm.reset();
+            document.getElementById('edit-item-id').value = '';
+            document.getElementById('modal-title').textContent = 'Registrar Nueva Pieza';
+            document.getElementById('item-type').value = 'Joya';
+            document.getElementById('item-category').value = 'Anillo';
+            document.getElementById('item-karat').value = '18K';
+            document.getElementById('item-stone').value = '0.00';
+            syncModalCostPerGram();
+            itemModal.classList.remove('hidden');
+            itemModal.classList.add('flex');
+        }
+
+        window.openEditModal = function(id) {
+            const item = inventory.find(i => i.id === id);
+            if (!item) return;
+            const typeVal = item.type || 'Joya';
+            const costPerG = Number(item.costPerGram || 0);
+            const salePerG = costPerG * (1 + (Number(item.marginPercent || 0) / 100));
+            const label = document.getElementById('item-sale-per-g-label');
+
+            document.getElementById('edit-item-id').value = item.id;
+            document.getElementById('modal-title').textContent = 'Editar Pieza';
+            document.getElementById('item-name').value = item.name || '';
+            document.getElementById('item-type').value = typeVal;
+            document.getElementById('item-category').value = item.category || 'Anillo';
+            document.getElementById('item-karat').value = item.karat || '18K';
+            document.getElementById('item-gross').value = Number(item.grossWeight || 0).toFixed(2);
+            document.getElementById('item-stone').value = Number(item.stoneWeight || 0).toFixed(2);
+            document.getElementById('item-cost-per-g').value = costPerG.toFixed(2);
+            document.getElementById('item-sale-per-g').value = salePerG.toFixed(2);
+            if (label) {
+                label.textContent = typeVal === 'Chatarra' ? 'Precio de compra joyería (USD/g)' : 'Precio de Venta (USD/g)';
+            }
+            toggleCategoryField();
+            updateModalPreview();
+            itemModal.classList.remove('hidden');
+            itemModal.classList.add('flex');
+        };
+
+        function closeItemModal() {
+            itemModal.classList.add('hidden');
+            itemModal.classList.remove('flex');
+        }
+
+        const openAddBtn = document.getElementById('open-add-modal-btn');
+        if (openAddBtn) openAddBtn.addEventListener('click', openAddModal);
+
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        if (closeModalBtn) closeModalBtn.addEventListener('click', closeItemModal);
+
+        const cancelModalBtn = document.getElementById('cancel-modal-btn');
+        if (cancelModalBtn) cancelModalBtn.addEventListener('click', closeItemModal);
+
+        const itemTypeEl = document.getElementById('item-type');
+        if (itemTypeEl) {
+            itemTypeEl.addEventListener('change', () => {
+                toggleCategoryField();
+                syncModalCostPerGram();
+            });
+        }
+
+        const itemKaratEl = document.getElementById('item-karat');
+        if (itemKaratEl) {
+            itemKaratEl.addEventListener('change', syncModalCostPerGram);
+        }
+
+        ['item-gross', 'item-stone', 'item-cost-per-g', 'item-sale-per-g'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener('input', updateModalPreview);
+        });
+
+        itemForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const existingId = document.getElementById('edit-item-id').value;
+            const existing = existingId ? inventory.find(i => i.id === existingId) : null;
+            const typeVal = document.getElementById('item-type').value;
+            const grossWeight = parseFloat(document.getElementById('item-gross').value) || 0;
+            const stoneWeight = parseFloat(document.getElementById('item-stone').value) || 0;
+            const costPerGram = parseFloat(document.getElementById('item-cost-per-g').value) || 0;
+            const salePerGram = parseFloat(document.getElementById('item-sale-per-g').value) || 0;
+            const netWeight = Math.max(0, grossWeight - stoneWeight);
+            const totalCost = netWeight * costPerGram;
+            const saleTotal = netWeight * salePerGram;
+            const marginPercent = totalCost > 0 ? ((saleTotal - totalCost) / totalCost) * 100 : 0;
+
+            const itemData = {
+                id: existingId || ('item-' + Date.now()),
+                name: document.getElementById('item-name').value.trim(),
+                type: typeVal,
+                category: typeVal === 'Joya' ? document.getElementById('item-category').value : '',
+                karat: document.getElementById('item-karat').value,
+                status: existing ? (existing.status || 'En Stock') : 'En Stock',
+                grossWeight,
+                stoneWeight,
+                costPerGram,
+                marginPercent: Number(marginPercent.toFixed(2)),
+                createdAt: existing ? (existing.createdAt || Date.now()) : Date.now()
+            };
+
+            await saveItemToCloud(itemData);
+            closeItemModal();
+            showToast(existingId ? 'Pieza actualizada' : 'Nueva pieza registrada');
+        });
+
+        // Recalcular automáticamente según 24K
+        const autoCalcBtn = document.getElementById('auto-calc-rates-btn');
+        if (autoCalcBtn) {
+            autoCalcBtn.addEventListener('click', () => {
+                const base24 = Number(rates['24K']) || 0;
+                KARATS.forEach(k => {
+                    rates[k] = Number((base24 * PURITY_FACTORS[k]).toFixed(2));
+                });
+                saveRatesToCloud();
+                renderRates();
+                renderKPIs();
+                syncSimSaleRateInput();
+                updateSimulator();
+                showToast('Tarifas recalculadas según 24K');
+            });
+        }
+
         // Filtros y búsqueda
         ['search-input', 'filter-type', 'filter-karat', 'filter-status'].forEach(id => {
             const el = document.getElementById(id);
@@ -1576,7 +1781,9 @@
 
         // Arrancar aplicación
         lucide.createIcons();
+        loadFromLocal();
         renderRates();
+        renderAll();
         initFirebase();
     </script>
 </body>

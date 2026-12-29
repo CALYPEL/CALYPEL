@@ -739,14 +739,17 @@
                 useCloud = true;
                 setSyncStatus(true, 'Guardado en la nube activo');
 
-                onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'settings_rates'), (snap) => {
+                onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'rates'), (snap) => {
                     if (snap.exists()) {
                         rates = { ...DEFAULT_RATES, ...snap.data() };
                         saveToLocalRates();
                         renderRates();
                         syncSimRates();
                     }
-                }, () => setSyncStatus(false, 'Error leyendo tarifas'));
+                }, (err) => {
+                    console.error('Error leyendo tarifas:', err);
+                    setSyncStatus(false, 'Error leyendo tarifas');
+                });
 
                 onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'inventory'), (snapshot) => {
                     inventory = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -775,14 +778,14 @@
                 }, () => {});
             } catch (e) {
                 console.warn('Modo local activo:', e);
-                setSyncStatus(false, 'Modo local (sin conexión nube)');
+                setSyncStatus(false, 'Modo local: ' + (e.code || 'sin conexión'));
             }
         }
 
         async function saveRatesToCloud() {
             saveToLocalRates();
             if (!useCloud || !currentUser) return;
-            try { await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings_rates'), rates); }
+            try { await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'rates'), rates); }
             catch (e) { showToast('Error al guardar tarifas en la nube'); }
         }
 

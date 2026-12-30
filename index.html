@@ -472,6 +472,10 @@
                         <option value="En Stock">En Stock</option>
                         <option value="Reservado">Reservado</option>
                     </select>
+                    <button type="button" id="open-seller-prices-btn" class="px-3.5 py-2.5 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 text-gold text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap">
+                        <i data-lucide="tags" class="w-4 h-4"></i>
+                        <span>Establecer Precios Base</span>
+                    </button>
                 </div>
             </div>
 
@@ -1130,9 +1134,54 @@
                 <select id="sell-actor-select" class="w-full bg-obsidian border border-gold/40 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-gold"></select>
             </div>
 
+            <div class="bg-obsidian border border-neutral-800 rounded-xl p-3.5 space-y-1.5 text-xs">
+                <div class="flex items-center justify-between">
+                    <span class="text-neutral-400">Costo de la pieza:</span>
+                    <span id="sell-live-cost" class="font-semibold text-white">$0.00</span>
+                </div>
+                <div class="flex items-center justify-between pt-1.5 border-t border-neutral-800 text-sm">
+                    <span class="text-neutral-300">Tu ganancia en vivo:</span>
+                    <span id="sell-live-profit" class="font-bold text-emerald-400">+$0.00</span>
+                </div>
+            </div>
+
             <div class="flex gap-3 pt-1">
                 <button type="button" id="sell-cancel-btn" class="flex-1 py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-sm text-neutral-200 transition-colors">Cancelar</button>
                 <button type="button" id="sell-confirm-btn" class="flex-1 gold-btn py-2.5 rounded-xl text-sm font-semibold">Confirmar Venta</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- MODAL: ESTABLECER PRECIOS BASE VENDEDORES -->
+    <!-- ========================================= -->
+    <div id="seller-prices-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-charcoal border border-neutral-800 rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 border-b border-neutral-800 flex items-center justify-between gap-3">
+                <div>
+                    <h3 class="font-serif text-lg font-semibold gold-gradient-text">Establecer Precios Base por Vendedor</h3>
+                    <p class="text-xs text-neutral-400 mt-0.5">Define cuánto deseas recibir de vuelta por cada joya. Edita el Precio Base Total o el Precio por Gramo y se actualizan en vivo.</p>
+                </div>
+                <button type="button" id="seller-prices-close-x" class="text-neutral-400 hover:text-white p-1 rounded-lg hover:bg-neutral-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="px-6 py-3.5 bg-obsidian/50 border-b border-neutral-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <label for="seller-prices-user-select" class="text-xs font-semibold text-gold whitespace-nowrap">Vendedor:</label>
+                    <select id="seller-prices-user-select" class="bg-charcoal border border-gold/40 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-gold min-w-[200px]"></select>
+                </div>
+                <p id="seller-prices-hint" class="text-[11px] text-neutral-400">Si un campo queda vacío, ese vendedor usará el Precio de Venta Sugerido general.</p>
+            </div>
+            <div class="p-4 sm:p-6 overflow-y-auto flex-1">
+                <div id="seller-prices-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                <div id="seller-prices-empty" class="hidden py-10 text-center text-neutral-500 text-xs">
+                    No hay joyas activas o aún no hay usuarios con rol Vendedor registrados.
+                </div>
+            </div>
+            <div class="px-6 py-4 border-t border-neutral-800 flex justify-end gap-3 bg-charcoal">
+                <button type="button" id="seller-prices-cancel-btn" class="px-4 py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-medium transition-colors">Cancelar</button>
+                <button type="button" id="seller-prices-save-btn" class="gold-btn px-5 py-2.5 rounded-xl text-xs font-semibold">Guardar Precios Base</button>
             </div>
         </div>
     </div>
@@ -1283,6 +1332,15 @@
             return { netWeight, totalCost, suggestedSale, salePrice, profit };
         }
 
+        function getSellerBasePrice(item, sellerUsername = null) {
+            const m = calcItemMetrics(item);
+            const u = sellerUsername || (activeUser ? activeUser.username : '');
+            if (u && item.sellerBasePrices && item.sellerBasePrices[u] != null && Number(item.sellerBasePrices[u]) > 0) {
+                return Number(item.sellerBasePrices[u]);
+            }
+            return m.suggestedSale;
+        }
+
         let toastTimer = null;
         function showToast(msg) {
             const toast = document.getElementById('toast');
@@ -1351,10 +1409,7 @@
         // ==========================================
         function updateAuthUI() {
             const loginScreen = document.getElementById('login-screen');
-            const navUsers = document.getElementById('nav-usuarios-btn');
             const ownerWrap = document.getElementById('owner-filter-wrapper');
-            const navSellerCat = document.getElementById('nav-seller-catalog-btn');
-            const navSellerSales = document.getElementById('nav-seller-sales-btn');
             const addBtn = document.getElementById('open-add-modal-btn');
             const exportBtn = document.getElementById('export-csv-btn');
             const sellerTabs = ['vendedor-catalogo', 'vendedor-ventas'];
@@ -1708,7 +1763,6 @@
             const oldUsername = target.username;
             users[idx] = { ...target, name: newName, username: newUsername, password: newPassword };
 
-            // Si cambió su nombre de usuario, migrar el owner de sus piezas y auditoría
             if (oldUsername !== newUsername) {
                 for (const item of inventory) {
                     if ((item.owner || 'calypel.gold') === oldUsername) {
@@ -1802,6 +1856,149 @@
             };
             return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium ${map[status] || map['En Stock']}">${status}</span>`;
         }
+
+        window.toggleItemStatus = async function(id, newStatus) {
+            const item = inventory.find(i => i.id === id);
+            if (!item) return;
+            const now = Date.now();
+            const updated = {
+                ...item,
+                status: newStatus,
+                reservedBy: newStatus === 'Reservado' ? (item.reservedBy || (activeUser ? activeUser.name : 'Admin')) : null,
+                reservedAt: newStatus === 'Reservado' ? (item.reservedAt || now) : null,
+                reservedExpiresAt: newStatus === 'Reservado' ? (item.reservedExpiresAt || (now + RESERVE_MAX_MS)) : null
+            };
+            await saveItemToCloud(updated);
+            await logAudit('inventario', `Estado: ${newStatus}`, item.name, `Cambiado por ${activeUser ? activeUser.name : 'Admin'}`);
+            showToast(`"${item.name}" ahora está ${newStatus}`);
+        };
+
+        // Modal Establecer Precios Base por Vendedor
+        const sellerPricesModal = document.getElementById('seller-prices-modal');
+        const sellerPricesUserSelect = document.getElementById('seller-prices-user-select');
+        const sellerPricesGrid = document.getElementById('seller-prices-grid');
+        const sellerPricesEmpty = document.getElementById('seller-prices-empty');
+
+        function renderSellerPricesTable() {
+            const sellerUsername = sellerPricesUserSelect.value;
+            const joyas = getScopedInventory().filter(i => (i.type || 'Joya') === 'Joya' && i.status !== 'Vendido');
+            if (!sellerUsername || !joyas.length) {
+                sellerPricesGrid.innerHTML = '';
+                sellerPricesEmpty.classList.remove('hidden');
+                return;
+            }
+            sellerPricesEmpty.classList.add('hidden');
+            sellerPricesGrid.innerHTML = joyas.map(item => {
+                const m = calcItemMetrics(item);
+                const customBase = (item.sellerBasePrices && item.sellerBasePrices[sellerUsername] != null)
+                    ? Number(item.sellerBasePrices[sellerUsername])
+                    : null;
+                const displayTotal = customBase != null ? customBase : m.suggestedSale;
+                const displayPerG = m.netWeight > 0 ? (displayTotal / m.netWeight) : 0;
+                const paidPerG = Number(item.costPerGram) || (m.netWeight > 0 ? m.totalCost / m.netWeight : 0);
+                const statusBadge = item.status === 'Reservado'
+                    ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-gold/15 text-gold border border-gold/30">Reservada</span>`
+                    : `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Disponible</span>`;
+                return `
+                    <div class="seller-price-card bg-obsidian card-border rounded-2xl p-4 flex flex-col justify-between gap-3.5" data-item-id="${item.id}" data-net-weight="${m.netWeight}">
+                        <div class="space-y-2">
+                            <div class="flex items-start justify-between gap-2">
+                                <span class="text-xs font-bold text-gold">${item.karat} • Oro ${item.goldColor || 'Amarillo'}</span>
+                                ${statusBadge}
+                            </div>
+                            <h4 class="text-sm font-semibold text-white leading-snug">${item.name}</h4>
+                            <div class="flex items-center justify-between text-[11px] text-neutral-400">
+                                <span>Peso neto: <strong class="text-neutral-200">${fmtGrams(m.netWeight)}</strong></span>
+                                ${item.category ? `<span>${item.category}${item.style ? ' · ' + item.style : ''}</span>` : ''}
+                            </div>
+                        </div>
+
+                        <div class="bg-charcoal border border-neutral-800/80 rounded-xl p-3 space-y-1.5 text-[11px]">
+                            <div class="flex items-center justify-between">
+                                <span class="text-neutral-400">Costo total:</span>
+                                <span class="font-semibold text-white">${fmtMoney(m.totalCost)}</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-neutral-400">Pagado / g:</span>
+                                <span class="font-semibold text-gold-light">${fmtMoney(paidPerG)} / g</span>
+                            </div>
+                            <div class="flex items-center justify-between pt-1 border-t border-neutral-800/80">
+                                <span class="text-neutral-400">Sug. general:</span>
+                                <span class="font-semibold text-neutral-300">${fmtMoney(m.suggestedSale)}</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5 pt-1">
+                            <div>
+                                <label class="block text-[10px] text-gold font-medium mb-1">Base / g (USD)</label>
+                                <input type="number" step="0.01" min="0" value="${displayPerG.toFixed(2)}" class="sp-rate-input w-full bg-charcoal border border-gold/40 rounded-lg px-2.5 py-1.5 text-right text-xs text-white focus:outline-none focus:border-gold">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-gold font-medium mb-1">Base Total (USD)</label>
+                                <input type="number" step="0.01" min="0" value="${displayTotal.toFixed(2)}" class="sp-total-input w-full bg-charcoal border border-gold/40 rounded-lg px-2.5 py-1.5 text-right text-xs font-semibold text-white focus:outline-none focus:border-gold">
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            sellerPricesGrid.querySelectorAll('.seller-price-card').forEach(card => {
+                const netW = parseFloat(card.dataset.netWeight) || 0;
+                const rateInp = card.querySelector('.sp-rate-input');
+                const totalInp = card.querySelector('.sp-total-input');
+                rateInp.addEventListener('input', () => {
+                    const r = parseFloat(rateInp.value) || 0;
+                    totalInp.value = (r * netW).toFixed(2);
+                });
+                totalInp.addEventListener('input', () => {
+                    const t = parseFloat(totalInp.value) || 0;
+                    rateInp.value = (netW > 0 ? t / netW : 0).toFixed(2);
+                });
+            });
+        }
+
+        const openSellerPricesBtn = document.getElementById('open-seller-prices-btn');
+        if (openSellerPricesBtn) {
+            openSellerPricesBtn.addEventListener('click', () => {
+                const sellers = users.filter(u => u.role === 'Vendedor');
+                if (!sellers.length) {
+                    sellerPricesUserSelect.innerHTML = `<option value="">Sin vendedores registrados</option>`;
+                } else {
+                    sellerPricesUserSelect.innerHTML = sellers.map(s => `<option value="${s.username}">${s.name} (${s.username})</option>`).join('');
+                }
+                renderSellerPricesTable();
+                sellerPricesModal.classList.remove('hidden');
+                sellerPricesModal.classList.add('flex');
+            });
+        }
+        sellerPricesUserSelect.addEventListener('change', renderSellerPricesTable);
+        const closeSellerPricesModal = () => {
+            sellerPricesModal.classList.add('hidden');
+            sellerPricesModal.classList.remove('flex');
+        };
+        document.getElementById('seller-prices-close-x').addEventListener('click', closeSellerPricesModal);
+        document.getElementById('seller-prices-cancel-btn').addEventListener('click', closeSellerPricesModal);
+        document.getElementById('seller-prices-save-btn').addEventListener('click', async () => {
+            const sellerUsername = sellerPricesUserSelect.value;
+            if (!sellerUsername) {
+                showToast('Registra primero un usuario con rol Vendedor');
+                return;
+            }
+            const cards = sellerPricesGrid.querySelectorAll('.seller-price-card');
+            for (const card of cards) {
+                const itemId = card.dataset.itemId;
+                const totalVal = parseFloat(card.querySelector('.sp-total-input').value);
+                const item = inventory.find(i => i.id === itemId);
+                if (!item) continue;
+                const nextPrices = { ...(item.sellerBasePrices || {}) };
+                if (!isNaN(totalVal) && totalVal > 0) {
+                    nextPrices[sellerUsername] = Number(totalVal.toFixed(2));
+                }
+                await saveItemToCloud({ ...item, sellerBasePrices: nextPrices });
+            }
+            closeSellerPricesModal();
+            showToast('Precios base actualizados para el vendedor');
+        });
 
         function renderRates() {
             const quickGrid = document.getElementById('quick-rates-grid');
@@ -1968,7 +2165,6 @@
             card.classList.toggle('hidden', !showCard);
             if (!showCard) return;
 
-            // Incluye todas las compras compartidas (En Stock, Reservado y Vendido)
             const sharedItems = getScopedInventory().filter(i => (i.owner || 'calypel.gold') === 'calypel.gold');
             const totals = {};
             let grandTotal = 0;
@@ -2089,7 +2285,12 @@
                         <td class="px-3 py-3 text-right text-white font-medium">${fmtMoney(m.totalCost)}</td>
                         <td class="px-3 py-3 text-right font-semibold text-white">${fmtMoney(m.salePrice)}</td>
                         <td class="px-3 py-3 text-right text-emerald-400 font-medium">+${fmtMoney(m.profit)}</td>
-                        <td class="px-3 py-3 text-center">${getStatusBadge(item.status)}</td>
+                        <td class="px-3 py-3 text-center">
+                            <select onchange="toggleItemStatus('${item.id}', this.value)" class="bg-obsidian border ${item.status === 'Reservado' ? 'border-gold/40 text-gold' : 'border-emerald-500/30 text-emerald-400'} rounded-lg px-2 py-1 text-[11px] font-medium focus:outline-none focus:border-gold">
+                                <option value="En Stock" ${item.status === 'En Stock' ? 'selected' : ''}>En Stock</option>
+                                <option value="Reservado" ${item.status === 'Reservado' ? 'selected' : ''}>Reservado</option>
+                            </select>
+                        </td>
                         <td class="px-4 py-3 text-right">
                             <div class="inline-flex items-center gap-1.5">
                                 <button onclick="openSellModal('${item.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30">Vender</button>
@@ -2266,7 +2467,7 @@
             const now = Date.now();
             grid.innerHTML = joyas.map(item => {
                 const m = calcItemMetrics(item);
-                const basePrice = m.suggestedSale;
+                const basePrice = getSellerBasePrice(item);
                 const isReserved = item.status === 'Reservado';
                 const hoursLeft = (isReserved && item.reservedExpiresAt)
                     ? Math.max(0, Math.ceil((item.reservedExpiresAt - now) / (1000 * 60 * 60)))
@@ -2341,24 +2542,43 @@
         function updateSellerSellProfit() {
             const item = inventory.find(i => i.id === sellerItemToSellId);
             if (!item) return;
-            const basePrice = calcItemMetrics(item).suggestedSale;
+            const m = calcItemMetrics(item);
+            const basePrice = getSellerBasePrice(item);
+            const minCost = m.totalCost;
             const val = parseFloat(sellerSellPriceInput.value) || 0;
             const extra = val - basePrice;
             const profitEl = document.getElementById('seller-sell-live-profit');
+            const belowCost = val < minCost - 0.009;
             const belowBase = val < basePrice - 0.009;
-            sellerSellWarning.classList.toggle('hidden', !belowBase);
-            sellerSellConfirmBtn.disabled = belowBase;
-            sellerSellConfirmBtn.classList.toggle('opacity-50', belowBase);
-            sellerSellConfirmBtn.classList.toggle('cursor-not-allowed', belowBase);
-            profitEl.textContent = (extra >= 0 ? '+' : '') + fmtMoney(extra);
-            profitEl.className = `font-bold ${belowBase ? 'text-red-400' : 'text-emerald-400'}`;
+
+            if (belowCost) {
+                sellerSellWarning.textContent = 'El precio está por debajo del mínimo permitido.';
+                sellerSellWarning.className = 'text-[11px] text-red-400 mt-1.5';
+                sellerSellWarning.classList.remove('hidden');
+            } else if (belowBase) {
+                sellerSellWarning.textContent = 'Precio por debajo del Precio Base (aún permitido).';
+                sellerSellWarning.className = 'text-[11px] text-gold mt-1.5';
+                sellerSellWarning.classList.remove('hidden');
+            } else {
+                sellerSellWarning.classList.add('hidden');
+            }
+
+            sellerSellConfirmBtn.disabled = belowCost;
+            sellerSellConfirmBtn.classList.toggle('opacity-50', belowCost);
+            sellerSellConfirmBtn.classList.toggle('cursor-not-allowed', belowCost);
+
+            const displayExtra = Math.max(0, extra);
+            profitEl.textContent = belowCost
+                ? '$0.00'
+                : (belowBase ? '$0.00 (Bajo base)' : '+' + fmtMoney(displayExtra));
+            profitEl.className = `font-bold ${belowCost ? 'text-red-400' : (belowBase ? 'text-gold' : 'text-emerald-400')}`;
         }
 
         window.openSellerSellModal = function(id) {
             const item = inventory.find(i => i.id === id);
             if (!item || !isSellerRole()) return;
             sellerItemToSellId = id;
-            const basePrice = calcItemMetrics(item).suggestedSale;
+            const basePrice = getSellerBasePrice(item);
             document.getElementById('seller-sell-item-name').textContent = item.name;
             document.getElementById('seller-sell-base-price').textContent = fmtMoney(basePrice);
             sellerSellPriceInput.value = basePrice.toFixed(2);
@@ -2379,10 +2599,12 @@
         sellerSellConfirmBtn.addEventListener('click', async () => {
             const item = inventory.find(i => i.id === sellerItemToSellId);
             if (!item || !isSellerRole()) return;
-            const basePrice = calcItemMetrics(item).suggestedSale;
+            const m = calcItemMetrics(item);
+            const basePrice = getSellerBasePrice(item);
+            const minCost = m.totalCost;
             const clientPrice = parseFloat(sellerSellPriceInput.value) || 0;
-            if (clientPrice < basePrice - 0.009) {
-                showToast('El precio no puede ser menor al Precio Base');
+            if (clientPrice < minCost - 0.009) {
+                showToast('El precio está por debajo del mínimo permitido');
                 return;
             }
             const sellerProfit = Math.max(0, clientPrice - basePrice);
@@ -2401,7 +2623,7 @@
             await saveItemToCloud(updated);
             await logAudit('ventas', 'Venta de vendedor', item.name, `Base: ${fmtMoney(basePrice)} | Cliente: ${fmtMoney(clientPrice)} | Ganancia vendedor: ${fmtMoney(sellerProfit)}`, 'ivan.admin', activeUser.name);
             closeSellerSellModal();
-            showToast(`¡Venta registrada! Tu ganancia: +${fmtMoney(sellerProfit)}`);
+            showToast(sellerProfit > 0 ? `¡Venta registrada! Tu ganancia: +${fmtMoney(sellerProfit)}` : '¡Venta registrada correctamente!');
         });
 
         function renderSellerSales() {
@@ -2490,6 +2712,25 @@
             itemToSellId = null;
         }
 
+        function updateAdminSellLiveProfit() {
+            const item = inventory.find(i => i.id === itemToSellId);
+            const costEl = document.getElementById('sell-live-cost');
+            const profitEl = document.getElementById('sell-live-profit');
+            if (!item || !costEl || !profitEl) return;
+            const m = calcItemMetrics(item);
+            const isScrap = (item.type || 'Joya') === 'Chatarra';
+            let cost = m.totalCost;
+            if (isScrap && m.netWeight > 0) {
+                const g = parseFloat(sellGramsInput.value) || 0;
+                cost = (m.totalCost / m.netWeight) * g;
+            }
+            const saleTotal = parseFloat(sellPriceInput.value) || 0;
+            const profit = saleTotal - cost;
+            costEl.textContent = fmtMoney(cost);
+            profitEl.textContent = (profit >= 0 ? '+' : '') + fmtMoney(profit);
+            profitEl.className = `font-bold ${profit >= 0 ? 'text-emerald-400' : 'text-red-400'}`;
+        }
+
         window.openSellModal = function(id) {
             const item = inventory.find(i => i.id === id);
             if (!item) return;
@@ -2522,6 +2763,7 @@
 
             sellModal.classList.remove('hidden');
             sellModal.classList.add('flex');
+            updateAdminSellLiveProfit();
         };
 
         document.getElementById('sell-cancel-btn').addEventListener('click', closeSellModal);
@@ -2530,11 +2772,13 @@
             const g = parseFloat(sellGramsInput.value) || 0;
             const p = parseFloat(sellPricePerGInput.value) || 0;
             sellPriceInput.value = (g * p).toFixed(2);
+            updateAdminSellLiveProfit();
         });
         sellPricePerGInput.addEventListener('input', () => {
             const g = parseFloat(sellGramsInput.value) || 0;
             const p = parseFloat(sellPricePerGInput.value) || 0;
             sellPriceInput.value = (g * p).toFixed(2);
+            updateAdminSellLiveProfit();
         });
         sellPriceInput.addEventListener('input', () => {
             const g = parseFloat(sellGramsInput.value) || 0;
@@ -2542,6 +2786,7 @@
             if (g > 0 && !sellScrapFields.classList.contains('hidden')) {
                 sellPricePerGInput.value = (total / g).toFixed(2);
             }
+            updateAdminSellLiveProfit();
         });
 
         document.getElementById('sell-confirm-btn').addEventListener('click', async () => {
@@ -2567,7 +2812,6 @@
                     return;
                 }
 
-                // Venta parcial de chatarra: descuenta gramos y crea registro vendido aparte
                 if (gramsToSell < m.netWeight - 0.009) {
                     const remainingGross = Math.max(0, (Number(item.grossWeight) || 0) - gramsToSell);
                     const updatedRemaining = {
@@ -2642,7 +2886,6 @@
             document.getElementById('confirm-modal-desc').textContent = context === 'sales' ? 'La pieza volverá automáticamente al Inventario (En Stock).' : 'Esta acción no se puede deshacer.';
             reasonWrap.classList.toggle('hidden', isTestSuperAdmin());
 
-            // Si es el usuario compartido CALYPEL Gold, pedir obligatoriamente quién realiza la acción
             const isShared = activeUser && activeUser.username === 'calypel.gold';
             actorWrap.classList.toggle('hidden', !isShared);
             if (isShared) {
@@ -2950,8 +3193,6 @@
             const karatVal = document.getElementById('item-karat').value;
             const ownerScope = existing ? (existing.owner || 'calypel.gold') : getCurrentOwnerScope();
 
-            // Si es una NUEVA compra de Chatarra y ya existe un lote activo del mismo kilataje y propietario,
-            // se suman los gramos y se registra la compra por separado en el historial del lote.
             if (!existing && typeVal === 'Chatarra') {
                 const existingScrap = inventory.find(i =>
                     i.status !== 'Vendido' &&

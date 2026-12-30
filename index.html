@@ -1234,7 +1234,9 @@
         function ensureDefaultUsers(list) {
             const out = Array.isArray(list) ? [...list] : [];
             DEFAULT_USERS.forEach(def => {
-                if (!out.some(u => u.username === def.username)) out.push({ ...def });
+                if (!out.some(u => (u.username || '').trim().toLowerCase() === def.username.toLowerCase())) {
+                    out.push({ ...def });
+                }
             });
             return out;
         }
@@ -1379,7 +1381,10 @@
             const u = document.getElementById('login-username').value.trim().toLowerCase();
             const p = document.getElementById('login-password').value.trim();
             users = ensureDefaultUsers(users);
-            const found = users.find(x => (x.username || '').trim().toLowerCase() === u && (x.password || '') === p);
+            let found = users.find(x => (x.username || '').trim().toLowerCase() === u && String(x.password || '').trim() === p);
+            if (!found) {
+                found = DEFAULT_USERS.find(x => x.username.toLowerCase() === u && x.password === p) || null;
+            }
             const err = document.getElementById('login-error');
             if (!found) {
                 err.textContent = 'Usuario o contraseña incorrectos.';

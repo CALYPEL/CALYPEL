@@ -85,8 +85,11 @@
 <body class="bg-obsidian text-white min-h-screen flex flex-col md:flex-row overflow-x-hidden">
 
     <!-- Header Móvil -->
-    <header class="md:hidden bg-charcoal border-b border-neutral-800 px-4 py-3 flex items-center justify-between sticky top-0 z-30">
-        <div class="flex items-center gap-2.5">
+    <header class="md:hidden bg-charcoal border-b border-neutral-800 px-4 py-3 flex items-center gap-3 sticky top-0 z-30">
+        <button id="mobile-menu-btn" class="p-2 rounded-lg text-neutral-300 hover:bg-neutral-800 focus:outline-none">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <button type="button" onclick="switchTab('inicio')" class="flex items-center gap-2.5 text-left focus:outline-none">
             <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-gold-light to-gold-dark flex items-center justify-center text-obsidian font-serif font-bold text-lg overflow-hidden">
                 <img src="logo.jpeg" alt="CALYPEL" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                 <span class="hidden w-full h-full items-center justify-center">C</span>
@@ -95,9 +98,6 @@
                 <h1 class="font-serif font-bold text-sm tracking-widest gold-gradient-text leading-none">CALYPEL</h1>
                 <p class="text-[9px] text-neutral-400 tracking-[0.2em] uppercase mt-0.5">Gestión de Oro</p>
             </div>
-        </div>
-        <button id="mobile-menu-btn" class="p-2 rounded-lg text-neutral-300 hover:bg-neutral-800 focus:outline-none">
-            <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
     </header>
 
@@ -108,7 +108,7 @@
     <aside id="sidebar" class="fixed md:sticky top-0 left-0 z-50 h-screen w-64 bg-charcoal border-r border-neutral-800/80 flex flex-col justify-between transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out">
         <div>
             <!-- Logo -->
-            <div class="p-6 border-b border-neutral-800/80 flex items-center gap-3">
+            <button type="button" onclick="switchTab('inicio')" class="w-full p-6 border-b border-neutral-800/80 flex items-center gap-3 text-left hover:bg-neutral-800/30 transition-colors focus:outline-none">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-light via-gold to-gold-dark flex items-center justify-center text-obsidian font-serif font-bold text-xl shadow-lg shadow-gold/10 overflow-hidden">
                     <img src="logo.jpeg" alt="CALYPEL" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <span class="hidden w-full h-full items-center justify-center">C</span>
@@ -117,7 +117,7 @@
                     <h1 class="font-serif font-bold text-lg tracking-widest gold-gradient-text leading-none">CALYPEL</h1>
                     <p class="text-[10px] text-neutral-400 tracking-[0.22em] uppercase mt-1">Gestión de Oro</p>
                 </div>
-            </div>
+            </button>
 
             <!-- Navegación -->
             <nav class="p-4 space-y-1.5" id="main-nav">
@@ -194,7 +194,7 @@
     </aside>
 
     <!-- Contenido Principal -->
-    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 space-y-6">
+    <main class="flex-1 min-w-0 p-4 pb-24 sm:p-6 md:pb-8 lg:p-8 space-y-6">
         
         <!-- Barra Superior de Sección -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-neutral-800/80">
@@ -353,7 +353,7 @@
                         En vivo • Gramos
                     </span>
                 </div>
-                <div class="w-full h-[340px] sm:h-[400px] lg:h-[420px] bg-obsidian">
+                <div class="w-full h-[250px] sm:h-[360px] lg:h-[420px] bg-obsidian">
                     <div class="tradingview-widget-container" style="height:100%;width:100%">
                         <div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
                         <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
@@ -453,7 +453,7 @@
                     <i data-lucide="search" class="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
                     <input type="text" id="search-input" placeholder="Buscar por nombre o descripción..." class="w-full bg-obsidian border border-neutral-800 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-gold">
                 </div>
-                <div class="flex flex-wrap sm:flex-nowrap gap-2.5">
+                <div class="grid grid-cols-2 sm:flex sm:flex-nowrap gap-2.5">
                     <select id="filter-type" class="bg-obsidian border border-neutral-800 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-neutral-200 focus:outline-none focus:border-gold">
                         <option value="ALL">Todos los Tipos</option>
                         <option value="Joya">Joya</option>
@@ -467,12 +467,12 @@
                         <option value="14K">14K</option>
                         <option value="10K">10K</option>
                     </select>
-                    <select id="filter-status" class="bg-obsidian border border-neutral-800 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-neutral-200 focus:outline-none focus:border-gold">
+                    <select id="filter-status" class="col-span-2 sm:col-auto bg-obsidian border border-neutral-800 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-neutral-200 focus:outline-none focus:border-gold">
                         <option value="ALL">Todos los Estados</option>
                         <option value="En Stock">En Stock</option>
                         <option value="Reservado">Reservado</option>
                     </select>
-                    <button type="button" id="open-seller-prices-btn" class="px-3.5 py-2.5 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 text-gold text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap">
+                    <button type="button" id="open-seller-prices-btn" class="col-span-2 sm:col-auto px-3.5 py-2.5 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 text-gold text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap">
                         <i data-lucide="tags" class="w-4 h-4"></i>
                         <span>Establecer Precios Base</span>
                     </button>
@@ -480,7 +480,10 @@
             </div>
 
             <div class="bg-charcoal card-border rounded-2xl overflow-hidden">
-                <div class="overflow-x-auto">
+                <!-- Vista Tarjetas (Solo Móvil) -->
+                <div id="full-inventory-mobile-cards" class="md:hidden p-3 space-y-3"></div>
+                <!-- Vista Tabla (Escritorio) -->
+                <div class="hidden md:block overflow-x-auto">
                     <table class="w-full text-left text-xs sm:text-sm whitespace-nowrap">
                         <thead class="bg-obsidian/60 text-neutral-400 uppercase text-[11px] tracking-wider border-b border-neutral-800">
                             <tr>
@@ -1220,12 +1223,41 @@
     </div>
 
     <!-- Toast de Notificaciones -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div id="toast" class="fixed bottom-20 md:bottom-5 right-4 md:right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
         <div class="bg-charcoal border border-gold/40 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-sm">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-gold"></i>
             <span id="toast-msg">Operación realizada</span>
         </div>
     </div>
+
+    <!-- Barra de Navegación Inferior Fija (Solo Móvil) -->
+    <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-charcoal/95 backdrop-blur-md border-t border-neutral-800 px-2 py-1.5 flex items-center justify-around">
+        <button data-tab="inicio" class="mobile-nav-item flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[10px] font-medium text-gold">
+            <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+            <span>Panel</span>
+        </button>
+        <button data-tab="inventario" class="mobile-nav-item flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[10px] font-medium text-neutral-400">
+            <i data-lucide="gem" class="w-5 h-5"></i>
+            <span>Inventario</span>
+        </button>
+        <button data-tab="ventas" class="mobile-nav-item flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[10px] font-medium text-neutral-400">
+            <i data-lucide="badge-dollar-sign" class="w-5 h-5"></i>
+            <span>Ventas</span>
+        </button>
+        <button data-tab="calculadora" class="mobile-nav-item flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[10px] font-medium text-neutral-400">
+            <i data-lucide="calculator" class="w-5 h-5"></i>
+            <span>Simulador</span>
+        </button>
+        <!-- Botones exclusivos para Vendedores -->
+        <button data-tab="vendedor-catalogo" class="mobile-nav-item hidden flex flex-col items-center gap-0.5 px-4 py-1 rounded-xl text-[10px] font-medium text-gold">
+            <i data-lucide="gem" class="w-5 h-5"></i>
+            <span>Catálogo</span>
+        </button>
+        <button data-tab="vendedor-ventas" class="mobile-nav-item hidden flex flex-col items-center gap-0.5 px-4 py-1 rounded-xl text-[10px] font-medium text-neutral-400">
+            <i data-lucide="badge-dollar-sign" class="w-5 h-5"></i>
+            <span>Mis Ventas</span>
+        </button>
+    </nav>
 
     <!-- Lógica de la Aplicación con Firebase Firestore -->
     <script type="module">
@@ -1440,19 +1472,27 @@
                 }
             });
 
+            document.querySelectorAll('.mobile-nav-item').forEach(b => {
+                const tab = b.dataset.tab;
+                if (sellerTabs.includes(tab)) {
+                    b.classList.toggle('hidden', !isSeller);
+                } else {
+                    b.classList.toggle('hidden', isSeller);
+                }
+            });
+
             if (ownerWrap) {
                 ownerWrap.classList.toggle('hidden', isSeller || !isTestSuperAdmin());
             }
 
             if (isSeller) {
                 window.switchTab('vendedor-catalogo');
+            } else if (!isTestSuperAdmin()) {
+                window.switchTab('inicio');
             } else {
                 const sellerCatSec = document.getElementById('tab-vendedor-catalogo');
                 const sellerSalesSec = document.getElementById('tab-vendedor-ventas');
-                const usersSection = document.getElementById('tab-usuarios');
-                const onSellerTab = (sellerCatSec && !sellerCatSec.classList.contains('hidden')) || (sellerSalesSec && !sellerSalesSec.classList.contains('hidden'));
-                const onForbiddenUsersTab = !isTestSuperAdmin() && usersSection && !usersSection.classList.contains('hidden');
-                if (onSellerTab || onForbiddenUsersTab) {
+                if ((sellerCatSec && !sellerCatSec.classList.contains('hidden')) || (sellerSalesSec && !sellerSalesSec.classList.contains('hidden'))) {
                     window.switchTab('inicio');
                 }
             }
@@ -2277,14 +2317,69 @@
             });
 
             const tbody = document.getElementById('full-inventory-tbody');
+            const mobileCards = document.getElementById('full-inventory-mobile-cards');
             const emptyMsg = document.getElementById('empty-inventory-msg');
             if (!filtered.length) {
                 tbody.innerHTML = '';
+                if (mobileCards) mobileCards.innerHTML = '';
                 emptyMsg.classList.remove('hidden');
                 return;
             }
             emptyMsg.classList.add('hidden');
             const canDelete = isTestSuperAdmin();
+            if (mobileCards) {
+                mobileCards.innerHTML = filtered.map(item => {
+                    const m = calcItemMetrics(item);
+                    const purchaseCount = getScrapPurchaseCount(item);
+                    const multiBadge = purchaseCount > 1
+                        ? `<button type="button" onclick="openHistoryModal('${item.id}')" class="ml-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-orange-500/15 text-orange-400 border border-orange-500/30"><i data-lucide="layers" class="w-3 h-3"></i>${purchaseCount} compras</button>`
+                        : '';
+                    const typeBadge = (item.type || 'Joya') === 'Chatarra'
+                        ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-orange-500/10 text-orange-400 border border-orange-500/20">Chatarra</span>`
+                        : `<span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-gold/10 text-gold border border-gold/20">Joya</span>`;
+                    return `
+                        <div class="bg-obsidian border border-neutral-800 rounded-2xl p-4 space-y-3">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-1.5 flex-wrap mb-1">
+                                        ${typeBadge}
+                                        <span class="text-xs font-bold text-gold">${item.karat}</span>
+                                        ${multiBadge}
+                                    </div>
+                                    <h4 class="text-sm font-semibold text-white leading-snug">${item.name}</h4>
+                                </div>
+                                <select onchange="toggleItemStatus('${item.id}', this.value)" class="bg-charcoal border ${item.status === 'Reservado' ? 'border-gold/40 text-gold' : 'border-emerald-500/30 text-emerald-400'} rounded-lg px-2 py-1 text-[11px] font-medium focus:outline-none focus:border-gold shrink-0">
+                                    <option value="En Stock" ${item.status === 'En Stock' ? 'selected' : ''}>En Stock</option>
+                                    <option value="Reservado" ${item.status === 'Reservado' ? 'selected' : ''}>Reservado</option>
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2 bg-charcoal border border-neutral-800/80 rounded-xl p-2.5 text-center text-[11px]">
+                                <div>
+                                    <span class="block text-neutral-500 text-[10px]">Neto / Bruto</span>
+                                    <strong class="text-gold-light">${fmtGrams(m.netWeight)}</strong>
+                                </div>
+                                <div>
+                                    <span class="block text-neutral-500 text-[10px]">Costo</span>
+                                    <strong class="text-white">${fmtMoney(m.totalCost)}</strong>
+                                </div>
+                                <div>
+                                    <span class="block text-neutral-500 text-[10px]">Venta Sug.</span>
+                                    <strong class="text-emerald-400">${fmtMoney(m.salePrice)}</strong>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="openSellModal('${item.id}')" class="flex-1 py-2.5 rounded-xl text-xs font-semibold bg-emerald-500/15 active:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 flex items-center justify-center gap-1.5">
+                                    <i data-lucide="badge-dollar-sign" class="w-4 h-4"></i> Vender
+                                </button>
+                                <button onclick="openEditModal('${item.id}')" class="px-3.5 py-2.5 rounded-xl bg-charcoal border border-neutral-700 text-neutral-200 active:border-gold">
+                                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                                </button>
+                                ${canDelete ? `<button onclick="promptDelete('${item.id}','inventory')" class="px-3.5 py-2.5 rounded-xl bg-charcoal border border-red-500/30 text-red-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
             tbody.innerHTML = filtered.map(item => {
                 const m = calcItemMetrics(item);
                 const purchaseCount = getScrapPurchaseCount(item);
@@ -3402,6 +3497,15 @@
                     ? `nav-item ${hideClass}w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors bg-gold/10 text-gold border border-gold/20`
                     : `nav-item ${hideClass}w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-neutral-400 hover:text-white hover:bg-neutral-800/60 transition-colors border border-transparent`;
             });
+            document.querySelectorAll('.mobile-nav-item').forEach(b => {
+                const isSellerBtn = sellerTabs.includes(b.dataset.tab);
+                let hideClass = '';
+                if (isSeller && !isSellerBtn) hideClass = 'hidden ';
+                else if (!isSeller && isSellerBtn) hideClass = 'hidden ';
+                b.className = b.dataset.tab === tabName
+                    ? `mobile-nav-item ${hideClass}flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[10px] font-semibold text-gold`
+                    : `mobile-nav-item ${hideClass}flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[10px] font-medium text-neutral-400`;
+            });
             const titles = {
                 inicio: ['Panel Principal', 'Resumen en tiempo real de tu inventario y valuación de oro'],
                 inventario: ['Inventario', 'Control completo de piezas, pesos netos y valuaciones'],
@@ -3420,6 +3524,7 @@
             document.getElementById('sidebar-overlay').classList.add('hidden');
         };
         document.querySelectorAll('.nav-item').forEach(b => b.addEventListener('click', () => window.switchTab(b.dataset.tab)));
+        document.querySelectorAll('.mobile-nav-item').forEach(b => b.addEventListener('click', () => window.switchTab(b.dataset.tab)));
         document.getElementById('mobile-menu-btn').addEventListener('click', () => {
             document.getElementById('sidebar').classList.remove('-translate-x-full');
             document.getElementById('sidebar-overlay').classList.remove('hidden');

@@ -1443,15 +1443,13 @@
 
             if (isSeller) {
                 window.switchTab('vendedor-catalogo');
-            } else if (!isTestSuperAdmin()) {
-                const usersSection = document.getElementById('tab-usuarios');
-                if (usersSection && !usersSection.classList.contains('hidden')) {
-                    window.switchTab('inicio');
-                }
             } else {
                 const sellerCatSec = document.getElementById('tab-vendedor-catalogo');
                 const sellerSalesSec = document.getElementById('tab-vendedor-ventas');
-                if ((sellerCatSec && !sellerCatSec.classList.contains('hidden')) || (sellerSalesSec && !sellerSalesSec.classList.contains('hidden'))) {
+                const usersSection = document.getElementById('tab-usuarios');
+                const onSellerTab = (sellerCatSec && !sellerCatSec.classList.contains('hidden')) || (sellerSalesSec && !sellerSalesSec.classList.contains('hidden'));
+                const onForbiddenUsersTab = !isTestSuperAdmin() && usersSection && !usersSection.classList.contains('hidden');
+                if (onSellerTab || onForbiddenUsersTab) {
                     window.switchTab('inicio');
                 }
             }
@@ -1938,21 +1936,40 @@
                                 <input type="number" step="0.01" min="0" value="${displayTotal.toFixed(2)}" class="sp-total-input w-full bg-charcoal border border-gold/40 rounded-lg px-2.5 py-1.5 text-right text-xs font-semibold text-white focus:outline-none focus:border-gold">
                             </div>
                         </div>
+
+                        <div class="bg-charcoal border border-neutral-800/80 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+                            <span class="text-neutral-400">Tu ganancia:</span>
+                            <span class="sp-profit-display font-bold ${(displayTotal - m.totalCost) >= 0 ? 'text-emerald-400' : 'text-red-400'}">${(displayTotal - m.totalCost) >= 0 ? '+' : ''}${fmtMoney(displayTotal - m.totalCost)}</span>
+                        </div>
                     </div>
                 `;
             }).join('');
 
             sellerPricesGrid.querySelectorAll('.seller-price-card').forEach(card => {
                 const netW = parseFloat(card.dataset.netWeight) || 0;
+                const itemId = card.dataset.itemId;
+                const itemObj = inventory.find(i => i.id === itemId);
+                const costTotal = itemObj ? calcItemMetrics(itemObj).totalCost : 0;
                 const rateInp = card.querySelector('.sp-rate-input');
                 const totalInp = card.querySelector('.sp-total-input');
+                const profitEl = card.querySelector('.sp-profit-display');
+
+                const updateCardProfit = (totalVal) => {
+                    const diff = totalVal - costTotal;
+                    profitEl.textContent = (diff >= 0 ? '+' : '') + fmtMoney(diff);
+                    profitEl.className = `sp-profit-display font-bold ${diff >= 0 ? 'text-emerald-400' : 'text-red-400'}`;
+                };
+
                 rateInp.addEventListener('input', () => {
                     const r = parseFloat(rateInp.value) || 0;
-                    totalInp.value = (r * netW).toFixed(2);
+                    const t = r * netW;
+                    totalInp.value = t.toFixed(2);
+                    updateCardProfit(t);
                 });
                 totalInp.addEventListener('input', () => {
                     const t = parseFloat(totalInp.value) || 0;
                     rateInp.value = (netW > 0 ? t / netW : 0).toFixed(2);
+                    updateCardProfit(t);
                 });
             });
         }

@@ -125,6 +125,16 @@
                     <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
                     <span>Panel</span>
                 </button>
+                <!-- Selector de Inventario (Solo visible para prueba.adminjr) -->
+                <div id="owner-filter-wrapper" class="hidden px-2 py-2 my-1 bg-obsidian/70 border border-gold/30 rounded-xl space-y-1">
+                    <label class="block text-[10px] text-gold font-semibold uppercase tracking-wider">Ver inventario de:</label>
+                    <select id="owner-filter-select" class="w-full bg-charcoal border border-neutral-700 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-gold">
+                        <option value="ALL">Todos los inventarios</option>
+                        <option value="calypel.gold">CALYPEL Gold (Compartido)</option>
+                        <option value="ivan.admin">Iván (Personal)</option>
+                        <option value="humberto.admin">Humberto (Personal)</option>
+                    </select>
+                </div>
                 <button data-tab="inventario" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-neutral-400 hover:text-white hover:bg-neutral-800/60 transition-colors border border-transparent">
                     <i data-lucide="gem" class="w-4 h-4"></i>
                     <span>Inventario</span>
@@ -142,8 +152,8 @@
                     <span>Auditoría</span>
                 </button>
                 <button id="nav-usuarios-btn" data-tab="usuarios" class="nav-item hidden w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-neutral-400 hover:text-white hover:bg-neutral-800/60 transition-colors border border-transparent">
-                    <i data-lucide="users" class="w-4 h-4"></i>
-                    <span>Usuarios</span>
+                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                    <span>Panel de Control</span>
                 </button>
             </nav>
         </div>
@@ -155,9 +165,14 @@
                     <p id="active-user-name" class="text-xs font-semibold text-white truncate">Iván</p>
                     <p id="active-user-role" class="text-[10px] text-gold">Administrador</p>
                 </div>
-                <button id="logout-btn" title="Cerrar sesión" class="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors">
-                    <i data-lucide="log-out" class="w-4 h-4"></i>
-                </button>
+                <div class="flex items-center gap-1">
+                    <button id="open-profile-btn" title="Mi Cuenta (cambiar usuario/contraseña)" class="p-1.5 rounded-lg text-neutral-400 hover:text-gold hover:bg-neutral-800 transition-colors">
+                        <i data-lucide="user-cog" class="w-4 h-4"></i>
+                    </button>
+                    <button id="logout-btn" title="Cerrar sesión" class="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors">
+                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                    </button>
+                </div>
             </div>
             <div class="bg-obsidian/80 border border-neutral-800 rounded-xl p-3">
                 <div class="flex items-center justify-between mb-1">
@@ -657,6 +672,7 @@
                             <tr>
                                 <th class="px-5 py-3.5 font-medium">Nombre</th>
                                 <th class="px-4 py-3.5 font-medium">Usuario</th>
+                                <th class="px-4 py-3.5 font-medium">Contraseña</th>
                                 <th class="px-4 py-3.5 font-medium">Categoría / Rol</th>
                                 <th class="px-5 py-3.5 font-medium text-right">Acciones</th>
                             </tr>
@@ -785,9 +801,20 @@
                         <input type="number" id="item-cost-per-g" required min="0" step="0.01" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
                     </div>
                     <div>
-                        <label id="item-sale-per-g-label" class="block text-xs text-neutral-400 mb-1.5">Precio de Venta (USD/g)</label>
-                        <input type="number" id="item-sale-per-g" required min="0" step="0.01" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
+                        <label class="block text-xs text-gold mb-1.5">Costo Total Compra (USD)</label>
+                        <input type="number" id="item-total-cost" min="0" step="0.01" placeholder="0.00" class="w-full bg-obsidian border border-gold/40 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
                     </div>
+                </div>
+
+                <div>
+                    <label id="item-sale-per-g-label" class="block text-xs text-neutral-400 mb-1.5">Precio de Venta (USD/g)</label>
+                    <input type="number" id="item-sale-per-g" required min="0" step="0.01" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
+                </div>
+
+                <!-- Quién agrega (solo visible en usuario compartido calypel.gold) -->
+                <div id="item-actor-wrapper" class="hidden">
+                    <label class="block text-xs text-gold mb-1.5">¿Quién realiza este registro? *</label>
+                    <select id="item-actor-select" class="w-full bg-obsidian border border-gold/40 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-gold"></select>
                 </div>
 
                 <!-- Motivo obligatorio SOLO al editar -->
@@ -851,6 +878,10 @@
                 <label class="block text-xs text-neutral-400 mb-1.5">Precio real de venta (USD)</label>
                 <input type="number" id="sell-price-input" min="0" step="0.01" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-lg font-bold text-white focus:outline-none focus:border-gold">
             </div>
+            <div id="sell-actor-wrapper" class="hidden">
+                <label class="block text-xs text-gold mb-1.5">¿Quién realiza esta venta? *</label>
+                <select id="sell-actor-select" class="w-full bg-obsidian border border-gold/40 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-gold"></select>
+            </div>
             <div class="flex justify-between items-center bg-obsidian border border-neutral-800 rounded-xl p-3 text-sm">
                 <span class="text-neutral-400">Ganancia en vivo:</span>
                 <span id="sell-live-profit" class="font-bold text-emerald-400">$0.00</span>
@@ -893,6 +924,10 @@
                 <p id="confirm-modal-desc" class="text-xs text-neutral-400 mt-1">Esta acción no se puede deshacer.</p>
             </div>
             <div id="delete-reason-wrapper" class="hidden text-left space-y-2.5">
+                <div id="delete-actor-wrapper" class="hidden">
+                    <label class="block text-xs text-gold mb-1">¿Quién realiza esta acción? *</label>
+                    <select id="delete-actor-select" class="w-full bg-obsidian border border-gold/40 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-gold"></select>
+                </div>
                 <div>
                     <label class="block text-xs text-neutral-400 mb-1">Motivo *</label>
                     <select id="delete-reason-select" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-gold">
@@ -910,6 +945,39 @@
                 <button id="confirm-cancel-btn" class="flex-1 py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-sm text-neutral-200 transition-colors">Cancelar</button>
                 <button id="confirm-delete-btn" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-sm text-white font-semibold transition-colors">Eliminar</button>
             </div>
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- MODAL: MI CUENTA (CAMBIAR USUARIO/CLAVE)  -->
+    <!-- ========================================= -->
+    <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-charcoal border border-neutral-800 rounded-2xl w-full max-w-sm p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 id="profile-modal-title" class="font-serif text-lg font-semibold gold-gradient-text">Mi Cuenta</h3>
+                <button id="profile-cancel-x" class="text-neutral-400 hover:text-white p-1 rounded-lg hover:bg-neutral-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="profile-form" class="space-y-3">
+                <input type="hidden" id="profile-user-id">
+                <div>
+                    <label class="block text-xs text-neutral-400 mb-1">Nombre</label>
+                    <input type="text" id="profile-name" required class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-gold">
+                </div>
+                <div>
+                    <label class="block text-xs text-neutral-400 mb-1">Usuario (login)</label>
+                    <input type="text" id="profile-username" required class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-gold">
+                </div>
+                <div>
+                    <label class="block text-xs text-neutral-400 mb-1">Contraseña</label>
+                    <input type="text" id="profile-password" required class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-gold">
+                </div>
+                <div class="flex gap-3 pt-2">
+                    <button type="button" id="profile-cancel-btn" class="flex-1 py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-sm text-neutral-200 transition-colors">Cancelar</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl gold-btn text-sm font-semibold">Guardar</button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -952,8 +1020,16 @@
         const DEFAULT_USERS = [
             { id: 'u-ivan', name: 'Iván', username: 'ivan.admin', password: 'p3loncill0$$$', role: 'Administrador' },
             { id: 'u-humberto', name: 'Humberto', username: 'humberto.admin', password: 'p3loncill0$$$', role: 'Administrador' },
+            { id: 'u-calypel', name: 'CALYPEL Gold', username: 'calypel.gold', password: 'p3loncill0$$$', role: 'Compartido' },
             { id: 'u-prueba', name: 'Admin Pruebas', username: 'prueba.adminjr', password: 'blast06', role: 'Administrador (Pruebas)' }
         ];
+        let activeOwnerFilter = 'ALL';
+
+        const OWNER_LABELS = {
+            'calypel.gold': 'CALYPEL Gold (Compartido)',
+            'ivan.admin': 'Iván',
+            'humberto.admin': 'Humberto'
+        };
 
         const LOCAL_KEYS = {
             inventory: 'calypel_inventory_v1',
@@ -962,45 +1038,154 @@
             users: 'calypel_users_v1',
             session: 'calypel_session_v1'
         };
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'calypel-gold-app';
+        let db = null, auth = null, currentUser = null, useCloud = false;
 
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'calypel-gestion-oro';
-        let db = null;
-        let auth = null;
-        let currentUser = null;
-        let useCloud = false;
+        function isTestSuperAdmin() {
+            return activeUser && activeUser.username === 'prueba.adminjr';
+        }
 
-        const isTestSuperAdmin = () => activeUser && activeUser.username === 'prueba.adminjr';
-        const fmtMoney = (val) => '$' + (Number(val) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        const fmtGrams = (val) => (Number(val) || 0).toFixed(2) + ' g';
-        const fmtDateTime = (ts) => new Date(ts || Date.now()).toLocaleString('es-SV', { dateStyle: 'short', timeStyle: 'short' });
-        const fmtMonthKey = (ts) => {
+        function fmtMoney(n) {
+            return '$' + (Number(n) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function fmtGrams(n) {
+            return (Number(n) || 0).toFixed(2) + ' g';
+        }
+
+        function fmtDateTime(ts) {
+            if (!ts) return '-';
+            return new Date(ts).toLocaleString('es-SV', {
+                day: '2-digit', month: 'short', year: 'numeric',
+                hour: '2-digit', minute: '2-digit', hour12: true
+            });
+        }
+
+        function fmtMonthKey(ts) {
             const d = new Date(ts || Date.now());
             return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-        };
-        const fmtMonthLabel = (key) => {
-            const [y, m] = key.split('-').map(Number);
+        }
+
+        function fmtMonthLabel(key) {
+            const [y, m] = String(key).split('-');
             const names = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
-            return `${names[(m - 1) || 0]} ${y}`;
-        };
+            return `${names[Number(m) - 1] || m} ${y}`;
+        }
 
         function calcItemMetrics(item) {
-            const netWeight = Math.max(0, (Number(item.grossWeight) || 0) - (Number(item.stoneWeight) || 0));
+            const gross = Number(item.grossWeight) || 0;
+            const stone = Number(item.stoneWeight) || 0;
+            const netWeight = Math.max(0, gross - stone);
             const costPerGram = Number(item.costPerGram) || 0;
             const totalCost = netWeight * costPerGram;
-            const margin = Number(item.marginPercent) || 0;
-            const suggestedSale = totalCost * (1 + margin / 100);
-            const salePrice = (item.status === 'Vendido' && item.actualSalePrice !== undefined && item.actualSalePrice !== null)
+            const marginPercent = Number(item.marginPercent) || 0;
+            const suggestedSale = totalCost * (1 + marginPercent / 100);
+            const salePrice = (item.status === 'Vendido' && item.actualSalePrice != null)
                 ? Number(item.actualSalePrice)
                 : suggestedSale;
             const profit = salePrice - totalCost;
-            return { netWeight, totalCost, salePrice, suggestedSale, profit };
+            return { netWeight, totalCost, suggestedSale, salePrice, profit };
         }
 
+        let toastTimer = null;
         function showToast(msg) {
             const toast = document.getElementById('toast');
-            document.getElementById('toast-msg').textContent = msg;
+            const toastMsg = document.getElementById('toast-msg');
+            if (!toast || !toastMsg) return;
+            toastMsg.textContent = msg;
             toast.classList.remove('translate-y-20', 'opacity-0');
-            setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2600);
+            toast.classList.add('translate-y-0', 'opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+
+        function getCurrentOwnerScope() {
+            if (!activeUser) return 'calypel.gold';
+            if (isTestSuperAdmin()) {
+                return activeOwnerFilter === 'ALL' ? 'calypel.gold' : activeOwnerFilter;
+            }
+            return activeUser.username || 'calypel.gold';
+        }
+
+        function getScopedInventory() {
+            if (!activeUser) return [];
+            if (isTestSuperAdmin()) {
+                if (activeOwnerFilter === 'ALL') return inventory;
+                return inventory.filter(i => (i.owner || 'calypel.gold') === activeOwnerFilter);
+            }
+            const myOwner = activeUser.username || 'calypel.gold';
+            return inventory.filter(i => (i.owner || 'calypel.gold') === myOwner);
+        }
+
+        function getScopedAudit() {
+            if (!activeUser) return [];
+            if (isTestSuperAdmin()) {
+                if (activeOwnerFilter === 'ALL') return auditLogs;
+                return auditLogs.filter(a => (a.owner || 'calypel.gold') === activeOwnerFilter);
+            }
+            const myOwner = activeUser.username || 'calypel.gold';
+            return auditLogs.filter(a => (a.owner || 'calypel.gold') === myOwner);
+        }
+        async function logAudit(section, action, itemName, detail, ownerOverride = null, userOverride = null) {
+            if (isTestSuperAdmin()) return;
+            const entry = {
+                id: 'aud-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+                section,
+                action,
+                itemName: itemName || '',
+                detail: detail || '',
+                owner: ownerOverride || getCurrentOwnerScope(),
+                user: userOverride || (activeUser ? activeUser.name : 'Sistema'),
+                timestamp: Date.now()
+            };
+            auditLogs.unshift(entry);
+            saveToLocalAudit();
+            renderAuditLogs();
+            if (!useCloud || !currentUser) return;
+            try {
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'audit', entry.id), entry);
+            } catch (e) {}
+        }
+
+        // ==========================================
+        // AUTENTICACIÓN Y UI DE USUARIO
+        // ==========================================
+        function updateAuthUI() {
+            const loginScreen = document.getElementById('login-screen');
+            const navUsers = document.getElementById('nav-usuarios-btn');
+            const ownerWrap = document.getElementById('owner-filter-wrapper');
+            if (!activeUser) {
+                loginScreen.classList.remove('hidden');
+                return;
+            }
+            loginScreen.classList.add('hidden');
+            document.getElementById('active-user-name').textContent = activeUser.name;
+            document.getElementById('active-user-role').textContent = activeUser.role;
+            if (navUsers) {
+                navUsers.classList.toggle('hidden', !isTestSuperAdmin());
+            }
+            if (ownerWrap) {
+                ownerWrap.classList.toggle('hidden', !isTestSuperAdmin());
+            }
+            if (!isTestSuperAdmin()) {
+                const usersSection = document.getElementById('tab-usuarios');
+                if (usersSection && !usersSection.classList.contains('hidden')) {
+                    window.switchTab('inicio');
+                }
+            }
+            renderAll();
+        }
+
+        const ownerFilterSelect = document.getElementById('owner-filter-select');
+        if (ownerFilterSelect) {
+            ownerFilterSelect.addEventListener('change', (e) => {
+                activeOwnerFilter = e.target.value;
+                renderAll();
+                showToast(`Mostrando: ${activeOwnerFilter === 'ALL' ? 'Todos los inventarios' : (OWNER_LABELS[activeOwnerFilter] || activeOwnerFilter)}`);
+            });
         }
 
         function setSyncStatus(connected, text) {
@@ -1189,45 +1374,6 @@
             } catch (e) {}
         }
 
-        async function logAudit(section, action, itemName, detail) {
-            if (isTestSuperAdmin()) return;
-            const entry = {
-                id: 'aud-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
-                section,
-                action,
-                itemName: itemName || '',
-                detail: detail || '',
-                user: activeUser ? activeUser.name : 'Sistema',
-                timestamp: Date.now()
-            };
-            auditLogs.unshift(entry);
-            saveToLocalAudit();
-            renderAuditLogs();
-            if (!useCloud || !currentUser) return;
-            try {
-                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'audit', entry.id), entry);
-            } catch (e) {}
-        }
-
-        // ==========================================
-        // AUTENTICACIÓN Y UI DE USUARIO
-        // ==========================================
-        function updateAuthUI() {
-            const loginScreen = document.getElementById('login-screen');
-            const navUsers = document.getElementById('nav-usuarios-btn');
-            if (!activeUser) {
-                loginScreen.classList.remove('hidden');
-                return;
-            }
-            loginScreen.classList.add('hidden');
-            document.getElementById('active-user-name').textContent = activeUser.name;
-            document.getElementById('active-user-role').textContent = activeUser.role;
-            if (navUsers) {
-                navUsers.classList.toggle('hidden', !isTestSuperAdmin());
-            }
-            renderAll();
-        }
-
         document.getElementById('login-form').addEventListener('submit', (e) => {
             e.preventDefault();
             const u = document.getElementById('login-username').value.trim();
@@ -1261,18 +1407,25 @@
                     <tr class="hover:bg-neutral-800/30">
                         <td class="px-5 py-3.5 font-medium text-white">${u.name}</td>
                         <td class="px-4 py-3.5 text-neutral-300 font-mono text-xs">${u.username}</td>
+                        <td class="px-4 py-3.5 text-gold font-mono text-xs">${u.password}</td>
                         <td class="px-4 py-3.5">
                             ${isSuper ? `<span class="text-xs font-semibold text-gold">${u.role}</span>` : `
                             <select onchange="changeUserRole('${u.id}', this.value)" class="bg-obsidian border border-neutral-700 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:border-gold">
                                 <option value="Administrador" ${u.role === 'Administrador' ? 'selected' : ''}>Administrador</option>
                                 <option value="Vendedor" ${u.role === 'Vendedor' ? 'selected' : ''}>Vendedor</option>
+                                <option value="Compartido" ${u.role === 'Compartido' ? 'selected' : ''}>Compartido</option>
                             </select>`}
                         </td>
-                        <td class="px-5 py-3.5 text-right">
-                            ${isSuper ? `<span class="text-[11px] text-neutral-500">Protegido</span>` : `
-                            <button onclick="deleteUser('${u.id}')" class="p-1.5 rounded-lg text-neutral-400 hover:text-red-400 hover:bg-red-500/10 transition-colors" title="Eliminar usuario">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                            </button>`}
+                        <td class="px-5 py-3.5 text-right whitespace-nowrap">
+                            <div class="inline-flex items-center gap-1">
+                                <button onclick="openEditUserModal('${u.id}')" class="p-1.5 rounded-lg text-neutral-400 hover:text-gold hover:bg-gold/10 transition-colors" title="Editar usuario y contraseña">
+                                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                                </button>
+                                ${isSuper ? `<span class="text-[11px] text-neutral-500 ml-1">Protegido</span>` : `
+                                <button onclick="deleteUser('${u.id}')" class="p-1.5 rounded-lg text-neutral-400 hover:text-red-400 hover:bg-red-500/10 transition-colors" title="Eliminar usuario">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>`}
+                            </div>
                         </td>
                     </tr>
                 `;
@@ -1280,40 +1433,74 @@
             lucide.createIcons();
         }
 
-        window.changeUserRole = function(id, role) {
-            if (!isTestSuperAdmin()) return;
-            const u = users.find(x => x.id === id);
-            if (!u) return;
-            u.role = role;
-            saveUsersToCloud();
-            renderUsers();
-            showToast(`Rol actualizado para ${u.name}`);
+        // Modal Mi Cuenta / Editar Usuario
+        const profileModal = document.getElementById('profile-modal');
+        window.openEditUserModal = function(userId) {
+            const target = users.find(u => u.id === userId);
+            if (!target) return;
+            const isSelf = activeUser && activeUser.id === target.id;
+            if (!isSelf && !isTestSuperAdmin()) return;
+            document.getElementById('profile-modal-title').textContent = isSelf ? 'Mi Cuenta' : `Editar: ${target.name}`;
+            document.getElementById('profile-user-id').value = target.id;
+            document.getElementById('profile-name').value = target.name || '';
+            document.getElementById('profile-username').value = target.username || '';
+            document.getElementById('profile-password').value = target.password || '';
+            profileModal.classList.remove('hidden');
+            profileModal.classList.add('flex');
         };
-
-        window.deleteUser = function(id) {
-            if (!isTestSuperAdmin()) return;
-            users = users.filter(x => x.id !== id);
-            saveUsersToCloud();
-            renderUsers();
-            showToast('Usuario eliminado');
+        const closeProfileModal = () => {
+            profileModal.classList.add('hidden');
+            profileModal.classList.remove('flex');
         };
+        document.getElementById('open-profile-btn').addEventListener('click', () => {
+            if (activeUser) window.openEditUserModal(activeUser.id);
+        });
+        document.getElementById('profile-cancel-btn').addEventListener('click', closeProfileModal);
+        document.getElementById('profile-cancel-x').addEventListener('click', closeProfileModal);
 
-        document.getElementById('user-form').addEventListener('submit', (e) => {
+        document.getElementById('profile-form').addEventListener('submit', async (e) => {
             e.preventDefault();
-            if (!isTestSuperAdmin()) return;
-            const name = document.getElementById('new-user-name').value.trim();
-            const username = document.getElementById('new-user-username').value.trim();
-            const password = document.getElementById('new-user-password').value;
-            const role = document.getElementById('new-user-role').value;
-            if (users.some(u => u.username === username)) {
-                showToast('Ese usuario ya existe');
+            const id = document.getElementById('profile-user-id').value;
+            const idx = users.findIndex(u => u.id === id);
+            if (idx === -1) return;
+            const target = users[idx];
+            const isSelf = activeUser && activeUser.id === target.id;
+            if (!isSelf && !isTestSuperAdmin()) return;
+
+            const newName = document.getElementById('profile-name').value.trim();
+            const newUsername = document.getElementById('profile-username').value.trim();
+            const newPassword = document.getElementById('profile-password').value;
+            if (users.some(u => u.username === newUsername && u.id !== id)) {
+                showToast('Ese usuario ya está en uso');
                 return;
             }
-            users.push({ id: 'u-' + Date.now(), name, username, password, role });
-            saveUsersToCloud();
+            const oldUsername = target.username;
+            users[idx] = { ...target, name: newName, username: newUsername, password: newPassword };
+
+            // Si cambió su nombre de usuario, migrar el owner de sus piezas y auditoría
+            if (oldUsername !== newUsername) {
+                for (const item of inventory) {
+                    if ((item.owner || 'calypel.gold') === oldUsername) {
+                        item.owner = newUsername;
+                        await saveItemToCloud(item);
+                    }
+                }
+                auditLogs.forEach(a => {
+                    if ((a.owner || 'calypel.gold') === oldUsername) a.owner = newUsername;
+                });
+                saveToLocalAudit();
+            }
+
+            if (isSelf) {
+                activeUser = users[idx];
+                localStorage.setItem(LOCAL_KEYS.session, JSON.stringify({ username: activeUser.username }));
+                document.getElementById('active-user-name').textContent = activeUser.name;
+            }
+            await saveUsersToCloud();
             renderUsers();
-            e.target.reset();
-            showToast('Usuario creado');
+            renderAll();
+            closeProfileModal();
+            showToast('Datos de usuario actualizados');
         });
 
         // ==========================================
@@ -1422,7 +1609,7 @@
         }
 
         function renderKPIs() {
-            const active = inventory.filter(i => i.status !== 'Vendido');
+            const active = getScopedInventory().filter(i => i.status !== 'Vendido');
             let totalValue = 0, totalGrams = 0, estProfit = 0;
             active.forEach(item => {
                 const m = calcItemMetrics(item);
@@ -1440,7 +1627,7 @@
 
         function renderRecentInventory() {
             const tbody = document.getElementById('recent-inventory-tbody');
-            const recent = inventory.filter(i => i.status !== 'Vendido').slice(0, 5);
+            const recent = getScopedInventory().filter(i => i.status !== 'Vendido').slice(0, 5);
             if (!recent.length) {
                 tbody.innerHTML = `<tr><td colspan="6" class="px-5 py-8 text-center text-neutral-500 text-xs">No hay piezas disponibles en inventario.</td></tr>`;
                 return;
@@ -1469,7 +1656,7 @@
             const karatFilter = document.getElementById('filter-karat').value;
             const statusFilter = document.getElementById('filter-status').value;
 
-            const filtered = inventory.filter(item => {
+            const filtered = getScopedInventory().filter(item => {
                 if (item.status === 'Vendido') return false;
                 if (search && !(item.name || '').toLowerCase().includes(search)) return false;
                 if (typeFilter !== 'ALL' && (item.type || 'Joya') !== typeFilter) return false;
@@ -1519,7 +1706,7 @@
         }
 
         function renderSales() {
-            const allSold = inventory.filter(i => i.status === 'Vendido');
+            const allSold = getScopedInventory().filter(i => i.status === 'Vendido');
             const monthSet = new Set(allSold.map(i => fmtMonthKey(i.soldAt || i.createdAt)));
             const months = Array.from(monthSet).sort().reverse();
             if (selectedSalesMonth !== 'ALL' && !months.includes(selectedSalesMonth)) selectedSalesMonth = 'ALL';
@@ -1615,6 +1802,7 @@
             const invBody = document.getElementById('audit-inventory-tbody');
             const salesBody = document.getElementById('audit-sales-tbody');
             if (!invBody || !salesBody) return;
+            const scopedAudit = getScopedAudit();
             const renderRows = (list) => list.length ? list.map(a => `
                 <tr class="hover:bg-neutral-800/30">
                     <td class="px-5 py-3 text-neutral-400 whitespace-nowrap">${fmtDateTime(a.timestamp)}</td>
@@ -1624,8 +1812,8 @@
                     <td class="px-5 py-3 text-neutral-400">${a.detail}</td>
                 </tr>
             `).join('') : `<tr><td colspan="5" class="px-5 py-6 text-center text-neutral-500 text-xs">Sin registros aún.</td></tr>`;
-            invBody.innerHTML = renderRows(auditLogs.filter(a => a.section === 'inventario'));
-            salesBody.innerHTML = renderRows(auditLogs.filter(a => a.section === 'ventas'));
+            invBody.innerHTML = renderRows(scopedAudit.filter(a => a.section === 'inventario'));
+            salesBody.innerHTML = renderRows(scopedAudit.filter(a => a.section === 'ventas'));
         }
 
         function renderAll() {
@@ -1642,6 +1830,8 @@
         // ==========================================
         const sellModal = document.getElementById('sell-modal');
         const sellPriceInput = document.getElementById('sell-price-input');
+        const sellActorWrap = document.getElementById('sell-actor-wrapper');
+        const sellActorSelect = document.getElementById('sell-actor-select');
         function updateSellLiveProfit() {
             const item = inventory.find(i => i.id === itemToSellId);
             if (!item) return;
@@ -1660,6 +1850,15 @@
             document.getElementById('sell-item-name').textContent = item.name;
             document.getElementById('sell-item-cost').textContent = fmtMoney(m.totalCost);
             sellPriceInput.value = m.suggestedSale.toFixed(2);
+            const isShared = activeUser && activeUser.username === 'calypel.gold';
+            if (sellActorWrap && sellActorSelect) {
+                sellActorWrap.classList.toggle('hidden', !isShared);
+                if (isShared) {
+                    const eligible = users.filter(u => u.username !== 'calypel.gold' && u.username !== 'prueba.adminjr');
+                    sellActorSelect.innerHTML = `<option value="">-- Selecciona quién vende --</option>` +
+                        eligible.map(u => `<option value="${u.name}">${u.name}</option>`).join('');
+                }
+            }
             updateSellLiveProfit();
             sellModal.classList.remove('hidden');
             sellModal.classList.add('flex');
@@ -1671,10 +1870,18 @@
         document.getElementById('sell-confirm-btn').addEventListener('click', async () => {
             const item = inventory.find(i => i.id === itemToSellId);
             if (!item) return;
+            let sellerName = activeUser ? activeUser.name : 'Sistema';
+            if (activeUser && activeUser.username === 'calypel.gold') {
+                sellerName = sellActorSelect ? sellActorSelect.value.trim() : '';
+                if (!sellerName) {
+                    showToast('Selecciona quién realiza esta venta');
+                    return;
+                }
+            }
             const actualSalePrice = parseFloat(sellPriceInput.value) || 0;
-            const updated = { ...item, status: 'Vendido', actualSalePrice, soldAt: Date.now() };
+            const updated = { ...item, status: 'Vendido', actualSalePrice, soldAt: Date.now(), soldBy: sellerName };
             await saveItemToCloud(updated);
-            await logAudit('ventas', 'Venta registrada', item.name, `Vendido en ${fmtMoney(actualSalePrice)}`);
+            await logAudit('ventas', 'Venta registrada', item.name, `Vendido en ${fmtMoney(actualSalePrice)}`, null, sellerName);
             closeSellModal();
             showToast(`"${item.name}" marcada como vendida`);
         });
@@ -1693,6 +1900,8 @@
         // ==========================================
         const confirmModal = document.getElementById('confirm-modal');
         const reasonWrap = document.getElementById('delete-reason-wrapper');
+        const actorWrap = document.getElementById('delete-actor-wrapper');
+        const actorSelect = document.getElementById('delete-actor-select');
         const reasonSelect = document.getElementById('delete-reason-select');
         const justWrap = document.getElementById('delete-justification-wrapper');
         const justInput = document.getElementById('delete-justification-input');
@@ -1711,6 +1920,16 @@
             document.getElementById('confirm-modal-title').textContent = context === 'sales' ? '¿Eliminar esta venta?' : '¿Eliminar esta pieza?';
             document.getElementById('confirm-modal-desc').textContent = context === 'sales' ? 'La pieza volverá automáticamente al Inventario (En Stock).' : 'Esta acción no se puede deshacer.';
             reasonWrap.classList.toggle('hidden', isTestSuperAdmin());
+
+            // Si es el usuario compartido CALYPEL Gold, pedir obligatoriamente quién realiza la acción
+            const isShared = activeUser && activeUser.username === 'calypel.gold';
+            actorWrap.classList.toggle('hidden', !isShared);
+            if (isShared) {
+                const eligible = users.filter(u => u.username !== 'calypel.gold' && u.username !== 'prueba.adminjr');
+                actorSelect.innerHTML = `<option value="">-- Selecciona quién eres --</option>` +
+                    eligible.map(u => `<option value="${u.name}">${u.name}</option>`).join('');
+            }
+
             reasonSelect.value = 'Error de registro';
             justWrap.classList.add('hidden');
             justInput.value = '';
@@ -1729,6 +1948,15 @@
             const item = inventory.find(i => i.id === itemToDeleteId);
             if (!item) return;
 
+            let actorName = null;
+            if (activeUser && activeUser.username === 'calypel.gold') {
+                actorName = actorSelect.value.trim();
+                if (!actorName) {
+                    showToast('Selecciona quién realiza esta acción');
+                    return;
+                }
+            }
+
             let motivo = 'Eliminación directa (prueba)';
             if (!isTestSuperAdmin()) {
                 if (reasonSelect.value === 'Otro') {
@@ -1745,11 +1973,11 @@
 
             if (deleteContext === 'sales') {
                 await saveItemToCloud({ ...item, status: 'En Stock', soldAt: null, actualSalePrice: null });
-                await logAudit('ventas', 'Venta eliminada', item.name, `${motivo} (regresó a inventario)`);
+                await logAudit('ventas', 'Venta eliminada', item.name, `${motivo} (regresó a inventario)`, null, actorName);
                 showToast('Venta eliminada y devuelta al inventario');
             } else {
                 await deleteItemFromCloud(itemToDeleteId);
-                await logAudit('inventario', 'Pieza eliminada', item.name, motivo);
+                await logAudit('inventario', 'Pieza eliminada', item.name, motivo, null, actorName);
                 showToast('Pieza eliminada');
             }
 
@@ -1791,52 +2019,56 @@
         // ==========================================
         // AUTO-NOMBRE DE PRENDA CON TEJIDO Y GÉNERO
         // ==========================================
-        const FEM_STYLES = {
-            'Cubano': 'cubana', 'Fígaro 3 en 1': 'fígaro 3 en 1', 'Cartier': 'cartier',
-            'Barbado': 'barbada', 'Veneciano': 'veneciana', 'Rolo': 'rolo',
-            'Singapur': 'singapur', 'Cordón': 'cordón', 'Espiga': 'espiga',
-            'Franco': 'franco', 'Bizantino': 'bizantina', 'Serpiente': 'serpiente', 'Liso': 'liso'
-        };
-        const STYLE_CATEGORIES = ['Cadena', 'Pulsera', 'Tobillera'];
-
-        function buildAutoName() {
-            const type = document.getElementById('item-type').value;
-            const cat = document.getElementById('item-category').value;
-            const style = document.getElementById('item-style').value;
-            const karat = document.getElementById('item-karat').value;
-            const gross = parseFloat(document.getElementById('item-gross').value) || 0;
-            const pesoTxt = gross > 0 ? `${Number.isInteger(gross) ? gross : gross.toFixed(2)} gramos` : '0 gramos';
-            if (type !== 'Joya') return `Chatarra de ${karat} - ${pesoTxt}`;
-            if (STYLE_CATEGORIES.includes(cat)) {
-                const st = FEM_STYLES[style] || style.toLowerCase();
-                return `${cat} estilo ${st} de ${karat} - ${pesoTxt}`;
-            }
-            return `${cat} de ${karat} - ${pesoTxt}`;
-        }
-
-        function toggleCategoryAndStyle() {
-            const type = document.getElementById('item-type').value;
-            const cat = document.getElementById('item-category').value;
-            document.getElementById('item-category-wrapper').classList.toggle('hidden', type !== 'Joya');
-            document.getElementById('item-style-wrapper').classList.toggle('hidden', !(type === 'Joya' && STYLE_CATEGORIES.includes(cat)));
-            if (!manualNameEdited && !document.getElementById('edit-item-id').value) {
-                document.getElementById('item-name').value = buildAutoName();
-            }
-        }
-
-        // ==========================================
-        // MODAL AGREGAR / EDITAR
-        // ==========================================
         const itemModal = document.getElementById('item-modal');
         const itemForm = document.getElementById('item-form');
+        const STYLE_CATEGORIES = ['Cadena', 'Pulsera', 'Tobillera'];
 
-        function updateModalPreview() {
+        function toggleCategoryAndStyle() {
+            const typeVal = document.getElementById('item-type').value;
+            const catWrap = document.getElementById('item-category-wrapper');
+            const styleWrap = document.getElementById('item-style-wrapper');
+            const catVal = document.getElementById('item-category').value;
+            const styleVal = document.getElementById('item-style').value;
+            const karatVal = document.getElementById('item-karat').value;
+            const grossVal = parseFloat(document.getElementById('item-gross').value) || 0;
+
+            const isJoya = typeVal === 'Joya';
+            if (catWrap) catWrap.classList.toggle('hidden', !isJoya);
+            const showStyle = isJoya && STYLE_CATEGORIES.includes(catVal);
+            if (styleWrap) styleWrap.classList.toggle('hidden', !showStyle);
+
+            if (!manualNameEdited) {
+                const nameInput = document.getElementById('item-name');
+                const weightStr = grossVal > 0 ? ` - ${grossVal} gramos` : '';
+                if (!isJoya) {
+                    nameInput.value = `Chatarra de ${karatVal}${weightStr}`;
+                } else if (showStyle) {
+                    nameInput.value = `${catVal} estilo ${styleVal} de ${karatVal}${weightStr}`;
+                } else {
+                    nameInput.value = `${catVal} de ${karatVal}${weightStr}`;
+                }
+            }
+        }
+
+        function updateModalPreview(source = 'rate') {
             const gross = parseFloat(document.getElementById('item-gross').value) || 0;
             const stone = parseFloat(document.getElementById('item-stone').value) || 0;
-            const costPerG = parseFloat(document.getElementById('item-cost-per-g').value) || 0;
-            const salePerG = parseFloat(document.getElementById('item-sale-per-g').value) || 0;
+            const costPerGInput = document.getElementById('item-cost-per-g');
+            const totalCostInput = document.getElementById('item-total-cost');
             const net = Math.max(0, gross - stone);
-            const totalCost = net * costPerG;
+
+            let costPerG = parseFloat(costPerGInput.value) || 0;
+            let totalCost = parseFloat(totalCostInput.value) || 0;
+
+            if (source === 'total') {
+                costPerG = net > 0 ? totalCost / net : 0;
+                costPerGInput.value = costPerG.toFixed(2);
+            } else {
+                totalCost = net * costPerG;
+                totalCostInput.value = totalCost.toFixed(2);
+            }
+
+            const salePerG = parseFloat(document.getElementById('item-sale-per-g').value) || 0;
             const saleNet = net * salePerG;
             const saleGross = gross * salePerG;
             document.getElementById('preview-net').textContent = fmtGrams(net);
@@ -1848,6 +2080,19 @@
             document.getElementById('preview-profit').textContent = stone > 0 ? `${fmtMoney(pNet)} — ${fmtMoney(pGross)}` : fmtMoney(pNet);
         }
 
+        function syncItemActorField() {
+            const wrap = document.getElementById('item-actor-wrapper');
+            const sel = document.getElementById('item-actor-select');
+            const isShared = activeUser && activeUser.username === 'calypel.gold';
+            if (!wrap || !sel) return;
+            wrap.classList.toggle('hidden', !isShared);
+            if (isShared) {
+                const eligible = users.filter(u => u.username !== 'calypel.gold' && u.username !== 'prueba.adminjr');
+                sel.innerHTML = `<option value="">-- Selecciona quién eres --</option>` +
+                    eligible.map(u => `<option value="${u.name}">${u.name}</option>`).join('');
+            }
+        }
+
         function syncModalCostPerGram() {
             const type = document.getElementById('item-type').value;
             const karat = document.getElementById('item-karat').value;
@@ -1855,7 +2100,7 @@
             document.getElementById('item-sale-per-g').value = Number(type === 'Chatarra' ? scrapSaleRates[karat] : saleRates[karat]).toFixed(2);
             document.getElementById('item-sale-per-g-label').textContent = type === 'Chatarra' ? 'Precio de compra joyería (USD/g)' : 'Precio de Venta (USD/g)';
             toggleCategoryAndStyle();
-            updateModalPreview();
+            updateModalPreview('rate');
         }
 
         document.getElementById('open-add-modal-btn').addEventListener('click', () => {
@@ -1869,6 +2114,7 @@
             document.getElementById('item-karat').value = '14K';
             document.getElementById('item-stone').value = '0.00';
             document.getElementById('edit-reason-wrapper').classList.add('hidden');
+            syncItemActorField();
             syncModalCostPerGram();
             itemModal.classList.remove('hidden');
             itemModal.classList.add('flex');
@@ -1894,8 +2140,9 @@
             document.getElementById('item-sale-per-g').value = salePerG.toFixed(2);
             document.getElementById('edit-reason-wrapper').classList.remove('hidden');
             document.getElementById('edit-reason-input').value = '';
+            syncItemActorField();
             toggleCategoryAndStyle();
-            updateModalPreview();
+            updateModalPreview('rate');
             itemModal.classList.remove('hidden');
             itemModal.classList.add('flex');
         };
@@ -1911,8 +2158,11 @@
         ['item-gross', 'item-stone', 'item-cost-per-g', 'item-sale-per-g'].forEach(id => {
             document.getElementById(id).addEventListener('input', () => {
                 if (id === 'item-gross') toggleCategoryAndStyle();
-                updateModalPreview();
+                updateModalPreview('rate');
             });
+        });
+        document.getElementById('item-total-cost').addEventListener('input', () => {
+            updateModalPreview('total');
         });
 
         itemForm.addEventListener('submit', async (e) => {
@@ -1923,6 +2173,16 @@
             if (existing && !reason) {
                 showToast('Escribe el motivo de la modificación');
                 return;
+            }
+
+            let actorName = activeUser ? activeUser.name : 'Sistema';
+            if (activeUser && activeUser.username === 'calypel.gold') {
+                const sel = document.getElementById('item-actor-select');
+                actorName = sel ? sel.value.trim() : '';
+                if (!actorName) {
+                    showToast('Selecciona quién realiza este registro');
+                    return;
+                }
             }
 
             const typeVal = document.getElementById('item-type').value;
@@ -1937,11 +2197,12 @@
             const marginPercent = totalCost > 0 ? (((netWeight * salePerGram) - totalCost) / totalCost) * 100 : 0;
 
             const history = existing && Array.isArray(existing.history) ? [...existing.history] : [];
-            const detail = existing ? `Peso: ${Number(existing.grossWeight).toFixed(2)}g → ${grossWeight.toFixed(2)}g | Costo/g: ${fmtMoney(existing.costPerGram)} → ${fmtMoney(costPerGram)}` : `Registro inicial (${grossWeight.toFixed(2)}g)`;
-            history.push({ action: existing ? 'Editada' : 'Creada', user: activeUser ? activeUser.name : 'Sistema', timestamp: Date.now(), detail, reason });
+            const detail = existing ? `Peso: ${Number(existing.grossWeight).toFixed(2)}g → ${grossWeight.toFixed(2)}g | Costo/g: ${fmtMoney(existing.costPerGram)} → ${fmtMoney(costPerGram)}` : `Registro inicial (${grossWeight.toFixed(2)}g) | Total: ${fmtMoney(totalCost)}`;
+            history.push({ action: existing ? 'Editada' : 'Creada', user: actorName, timestamp: Date.now(), detail, reason });
 
             const itemData = {
                 id: existingId || ('item-' + Date.now()),
+                owner: existing ? (existing.owner || 'calypel.gold') : getCurrentOwnerScope(),
                 name: document.getElementById('item-name').value.trim(),
                 type: typeVal,
                 category: catVal,
@@ -1957,7 +2218,7 @@
             };
 
             await saveItemToCloud(itemData);
-            await logAudit('inventario', existing ? 'Pieza editada' : 'Pieza creada', itemData.name, existing ? `${detail} | Motivo: ${reason}` : detail);
+            await logAudit('inventario', existing ? 'Pieza editada' : 'Pieza creada', itemData.name, existing ? `${detail} | Motivo: ${reason}` : detail, null, actorName);
             closeItemModal();
             showToast(existing ? 'Pieza actualizada' : 'Nueva pieza registrada');
         });
@@ -2036,7 +2297,7 @@
             const marginPercent = totalCost > 0 ? (((netWeight * salePerGram) - totalCost) / totalCost) * 100 : 0;
             const name = document.getElementById('sim-name').value.trim() || `${type} ${karat} (${netWeight.toFixed(2)}g)`;
             const newItem = {
-                id: 'item-' + Date.now(), name, type, karat, grossWeight, stoneWeight, costPerGram,
+                id: 'item-' + Date.now(), owner: getCurrentOwnerScope(), name, type, karat, grossWeight, stoneWeight, costPerGram,
                 marginPercent: Number(marginPercent.toFixed(2)), status: 'En Stock', createdAt: Date.now(),
                 history: [{ action: 'Creada (Simulador)', user: activeUser ? activeUser.name : 'Sistema', timestamp: Date.now(), detail: `Peso: ${grossWeight.toFixed(2)}g` }]
             };
@@ -2050,22 +2311,24 @@
         // NAVEGACIÓN Y FILTROS
         // ==========================================
         window.switchTab = function(tabName) {
+            if (tabName === 'usuarios' && !isTestSuperAdmin()) return;
             document.querySelectorAll('.tab-content').forEach(s => s.classList.add('hidden'));
             const t = document.getElementById(`tab-${tabName}`);
             if (t) t.classList.remove('hidden');
             document.querySelectorAll('.nav-item').forEach(b => {
+                const isUsersBtn = b.id === 'nav-usuarios-btn';
+                const hideClass = (isUsersBtn && !isTestSuperAdmin()) ? 'hidden ' : '';
                 b.className = b.dataset.tab === tabName
-                    ? 'nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors bg-gold/10 text-gold border border-gold/20'
-                    : 'nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-neutral-400 hover:text-white hover:bg-neutral-800/60 transition-colors border border-transparent';
+                    ? `nav-item ${hideClass}w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors bg-gold/10 text-gold border border-gold/20`
+                    : `nav-item ${hideClass}w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-neutral-400 hover:text-white hover:bg-neutral-800/60 transition-colors border border-transparent`;
             });
-            if (tabName === 'usuarios' && !isTestSuperAdmin()) return;
             const titles = {
                 inicio: ['Panel Principal', 'Resumen en tiempo real de tu inventario y valuación de oro'],
                 inventario: ['Inventario', 'Control completo de piezas, pesos netos y valuaciones'],
                 calculadora: ['Simulador de Compras', 'Configura tarifas por gramo y simula compras de joya o chatarra'],
                 ventas: ['Ventas', 'Historial mensual de piezas vendidas y ganancias realizadas'],
                 auditoria: ['Auditoría', 'Registro separado de movimientos en inventario y ventas'],
-                usuarios: ['Usuarios', 'Administración de accesos y roles (exclusivo prueba.adminjr)']
+                usuarios: ['Panel de Control', 'Administración de usuarios, accesos y roles (exclusivo prueba.adminjr)']
             };
             if (titles[tabName]) {
                 document.getElementById('page-title').textContent = titles[tabName][0];
@@ -2095,11 +2358,13 @@
         });
 
         document.getElementById('export-csv-btn').addEventListener('click', () => {
-            if (!inventory.length) return showToast('No hay datos para exportar');
-            const headers = ['Producto', 'Tipo', 'Kilataje', 'Peso Bruto (g)', 'Piedra (g)', 'Peso Neto (g)', 'Costo/g (USD)', 'Costo Total (USD)', 'Venta (USD)', 'Ganancia (USD)', 'Estado'];
-            const rows = inventory.map(item => {
+            const list = getScopedInventory();
+            if (!list.length) return showToast('No hay datos para exportar');
+            const headers = ['Propietario', 'Producto', 'Tipo', 'Kilataje', 'Peso Bruto (g)', 'Piedra (g)', 'Peso Neto (g)', 'Costo/g (USD)', 'Costo Total (USD)', 'Venta (USD)', 'Ganancia (USD)', 'Estado'];
+            const rows = list.map(item => {
                 const m = calcItemMetrics(item);
-                return [`"${item.name.replace(/"/g, '""')}"`, item.type || 'Joya', item.karat, Number(item.grossWeight).toFixed(2), Number(item.stoneWeight).toFixed(2), m.netWeight.toFixed(2), Number(item.costPerGram).toFixed(2), m.totalCost.toFixed(2), m.salePrice.toFixed(2), m.profit.toFixed(2), item.status].join(',');
+                const ownerName = OWNER_LABELS[item.owner || 'calypel.gold'] || (item.owner || 'calypel.gold');
+                return [`"${ownerName}"`, `"${item.name.replace(/"/g, '""')}"`, item.type || 'Joya', item.karat, Number(item.grossWeight).toFixed(2), Number(item.stoneWeight).toFixed(2), m.netWeight.toFixed(2), Number(item.costPerGram).toFixed(2), m.totalCost.toFixed(2), m.salePrice.toFixed(2), m.profit.toFixed(2), item.status].join(',');
             });
             const blob = new Blob(['\uFEFF' + [headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
             const a = document.createElement('a');

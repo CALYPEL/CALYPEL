@@ -1529,14 +1529,19 @@
             badge.textContent = `${appUsers.length} ${appUsers.length === 1 ? 'usuario' : 'usuarios'}`;
             tbody.innerHTML = appUsers.map(u => {
                 const isSelf = activeSessionUser && activeSessionUser.id === u.id;
-                const roleBadge = u.role === 'Administrador'
-                    ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-gold/15 text-gold border border-gold/30">Administrador</span>`
-                    : `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-neutral-700/40 text-neutral-300 border border-neutral-600/40">Vendedor</span>`;
+                const roleControl = isSuperUser() && !isSelf
+                    ? `<select onchange="changeUserRole('${u.id}', this.value)" class="bg-obsidian border border-neutral-700 rounded-lg px-2.5 py-1 text-[11px] font-medium text-white focus:outline-none focus:border-gold">
+                            <option value="Administrador" ${u.role === 'Administrador' ? 'selected' : ''}>Administrador</option>
+                            <option value="Vendedor" ${u.role === 'Vendedor' ? 'selected' : ''}>Vendedor</option>
+                       </select>`
+                    : (u.role === 'Administrador' || u.role === 'Administrador (Pruebas)'
+                        ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-gold/15 text-gold border border-gold/30">${u.role}</span>`
+                        : `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-neutral-700/40 text-neutral-300 border border-neutral-600/40">${u.role}</span>`);
                 return `
                     <tr class="hover:bg-neutral-800/30">
                         <td class="px-5 py-3.5 font-medium text-white">${u.name}${isSelf ? ' <span class="text-[10px] text-emerald-400">(Tú)</span>' : ''}</td>
                         <td class="px-4 py-3.5 text-neutral-300 font-mono text-xs">${u.username}</td>
-                        <td class="px-4 py-3.5 text-center">${roleBadge}</td>
+                        <td class="px-4 py-3.5 text-center">${roleControl}</td>
                         <td class="px-5 py-3.5 text-right">
                             ${!isSelf && appUsers.length > 1
                                 ? `<button onclick="removeUser('${u.id}')" class="p-1.5 rounded-lg text-neutral-400 hover:text-red-400 hover:bg-red-500/10"><i data-lucide="trash-2" class="w-4 h-4"></i></button>`
@@ -1548,6 +1553,14 @@
             }).join('');
             lucide.createIcons();
         }
+
+        window.changeUserRole = async function(id, newRole) {
+            if (!isSuperUser()) return showToast('No tienes permisos para cambiar roles');
+            const userObj = appUsers.find(u => u.id === id);
+            if (!userObj) return;
+            await saveUserToCloud({ ...userObj, role: newRole });
+            showToast(`Rol de "${userObj.name}" cambiado a ${newRole}`);
+        };
 
         window.removeUser = async function(id) {
             await deleteUserFromCloud(id);

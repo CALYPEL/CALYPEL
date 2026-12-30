@@ -1322,8 +1322,11 @@
             const costPerGram = Number(item.costPerGram) || 0;
             const totalCost = item.totalCost != null ? Number(item.totalCost) : (netWeight * costPerGram);
             const marginPercent = Number(item.marginPercent) || 0;
+            // Si es Joya, el precio de venta sugerido se calcula sobre el peso total bruto (incluyendo piedras).
+            // Si es Chatarra, se calcula sobre el peso neto (solo oro fundible).
+            const saleWeight = (item.type || 'Joya') === 'Joya' ? gross : netWeight;
             const suggestedSale = item.salePerGram != null
-                ? (netWeight * Number(item.salePerGram))
+                ? (saleWeight * Number(item.salePerGram))
                 : (totalCost * (1 + marginPercent / 100));
             const salePrice = (item.status === 'Vendido' && item.actualSalePrice != null)
                 ? Number(item.actualSalePrice)

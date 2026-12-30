@@ -138,7 +138,11 @@
                     <i data-lucide="badge-dollar-sign" class="w-4 h-4"></i>
                     <span>Ventas</span>
                 </button>
-                <button data-tab="usuarios" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-neutral-400 hover:text-white hover:bg-neutral-800/60 transition-colors border border-transparent">
+                <button data-tab="auditoria" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-neutral-400 hover:text-white hover:bg-neutral-800/60 transition-colors border border-transparent">
+                    <i data-lucide="history" class="w-4 h-4"></i>
+                    <span>Auditoría</span>
+                </button>
+                <button id="nav-usuarios-btn" data-tab="usuarios" class="nav-item hidden w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-neutral-400 hover:text-white hover:bg-neutral-800/60 transition-colors border border-transparent">
                     <i data-lucide="users" class="w-4 h-4"></i>
                     <span>Usuarios</span>
                 </button>
@@ -528,24 +532,78 @@
                 </div>
             </div>
 
+            <!-- Filtros por Mes (Pestañas rápidas + Selector) -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div id="sales-month-pills" class="flex flex-wrap items-center gap-2">
+                    <!-- Llenado por JS -->
+                </div>
+                <div class="flex items-center gap-2 self-start sm:self-auto">
+                    <label for="sales-month-select" class="text-xs text-neutral-400 whitespace-nowrap">Filtrar mes:</label>
+                    <select id="sales-month-select" class="bg-obsidian border border-neutral-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-gold">
+                        <option value="ALL">Todos los meses</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Historial Agrupado por Mes -->
+            <div id="sales-months-container" class="space-y-4">
+                <!-- Llenado por JS -->
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- SECCIÓN: AUDITORÍA (INVENTARIO Y VENTAS)  -->
+        <!-- ========================================= -->
+        <section id="tab-auditoria" class="tab-content hidden space-y-6">
+            <!-- Auditoría de Inventario -->
             <div class="bg-charcoal card-border rounded-2xl overflow-hidden">
-                <div class="p-5 border-b border-neutral-800/80">
-                    <h3 class="text-sm font-semibold text-white">Historial de Piezas Vendidas</h3>
+                <div class="px-5 py-3.5 bg-gold/10 border-b border-neutral-800/80 flex items-center justify-between gap-2">
+                    <h3 class="text-xs sm:text-sm font-semibold text-gold flex items-center gap-2">
+                        <i data-lucide="gem" class="w-4 h-4"></i>
+                        <span>Auditoría de Inventario</span>
+                    </h3>
+                    <span id="audit-inv-count" class="text-[11px] px-2.5 py-0.5 rounded-full bg-gold/15 text-gold border border-gold/20 font-medium">0 registros</span>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs sm:text-sm">
                         <thead class="bg-obsidian/60 text-neutral-400 uppercase text-[11px] tracking-wider border-b border-neutral-800">
                             <tr>
-                                <th class="px-5 py-3.5 font-medium">Producto</th>
-                                <th class="px-4 py-3.5 font-medium">Kilataje</th>
-                                <th class="px-4 py-3.5 font-medium text-right">Peso Neto</th>
-                                <th class="px-4 py-3.5 font-medium text-right">Costo</th>
-                                <th class="px-4 py-3.5 font-medium text-right">Venta</th>
-                                <th class="px-4 py-3.5 font-medium text-right">Ganancia</th>
-                                <th class="px-5 py-3.5 font-medium text-center">Acción</th>
+                                <th class="px-5 py-3 font-medium">Fecha y Hora</th>
+                                <th class="px-4 py-3 font-medium">Usuario</th>
+                                <th class="px-4 py-3 font-medium">Acción</th>
+                                <th class="px-4 py-3 font-medium">Prenda</th>
+                                <th class="px-5 py-3 font-medium">Detalle / Motivo</th>
                             </tr>
                         </thead>
-                        <tbody id="sales-history-tbody" class="divide-y divide-neutral-800/60">
+                        <tbody id="audit-inv-tbody" class="divide-y divide-neutral-800/60">
+                            <!-- Llenado por JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Auditoría de Ventas -->
+            <div class="bg-charcoal card-border rounded-2xl overflow-hidden">
+                <div class="px-5 py-3.5 bg-emerald-500/10 border-b border-neutral-800/80 flex items-center justify-between gap-2">
+                    <h3 class="text-xs sm:text-sm font-semibold text-emerald-400 flex items-center gap-2">
+                        <i data-lucide="badge-dollar-sign" class="w-4 h-4"></i>
+                        <span>Auditoría de Ventas</span>
+                    </h3>
+                    <span id="audit-sales-count" class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/20 font-medium">0 registros</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs sm:text-sm">
+                        <thead class="bg-obsidian/60 text-neutral-400 uppercase text-[11px] tracking-wider border-b border-neutral-800">
+                            <tr>
+                                <th class="px-5 py-3 font-medium">Fecha y Hora</th>
+                                <th class="px-4 py-3 font-medium">Usuario</th>
+                                <th class="px-4 py-3 font-medium">Acción</th>
+                                <th class="px-4 py-3 font-medium">Prenda</th>
+                                <th class="px-4 py-3 font-medium text-right">Monto</th>
+                                <th class="px-5 py-3 font-medium">Detalle / Motivo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="audit-sales-tbody" class="divide-y divide-neutral-800/60">
                             <!-- Llenado por JS -->
                         </tbody>
                     </table>
@@ -554,45 +612,46 @@
         </section>
 
         <!-- ========================================= -->
-        <!-- SECCIÓN: USUARIOS                         -->
+        <!-- SECCIÓN: USUARIOS (SOLO prueba.adminjr)   -->
         <!-- ========================================= -->
         <section id="tab-usuarios" class="tab-content hidden space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Formulario para crear usuario -->
                 <div class="bg-charcoal card-border rounded-2xl p-6 space-y-4">
                     <div>
                         <h3 class="text-base font-semibold text-white flex items-center gap-2">
                             <i data-lucide="user-plus" class="w-5 h-5 text-gold"></i>
                             Nuevo Usuario
                         </h3>
-                        <p class="text-xs text-neutral-400 mt-1">Crea cuentas para tu equipo con acceso personalizado.</p>
+                        <p class="text-xs text-neutral-400 mt-1">Crea accesos para tu equipo. Solo visible para <span class="text-gold font-mono">prueba.adminjr</span>.</p>
                     </div>
                     <form id="user-form" class="space-y-3.5">
                         <div>
-                            <label class="block text-xs text-neutral-400 mb-1.5">Nombre Completo *</label>
+                            <label class="block text-xs text-neutral-400 mb-1.5">Nombre completo *</label>
                             <input type="text" id="new-user-name" required placeholder="Ej. Carlos Pérez" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-gold">
                         </div>
                         <div>
-                            <label class="block text-xs text-neutral-400 mb-1.5">Usuario (para iniciar sesión) *</label>
-                            <input type="text" id="new-user-username" required placeholder="Ej. carlos" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-gold">
+                            <label class="block text-xs text-neutral-400 mb-1.5">Usuario (sin espacios) *</label>
+                            <input type="text" id="new-user-username" required placeholder="Ej. carlos.vendedor" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-gold">
                         </div>
                         <div>
-                            <label class="block text-xs text-neutral-400 mb-1.5">PIN / Contraseña *</label>
-                            <input type="password" id="new-user-pass" required placeholder="Mínimo 4 caracteres" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-gold">
+                            <label class="block text-xs text-neutral-400 mb-1.5">Contraseña / PIN *</label>
+                            <input type="password" id="new-user-pass" required minlength="4" placeholder="Mínimo 4 caracteres" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-gold">
                         </div>
                         <div>
-                            <label class="block text-xs text-neutral-400 mb-1.5">Rol *</label>
+                            <label class="block text-xs text-neutral-400 mb-1.5">Rol</label>
                             <select id="new-user-role" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
-                                <option value="Administrador">Administrador</option>
                                 <option value="Vendedor">Vendedor</option>
+                                <option value="Administrador">Administrador</option>
                             </select>
                         </div>
-                        <button type="submit" class="w-full gold-btn py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 mt-2">
-                            <i data-lucide="plus" class="w-4 h-4"></i>
-                            <span>Agregar Usuario</span>
+                        <button type="submit" class="w-full gold-btn py-2.5 rounded-xl text-sm font-semibold shadow-lg">
+                            Crear Usuario
                         </button>
                     </form>
                 </div>
 
+                <!-- Lista de usuarios -->
                 <div class="lg:col-span-2 bg-charcoal card-border rounded-2xl overflow-hidden">
                     <div class="p-5 border-b border-neutral-800/80 flex items-center justify-between">
                         <h3 class="text-sm font-semibold text-white flex items-center gap-2">
@@ -605,13 +664,15 @@
                         <table class="w-full text-left text-xs sm:text-sm">
                             <thead class="bg-obsidian/60 text-neutral-400 uppercase text-[11px] tracking-wider border-b border-neutral-800">
                                 <tr>
-                                    <th class="px-5 py-3.5 font-medium">Nombre</th>
-                                    <th class="px-4 py-3.5 font-medium">Usuario</th>
-                                    <th class="px-4 py-3.5 font-medium text-center">Rol</th>
-                                    <th class="px-5 py-3.5 font-medium text-right">Acciones</th>
+                                    <th class="px-5 py-3 font-medium">Nombre</th>
+                                    <th class="px-4 py-3 font-medium">Usuario</th>
+                                    <th class="px-4 py-3 font-medium text-center">Rol</th>
+                                    <th class="px-5 py-3 font-medium text-right">Acción</th>
                                 </tr>
                             </thead>
-                            <tbody id="users-list-tbody" class="divide-y divide-neutral-800/60"></tbody>
+                            <tbody id="users-list-tbody" class="divide-y divide-neutral-800/60">
+                                <!-- Llenado por JS -->
+                            </tbody>
                         </table>
                     </div>
                 </div>
@@ -767,6 +828,13 @@
                     </div>
                 </div>
 
+                <!-- Motivo obligatorio al EDITAR una prenda -->
+                <div id="edit-reason-wrapper" class="hidden">
+                    <label for="edit-reason-input" class="block text-xs text-gold mb-1.5 font-medium">Motivo de la modificación (obligatorio) *</label>
+                    <textarea id="edit-reason-input" rows="2" placeholder="Explica por qué se modifica el precio, peso u otro dato..." class="w-full bg-obsidian border border-gold/40 rounded-xl px-3.5 py-2 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-gold resize-none"></textarea>
+                    <p id="edit-reason-error" class="hidden text-[11px] text-red-400 mt-1">Debes escribir una razón para guardar los cambios.</p>
+                </div>
+
                 <div class="flex justify-end gap-3 pt-2">
                     <button type="button" id="cancel-modal-btn" class="px-4 py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-sm font-medium transition-colors">
                         Cancelar
@@ -780,20 +848,90 @@
     </div>
 
     <!-- ========================================= -->
+    <!-- MODAL: HISTORIAL DE PRENDA                -->
+    <!-- ========================================= -->
+    <div id="history-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-charcoal border border-neutral-800 rounded-2xl w-full max-w-lg max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 border-b border-neutral-800 flex items-center justify-between">
+                <div>
+                    <h3 class="font-serif text-lg font-semibold gold-gradient-text">Historial de la Prenda</h3>
+                    <p id="history-modal-subtitle" class="text-xs text-neutral-400 mt-0.5 truncate">Prenda</p>
+                </div>
+                <button type="button" id="close-history-modal-btn" class="text-neutral-400 hover:text-white p-1 rounded-lg hover:bg-neutral-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="history-modal-body" class="p-6 overflow-y-auto space-y-3">
+                <!-- Llenado por JS -->
+            </div>
+            <div class="px-6 py-3.5 border-t border-neutral-800 flex justify-end">
+                <button type="button" id="history-ok-btn" class="px-4 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-sm text-neutral-200 transition-colors">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- MODAL: CONFIRMAR VENTA (MONTO REAL)       -->
+    <!-- ========================================= -->
+    <div id="sell-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-charcoal border border-neutral-800 rounded-2xl w-full max-w-sm p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-neutral-800 pb-3">
+                <h3 class="font-serif text-lg font-semibold gold-gradient-text">Registrar Venta</h3>
+                <button type="button" id="close-sell-modal-btn" class="text-neutral-400 hover:text-white p-1 rounded-lg hover:bg-neutral-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="space-y-1">
+                <p id="sell-item-name" class="text-sm font-semibold text-white">Pieza</p>
+                <p id="sell-item-cost-info" class="text-xs text-neutral-400">Costo: $0.00 • Sugerido: $0.00</p>
+            </div>
+            <form id="sell-form" class="space-y-4">
+                <div>
+                    <label for="sell-amount-input" class="block text-xs text-neutral-400 mb-1.5">Monto real de venta (USD) *</label>
+                    <input type="number" id="sell-amount-input" required min="0" step="0.01" placeholder="0.00" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-base font-semibold text-white focus:outline-none focus:border-gold">
+                </div>
+                <div class="bg-obsidian/90 border border-neutral-800 rounded-xl p-3 flex justify-between items-center text-xs">
+                    <span class="text-neutral-400">Ganancia real:</span>
+                    <span id="sell-profit-preview" class="font-semibold text-emerald-400">+$0.00</span>
+                </div>
+                <div class="flex gap-3 pt-1">
+                    <button type="button" id="sell-cancel-btn" class="flex-1 py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-sm text-neutral-200 transition-colors">Cancelar</button>
+                    <button type="submit" class="flex-1 gold-btn py-2.5 rounded-xl text-sm font-semibold">Confirmar Venta</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================= -->
     <!-- MODAL DE CONFIRMACIÓN (ELIMINAR)          -->
     <!-- ========================================= -->
     <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="bg-charcoal border border-neutral-800 rounded-2xl w-full max-w-sm p-6 text-center space-y-4 shadow-2xl">
+        <div class="bg-charcoal border border-neutral-800 rounded-2xl w-full max-w-sm p-6 space-y-4 shadow-2xl">
             <div class="w-12 h-12 rounded-full bg-red-500/10 text-red-400 flex items-center justify-center mx-auto">
                 <i data-lucide="trash-2" class="w-6 h-6"></i>
             </div>
-            <div>
-                <h3 class="text-base font-semibold text-white">¿Eliminar esta pieza?</h3>
-                <p class="text-xs text-neutral-400 mt-1">Esta acción no se puede deshacer y el registro se borrará del inventario.</p>
+            <div class="text-center">
+                <h3 class="text-base font-semibold text-white">¿Eliminar este registro?</h3>
+                <p id="confirm-modal-desc" class="text-xs text-neutral-400 mt-1">Esta acción quedará registrada en la auditoría con tu usuario y el motivo.</p>
+            </div>
+            <div id="delete-reason-wrapper" class="space-y-3 text-left">
+                <div>
+                    <label for="delete-reason-select" class="block text-xs text-neutral-400 mb-1.5">Motivo de eliminación *</label>
+                    <select id="delete-reason-select" class="w-full bg-obsidian border border-neutral-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold">
+                        <option value="Error de registro">Error de registro</option>
+                        <option value="Devolución">Devolución</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+                <div id="delete-justification-wrapper" class="hidden">
+                    <label for="delete-justification-input" class="block text-xs text-red-400 mb-1.5">Justificación obligatoria *</label>
+                    <textarea id="delete-justification-input" rows="2" placeholder="Explica el motivo de la eliminación..." class="w-full bg-obsidian border border-red-500/40 rounded-xl px-3.5 py-2 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-red-400 resize-none"></textarea>
+                    <p id="delete-justification-error" class="hidden text-[11px] text-red-400 mt-1">Debes escribir una justificación para continuar.</p>
+                </div>
             </div>
             <div class="flex gap-3 pt-2">
-                <button id="confirm-cancel-btn" class="flex-1 py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-sm text-neutral-200 transition-colors">Cancelar</button>
-                <button id="confirm-delete-btn" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-sm text-white font-semibold transition-colors">Eliminar</button>
+                <button type="button" id="confirm-cancel-btn" class="flex-1 py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-sm text-neutral-200 transition-colors">Cancelar</button>
+                <button type="button" id="confirm-delete-btn" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-sm text-white font-semibold transition-colors">Eliminar</button>
             </div>
         </div>
     </div>
@@ -852,14 +990,20 @@
 
         const DEFAULT_USERS = [
             { id: 'user-ivan', name: 'Iván', username: 'ivan.admin', pass: 'p3loncill0$$$', role: 'Administrador', createdAt: Date.now() },
-            { id: 'user-humberto', name: 'Humberto', username: 'humberto.admin', pass: 'p3loncill0$$$', role: 'Administrador', createdAt: Date.now() }
+            { id: 'user-humberto', name: 'Humberto', username: 'humberto.admin', pass: 'p3loncill0$$$', role: 'Administrador', createdAt: Date.now() },
+            { id: 'user-prueba', name: 'Admin Pruebas', username: 'prueba.adminjr', pass: 'blast06', role: 'Administrador (Pruebas)', createdAt: Date.now() }
         ];
 
+        const SUPER_USER = 'prueba.adminjr';
+        const isSuperUser = () => Boolean(activeSessionUser && activeSessionUser.username.toLowerCase() === SUPER_USER);
+
         let inventory = [];
+        let auditLogs = [];
         let appUsers = [...DEFAULT_USERS];
         let activeSessionUser = null;
         let itemToDeleteId = null;
-
+        let itemToSellId = null;
+        let selectedSalesMonth = 'ALL';
         // Variables Firebase
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'calypel-gestion-oro';
         let db = null;
@@ -930,7 +1074,9 @@
             const costPerGram = Number(item.costPerGram) || 0;
             const totalCost = netWeight * costPerGram;
             const margin = Number(item.marginPercent) || 0;
-            const salePrice = totalCost * (1 + margin / 100);
+            const suggestedSale = totalCost * (1 + margin / 100);
+            const hasRealSale = item.status === 'Vendido' && item.actualSalePrice !== undefined && item.actualSalePrice !== null;
+            const salePrice = hasRealSale ? Number(item.actualSalePrice) : suggestedSale;
             const profit = salePrice - totalCost;
             return { netWeight, totalCost, salePrice, profit };
         }
@@ -952,11 +1098,136 @@
         }
 
         // ==========================================
-        // LOCAL STORAGE & FIREBASE
+        // MARCAR COMO VENDIDO / REABRIR
         // ==========================================
+        const sellModal = document.getElementById('sell-modal');
+        const sellForm = document.getElementById('sell-form');
+        const sellAmountInput = document.getElementById('sell-amount-input');
+
+        function updateSellProfitPreview() {
+            const item = inventory.find(i => i.id === itemToSellId);
+            if (!item) return;
+            const netWeight = Math.max(0, (Number(item.grossWeight) || 0) - (Number(item.stoneWeight) || 0));
+            const totalCost = netWeight * (Number(item.costPerGram) || 0);
+            const amount = parseFloat(sellAmountInput.value) || 0;
+            const profit = amount - totalCost;
+            const el = document.getElementById('sell-profit-preview');
+            if (el) {
+                el.textContent = (profit >= 0 ? '+' : '') + fmtMoney(profit);
+                el.className = `font-semibold ${profit >= 0 ? 'text-emerald-400' : 'text-red-400'}`;
+            }
+        }
+
+        function closeSellModal() {
+            itemToSellId = null;
+            sellModal.classList.add('hidden');
+            sellModal.classList.remove('flex');
+        }
+
+        document.getElementById('close-sell-modal-btn').addEventListener('click', closeSellModal);
+        document.getElementById('sell-cancel-btn').addEventListener('click', closeSellModal);
+        sellAmountInput.addEventListener('input', updateSellProfitPreview);
+
+        sellForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const item = inventory.find(i => i.id === itemToSellId);
+            if (!item) return closeSellModal();
+            const actualSalePrice = parseFloat(sellAmountInput.value);
+            if (isNaN(actualSalePrice) || actualSalePrice < 0) {
+                showToast('Ingresa un monto de venta válido');
+                return;
+            }
+            const userLabel = getCurrentUserLabel();
+            const now = Date.now();
+            const newHistory = appendItemHistory(item, {
+                at: now,
+                by: userLabel,
+                action: 'Venta registrada',
+                detail: `Vendida en ${fmtMoney(actualSalePrice)}`,
+                reason: ''
+            });
+            const updatedItem = {
+                ...item,
+                status: 'Vendido',
+                actualSalePrice: Number(actualSalePrice.toFixed(2)),
+                soldAt: now,
+                history: newHistory
+            };
+            await saveItemToCloud(updatedItem);
+            if (!isSuperUser()) {
+                await saveAuditLogToCloud({
+                    id: 'audit-' + now,
+                    category: 'ventas',
+                    action: 'Venta registrada',
+                    deletedAt: now,
+                    deletedBy: userLabel,
+                    itemName: item.name || 'Pieza',
+                    itemStatus: 'Vendido',
+                    amount: Number(actualSalePrice.toFixed(2)),
+                    reason: `Vendida en ${fmtMoney(actualSalePrice)}`,
+                    justification: ''
+                });
+            }
+            closeSellModal();
+            showToast(`"${item.name}" vendida en ${fmtMoney(actualSalePrice)}`);
+        });
+
+        window.toggleSoldStatus = async function(id) {
+            const item = inventory.find(i => i.id === id);
+            if (!item) return;
+
+            if (item.status === 'Vendido') {
+                const userLabel = getCurrentUserLabel();
+                const now = Date.now();
+                const newHistory = appendItemHistory(item, {
+                    at: now,
+                    by: userLabel,
+                    action: 'Reabierta (devuelta a inventario)',
+                    detail: 'Volvió al estado En Stock',
+                    reason: ''
+                });
+                const updatedItem = {
+                    ...item,
+                    status: 'En Stock',
+                    actualSalePrice: null,
+                    soldAt: null,
+                    history: newHistory
+                };
+                await saveItemToCloud(updatedItem);
+                if (!isSuperUser()) {
+                    await saveAuditLogToCloud({
+                        id: 'audit-' + now,
+                        category: 'ventas',
+                        action: 'Venta reabierta',
+                        deletedAt: now,
+                        deletedBy: userLabel,
+                        itemName: item.name || 'Pieza',
+                        itemStatus: 'En Stock',
+                        amount: Number(item.actualSalePrice || 0),
+                        reason: 'Devuelta a En Stock',
+                        justification: ''
+                    });
+                }
+                showToast(`"${item.name}" regresó a En Stock`);
+                return;
+            }
+
+            // Abrir modal para ingresar el monto real de venta
+            itemToSellId = id;
+            const m = calcItemMetrics(item);
+            document.getElementById('sell-item-name').textContent = item.name || 'Pieza';
+            document.getElementById('sell-item-cost-info').textContent = `Costo: ${fmtMoney(m.totalCost)} • Sugerido: ${fmtMoney(m.salePrice)}`;
+            sellAmountInput.value = m.salePrice.toFixed(2);
+            updateSellProfitPreview();
+            sellModal.classList.remove('hidden');
+            sellModal.classList.add('flex');
+            setTimeout(() => sellAmountInput.focus(), 50);
+        };
+
         const LOCAL_KEYS = {
             inventory: 'calypel_inventory_v1',
             rates: 'calypel_rates_v1',
+            audit: 'calypel_audit_v1',
             users: 'calypel_users_v1',
             session: 'calypel_session_v1'
         };
@@ -977,6 +1248,10 @@
                 } else {
                     inventory = [...sampleItems];
                     saveToLocalInventory();
+                }
+                const savedAudit = localStorage.getItem(LOCAL_KEYS.audit);
+                if (savedAudit) {
+                    auditLogs = JSON.parse(savedAudit);
                 }
             } catch (err) {
                 console.warn('Error leyendo datos locales:', err);
@@ -1031,6 +1306,14 @@
             }
         }
 
+        function saveToLocalAudit() {
+            try {
+                localStorage.setItem(LOCAL_KEYS.audit, JSON.stringify(auditLogs));
+            } catch (err) {
+                console.warn('Error guardando auditoría local:', err);
+            }
+        }
+
         async function initFirebase() {
             try {
                 const defaultFirebaseConfig = {
@@ -1062,18 +1345,11 @@
                 useCloud = true;
                 setSyncStatus(true, 'Guardado en la nube activo');
 
-                // Escuchar tarifas (6 segmentos válidos en Firestore)
                 const ratesDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'rates');
                 onSnapshot(ratesDocRef, (snap) => {
                     if (snap.exists()) {
                         const data = snap.data();
-                        if (data.joya) {
-                            rates = { ...rates, ...data.joya };
-                        } else {
-                            KARATS.forEach(k => {
-                                if (data[k] !== undefined) rates[k] = Number(data[k]);
-                            });
-                        }
+                        if (data.joya) rates = { ...rates, ...data.joya };
                         if (data.chatarra) scrapRates = { ...scrapRates, ...data.chatarra };
                         if (data.ventaJoya) saleRates = { ...saleRates, ...data.ventaJoya };
                         if (data.ventaChatarra) scrapSaleRates = { ...scrapSaleRates, ...data.ventaChatarra };
@@ -1081,16 +1357,13 @@
                         renderRates();
                         renderAll();
                     } else {
-                        setDoc(ratesDocRef, { joya: rates, chatarra: scrapRates, ventaJoya: saleRates, ventaChatarra: scrapSaleRates }).catch((err) => {
-                            console.error('Error inicializando tarifas:', err);
-                        });
+                        setDoc(ratesDocRef, { joya: rates, chatarra: scrapRates, ventaJoya: saleRates, ventaChatarra: scrapSaleRates }).catch(() => {});
                     }
                 }, (err) => {
                     console.error('Error escuchando tarifas:', err);
                     setSyncStatus(false, 'Error de permisos en la nube');
                 });
 
-                // Escuchar inventario
                 const itemsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'inventory');
                 onSnapshot(itemsColRef, (snapshot) => {
                     if (snapshot.empty) {
@@ -1125,6 +1398,19 @@
                             setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'users', def.id), def).catch(() => {});
                         });
                     }
+                }, () => {});
+
+                // Escuchar registro de auditoría (eliminaciones de usuarios reales)
+                const auditColRef = collection(db, 'artifacts', appId, 'public', 'data', 'audit_logs');
+                onSnapshot(auditColRef, (snapshot) => {
+                    if (!snapshot.empty) {
+                        auditLogs = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                        auditLogs.sort((a, b) => (b.deletedAt || 0) - (a.deletedAt || 0));
+                        saveToLocalAudit();
+                    } else {
+                        auditLogs = [];
+                    }
+                    renderAuditLogs();
                 }, () => {});
 
             } catch (e) {
@@ -1181,6 +1467,19 @@
             }
         }
 
+        async function saveAuditLogToCloud(entry) {
+            auditLogs.unshift(entry);
+            saveToLocalAudit();
+            renderAuditLogs();
+
+            if (!useCloud || !currentUser) return;
+            try {
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'audit_logs', entry.id), entry);
+            } catch (e) {
+                console.error('Error guardando auditoría:', e);
+            }
+        }
+
         async function saveUserToCloud(userObj) {
             const idx = appUsers.findIndex(u => u.id === userObj.id);
             if (idx >= 0) appUsers[idx] = userObj; else appUsers.push(userObj);
@@ -1205,12 +1504,21 @@
         // ==========================================
         function updateAuthUI() {
             const overlay = document.getElementById('login-overlay');
+            const usersNavBtn = document.getElementById('nav-usuarios-btn');
             if (activeSessionUser) {
                 overlay.classList.add('hidden');
                 document.getElementById('active-user-name').textContent = activeSessionUser.name;
                 document.getElementById('active-user-role').textContent = activeSessionUser.role;
+                if (usersNavBtn) {
+                    usersNavBtn.classList.toggle('hidden', !isSuperUser());
+                }
+                const usuariosTab = document.getElementById('tab-usuarios');
+                if (!isSuperUser() && usuariosTab && !usuariosTab.classList.contains('hidden')) {
+                    window.switchTab('inicio');
+                }
             } else {
                 overlay.classList.remove('hidden');
+                if (usersNavBtn) usersNavBtn.classList.add('hidden');
             }
         }
 
@@ -1273,6 +1581,7 @@
 
         document.getElementById('user-form').addEventListener('submit', async (e) => {
             e.preventDefault();
+            if (!isSuperUser()) return showToast('No tienes permisos para crear usuarios');
             const name = document.getElementById('new-user-name').value.trim();
             const username = document.getElementById('new-user-username').value.trim().toLowerCase();
             const pass = document.getElementById('new-user-pass').value;
@@ -1495,22 +1804,19 @@
                         <td class="px-3 py-3 text-center">${getStatusBadge(item.status)}</td>
                         <td class="px-4 py-3 text-right">
                             <div class="inline-flex items-center gap-1.5">
-                                ${item.status !== 'Vendido'
-                                    ? `<button onclick="toggleSoldStatus('${item.id}')" title="Marcar como Vendido" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 transition-colors">
-                                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
-                                        <span>Vender</span>
-                                    </button>`
-                                    : `<button onclick="toggleSoldStatus('${item.id}')" title="Revertir a En Stock" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-neutral-800 hover:bg-neutral-700 text-neutral-300 border border-neutral-700 transition-colors">
-                                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                                        <span>Reabrir</span>
-                                    </button>`
-                                }
+                                <button onclick="toggleSoldStatus('${item.id}')" title="Marcar como Vendido" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 transition-colors">
+                                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                                    <span>Vender</span>
+                                </button>
+                                <button onclick="openHistoryModal('${item.id}')" title="Ver historial de cambios" class="p-1.5 rounded-lg text-neutral-400 hover:text-sky-400 hover:bg-sky-500/10 transition-colors">
+                                    <i data-lucide="history" class="w-3.5 h-3.5"></i>
+                                </button>
                                 <button onclick="openEditModal('${item.id}')" title="Editar" class="p-1.5 rounded-lg text-neutral-400 hover:text-gold hover:bg-gold/10 transition-colors">
                                     <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                                 </button>
-                                <button onclick="promptDelete('${item.id}')" title="Eliminar" class="p-1.5 rounded-lg text-neutral-400 hover:text-red-400 hover:bg-red-500/10 transition-colors">
+                                ${isSuperUser() ? `<button onclick="promptDelete('${item.id}')" title="Eliminar" class="p-1.5 rounded-lg text-neutral-400 hover:text-red-400 hover:bg-red-500/10 transition-colors">
                                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                                </button>
+                                </button>` : ''}
                             </div>
                         </td>
                     </tr>
@@ -1520,46 +1826,108 @@
             lucide.createIcons();
         }
 
-        function renderSales() {
-            const soldItems = inventory.filter(i => i.status === 'Vendido');
-            let totalRev = 0;
-            let totalProfit = 0;
+        function getCurrentUserLabel() {
+            return activeSessionUser ? `${activeSessionUser.name} (${activeSessionUser.username})` : 'Usuario';
+        }
 
-            soldItems.forEach(item => {
-                const m = calcItemMetrics(item);
-                totalRev += m.salePrice;
-                totalProfit += m.profit;
-            });
+        function appendItemHistory(item, entry) {
+            const hist = Array.isArray(item.history) ? [...item.history] : [];
+            hist.unshift(entry);
+            return hist;
+        }
 
-            document.getElementById('sales-total-rev').textContent = fmtMoney(totalRev);
-            document.getElementById('sales-total-profit').textContent = fmtMoney(totalProfit);
-            document.getElementById('sales-total-count').textContent = soldItems.length;
+        const historyModal = document.getElementById('history-modal');
+        function closeHistoryModal() {
+            historyModal.classList.add('hidden');
+            historyModal.classList.remove('flex');
+        }
+        document.getElementById('close-history-modal-btn').addEventListener('click', closeHistoryModal);
+        document.getElementById('history-ok-btn').addEventListener('click', closeHistoryModal);
 
-            const tbody = document.getElementById('sales-history-tbody');
-            if (soldItems.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="px-5 py-8 text-center text-neutral-500 text-xs">Aún no hay piezas marcadas como vendidas.</td></tr>`;
-                return;
-            }
+        window.openHistoryModal = function(id) {
+            const item = inventory.find(i => i.id === id);
+            if (!item) return;
+            document.getElementById('history-modal-subtitle').textContent = item.name || 'Prenda';
+            const body = document.getElementById('history-modal-body');
+            const hist = Array.isArray(item.history) && item.history.length > 0
+                ? item.history
+                : [{ at: item.createdAt || Date.now(), by: 'Registro inicial', action: 'Agregada al inventario', detail: `Peso: ${fmtGrams(item.grossWeight)} • Costo/g: ${fmtMoney(item.costPerGram)}`, reason: '' }];
 
-            tbody.innerHTML = soldItems.map(item => {
-                const m = calcItemMetrics(item);
+            body.innerHTML = hist.map(h => {
+                const dt = new Date(h.at || Date.now());
+                const dateStr = `${formatSaleDate(dt.getTime())}, ${dt.toLocaleTimeString('es-SV', { hour: '2-digit', minute: '2-digit' })}`;
                 return `
-                    <tr class="hover:bg-neutral-800/30 transition-colors">
-                        <td class="px-5 py-3.5 font-medium text-white">${item.name}</td>
-                        <td class="px-4 py-3.5 text-gold font-semibold">${item.karat}</td>
-                        <td class="px-4 py-3.5 text-right text-neutral-300">${fmtGrams(m.netWeight)}</td>
-                        <td class="px-4 py-3.5 text-right text-neutral-400">${fmtMoney(m.totalCost)}</td>
-                        <td class="px-4 py-3.5 text-right font-semibold text-white">${fmtMoney(m.salePrice)}</td>
-                        <td class="px-4 py-3.5 text-right text-emerald-400 font-semibold">+${fmtMoney(m.profit)}</td>
-                        <td class="px-5 py-3.5 text-center">
-                            <button onclick="toggleSoldStatus('${item.id}')" title="Devolver al inventario (En Stock)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-neutral-800 hover:bg-neutral-700 text-neutral-300 border border-neutral-700 transition-colors">
-                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                                <span>Reabrir</span>
-                            </button>
-                        </td>
-                    </tr>
+                    <div class="bg-obsidian border border-neutral-800 rounded-xl p-3.5 space-y-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-semibold text-gold">${h.action || 'Movimiento'}</span>
+                            <span class="text-[11px] text-neutral-500">${dateStr}</span>
+                        </div>
+                        <p class="text-xs text-neutral-300">Por: <strong class="text-white">${h.by || 'Usuario'}</strong></p>
+                        ${h.detail ? `<p class="text-xs text-neutral-400">${h.detail}</p>` : ''}
+                        ${h.reason ? `<p class="text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-lg px-2.5 py-1.5 mt-1"><strong>Motivo:</strong> ${h.reason}</p>` : ''}
+                    </div>
                 `;
             }).join('');
+
+            historyModal.classList.remove('hidden');
+            historyModal.classList.add('flex');
+        };
+
+        function renderAuditLogs() {
+            const invTbody = document.getElementById('audit-inv-tbody');
+            const invCount = document.getElementById('audit-inv-count');
+            const salesTbody = document.getElementById('audit-sales-tbody');
+            const salesCount = document.getElementById('audit-sales-count');
+            if (!invTbody || !salesTbody) return;
+
+            const invLogs = auditLogs.filter(l => (l.category || (l.itemStatus === 'Vendido' ? 'ventas' : 'inventario')) === 'inventario');
+            const salesLogs = auditLogs.filter(l => (l.category || (l.itemStatus === 'Vendido' ? 'ventas' : 'inventario')) === 'ventas');
+
+            if (invCount) invCount.textContent = `${invLogs.length} ${invLogs.length === 1 ? 'registro' : 'registros'}`;
+            if (salesCount) salesCount.textContent = `${salesLogs.length} ${salesLogs.length === 1 ? 'registro' : 'registros'}`;
+
+            if (invLogs.length === 0) {
+                invTbody.innerHTML = `<tr><td colspan="5" class="px-5 py-6 text-center text-neutral-500 text-xs">No hay movimientos registrados en Inventario.</td></tr>`;
+            } else {
+                invTbody.innerHTML = invLogs.map(log => {
+                    const dt = new Date(log.deletedAt || Date.now());
+                    const dateStr = `${formatSaleDate(dt.getTime())}, ${dt.toLocaleTimeString('es-SV', { hour: '2-digit', minute: '2-digit' })}`;
+                    const reasonText = log.justification
+                        ? `<span class="font-semibold text-red-400">Otro:</span> ${log.justification}`
+                        : `<span class="text-neutral-200">${log.reason || 'Sin detalle'}</span>`;
+                    return `
+                        <tr class="hover:bg-neutral-800/30 transition-colors">
+                            <td class="px-5 py-3 text-neutral-400 whitespace-nowrap">${dateStr}</td>
+                            <td class="px-4 py-3 text-gold font-medium whitespace-nowrap">${log.deletedBy || 'Usuario'}</td>
+                            <td class="px-4 py-3 text-xs font-semibold text-white whitespace-nowrap">${log.action || 'Eliminación'}</td>
+                            <td class="px-4 py-3 text-white font-medium">${log.itemName || 'Pieza'}</td>
+                            <td class="px-5 py-3 text-xs">${reasonText}</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            if (salesLogs.length === 0) {
+                salesTbody.innerHTML = `<tr><td colspan="6" class="px-5 py-6 text-center text-neutral-500 text-xs">No hay movimientos registrados en Ventas.</td></tr>`;
+            } else {
+                salesTbody.innerHTML = salesLogs.map(log => {
+                    const dt = new Date(log.deletedAt || Date.now());
+                    const dateStr = `${formatSaleDate(dt.getTime())}, ${dt.toLocaleTimeString('es-SV', { hour: '2-digit', minute: '2-digit' })}`;
+                    const reasonText = log.justification
+                        ? `<span class="font-semibold text-red-400">Otro:</span> ${log.justification}`
+                        : `<span class="text-neutral-200">${log.reason || 'Sin detalle'}</span>`;
+                    return `
+                        <tr class="hover:bg-neutral-800/30 transition-colors">
+                            <td class="px-5 py-3 text-neutral-400 whitespace-nowrap">${dateStr}</td>
+                            <td class="px-4 py-3 text-emerald-400 font-medium whitespace-nowrap">${log.deletedBy || 'Usuario'}</td>
+                            <td class="px-4 py-3 text-xs font-semibold text-white whitespace-nowrap">${log.action || 'Eliminación'}</td>
+                            <td class="px-4 py-3 text-white font-medium">${log.itemName || 'Pieza'}</td>
+                            <td class="px-4 py-3 text-right text-neutral-300">${fmtMoney(log.amount || 0)}</td>
+                            <td class="px-5 py-3 text-xs">${reasonText}</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
         }
 
         function renderAll() {
@@ -1567,20 +1935,198 @@
             renderRecentInventory();
             renderFullInventory();
             renderSales();
+            renderAuditLogs();
+            lucide.createIcons();
+        }
+
+        const MONTH_NAMES_ES = [
+            'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+            'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+        ];
+        const MONTH_SHORT_ES = [
+            'Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun',
+            'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'
+        ];
+
+        function getSaleTimestamp(item) {
+            return Number(item.soldAt || item.createdAt || Date.now());
+        }
+
+        function getMonthKey(ts) {
+            const d = new Date(ts);
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            return `${y}-${m}`;
+        }
+
+        function formatMonthLabel(monthKey) {
+            const [y, m] = monthKey.split('-').map(Number);
+            return `${MONTH_NAMES_ES[(m || 1) - 1]} ${y}`;
+        }
+
+        function formatSaleDate(ts) {
+            const d = new Date(ts);
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${day} ${MONTH_SHORT_ES[d.getMonth()]} ${d.getFullYear()}`;
+        }
+
+        window.setSalesMonthFilter = function(monthKey) {
+            selectedSalesMonth = monthKey || 'ALL';
+            renderSales();
+        };
+
+        function renderSales() {
+            const allSold = inventory.filter(i => i.status === 'Vendido');
+
+            // Agrupar todas las ventas por mes (YYYY-MM)
+            const groupsMap = new Map();
+            allSold.forEach(item => {
+                const ts = getSaleTimestamp(item);
+                const key = getMonthKey(ts);
+                if (!groupsMap.has(key)) groupsMap.set(key, []);
+                groupsMap.get(key).push({ ...item, _saleTs: ts });
+            });
+
+            // Ordenar meses del más reciente al más antiguo
+            const sortedMonths = Array.from(groupsMap.keys()).sort((a, b) => b.localeCompare(a));
+
+            // Si el mes seleccionado ya no existe (ej. se reabrió la única pieza de ese mes), volver a ALL
+            if (selectedSalesMonth !== 'ALL' && !groupsMap.has(selectedSalesMonth)) {
+                selectedSalesMonth = 'ALL';
+            }
+
+            // Actualizar selector desplegable
+            const selectEl = document.getElementById('sales-month-select');
+            if (selectEl) {
+                selectEl.innerHTML = `<option value="ALL">Todos los meses</option>` +
+                    sortedMonths.map(k => `<option value="${k}">${formatMonthLabel(k)}</option>`).join('');
+                selectEl.value = selectedSalesMonth;
+                selectEl.onchange = (e) => window.setSalesMonthFilter(e.target.value);
+            }
+
+            // Actualizar pestañas rápidas (pills)
+            const pillsEl = document.getElementById('sales-month-pills');
+            if (pillsEl) {
+                const allBtnCls = selectedSalesMonth === 'ALL'
+                    ? 'bg-gold text-obsidian font-semibold border-gold'
+                    : 'bg-charcoal text-neutral-300 border-neutral-800 hover:border-gold/50';
+                let pillsHtml = `<button type="button" onclick="setSalesMonthFilter('ALL')" class="px-3.5 py-1.5 rounded-xl text-xs border transition-colors ${allBtnCls}">Todos</button>`;
+                sortedMonths.forEach(k => {
+                    const cls = selectedSalesMonth === k
+                        ? 'bg-gold text-obsidian font-semibold border-gold'
+                        : 'bg-charcoal text-neutral-300 border-neutral-800 hover:border-gold/50';
+                    pillsHtml += `<button type="button" onclick="setSalesMonthFilter('${k}')" class="px-3.5 py-1.5 rounded-xl text-xs border transition-colors ${cls}">${formatMonthLabel(k)}</button>`;
+                });
+                pillsEl.innerHTML = pillsHtml;
+            }
+
+            // Calcular KPIs según el filtro activo
+            const visibleMonths = selectedSalesMonth === 'ALL' ? sortedMonths : [selectedSalesMonth];
+            const filteredSold = visibleMonths.flatMap(k => groupsMap.get(k) || []);
+
+            let totalRev = 0;
+            let totalProfit = 0;
+            filteredSold.forEach(item => {
+                const m = calcItemMetrics(item);
+                totalRev += m.salePrice;
+                totalProfit += m.profit;
+            });
+
+            document.getElementById('sales-total-rev').textContent = fmtMoney(totalRev);
+            document.getElementById('sales-total-profit').textContent = fmtMoney(totalProfit);
+            document.getElementById('sales-total-count').textContent = filteredSold.length;
+
+            const container = document.getElementById('sales-months-container');
+            if (!container) return;
+
+            if (filteredSold.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-charcoal card-border rounded-2xl p-10 text-center text-neutral-500 text-xs">
+                        Aún no hay piezas marcadas como vendidas${selectedSalesMonth !== 'ALL' ? ' en ' + formatMonthLabel(selectedSalesMonth) : ''}.
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = visibleMonths.map(monthKey => {
+                const monthItems = (groupsMap.get(monthKey) || []).slice().sort((a, b) => b._saleTs - a._saleTs);
+                let monthRev = 0;
+                let monthProfit = 0;
+                monthItems.forEach(item => {
+                    const m = calcItemMetrics(item);
+                    monthRev += m.salePrice;
+                    monthProfit += m.profit;
+                });
+
+                const rowsHtml = monthItems.map(item => {
+                    const m = calcItemMetrics(item);
+                    return `
+                        <tr class="hover:bg-neutral-800/30 transition-colors">
+                            <td class="px-5 py-3.5 text-neutral-400 whitespace-nowrap">${formatSaleDate(item._saleTs)}</td>
+                            <td class="px-4 py-3.5 font-medium text-white">${item.name}</td>
+                            <td class="px-4 py-3.5 text-gold font-semibold">${item.karat}</td>
+                            <td class="px-4 py-3.5 text-right text-neutral-300">${fmtGrams(m.netWeight)}</td>
+                            <td class="px-4 py-3.5 text-right text-neutral-400">${fmtMoney(m.totalCost)}</td>
+                            <td class="px-4 py-3.5 text-right font-semibold text-white">${fmtMoney(m.salePrice)}</td>
+                            <td class="px-4 py-3.5 text-right text-emerald-400 font-semibold">+${fmtMoney(m.profit)}</td>
+                            <td class="px-5 py-3.5 text-center whitespace-nowrap">
+                                <div class="inline-flex items-center gap-1.5">
+                                    <button onclick="toggleSoldStatus('${item.id}')" title="Devolver al inventario (En Stock)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-neutral-800 hover:bg-neutral-700 text-neutral-300 border border-neutral-700 transition-colors">
+                                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                                        <span>Reabrir</span>
+                                    </button>
+                                    <button onclick="promptDelete('${item.id}')" title="Eliminar venta" class="p-1.5 rounded-lg text-neutral-400 hover:text-red-400 hover:bg-red-500/10 transition-colors">
+                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="bg-charcoal card-border rounded-2xl overflow-hidden">
+                        <div class="px-5 py-3.5 bg-gradient-to-r from-gold/15 via-gold/5 to-transparent border-b border-neutral-800/80 flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-gold">
+                                <i data-lucide="calendar" class="w-4 h-4"></i>
+                                <span class="uppercase tracking-wider">${formatMonthLabel(monthKey)}</span>
+                                <span class="text-neutral-400 font-normal">— ${monthItems.length} ${monthItems.length === 1 ? 'pieza' : 'piezas'}</span>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-3 text-xs">
+                                <span class="text-neutral-300">Total Venta: <strong class="text-white">${fmtMoney(monthRev)}</strong></span>
+                                <span class="text-neutral-300">Ganancia: <strong class="text-emerald-400">+${fmtMoney(monthProfit)}</strong></span>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs sm:text-sm">
+                                <thead class="bg-obsidian/60 text-neutral-400 uppercase text-[11px] tracking-wider border-b border-neutral-800">
+                                    <tr>
+                                        <th class="px-5 py-3 font-medium">Fecha</th>
+                                        <th class="px-4 py-3 font-medium">Producto</th>
+                                        <th class="px-4 py-3 font-medium">Kilataje</th>
+                                        <th class="px-4 py-3 font-medium text-right">Peso Neto</th>
+                                        <th class="px-4 py-3 font-medium text-right">Costo</th>
+                                        <th class="px-4 py-3 font-medium text-right">Venta</th>
+                                        <th class="px-4 py-3 font-medium text-right">Ganancia</th>
+                                        <th class="px-5 py-3 font-medium text-center">Acción</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-neutral-800/60">
+                                    ${rowsHtml}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
             lucide.createIcons();
         }
 
         // ==========================================
         // MARCAR COMO VENDIDO / REABRIR (1 CLIC)
         // ==========================================
-        window.toggleSoldStatus = async function(id) {
-            const item = inventory.find(i => i.id === id);
-            if (!item) return;
-            const newStatus = item.status === 'Vendido' ? 'En Stock' : 'Vendido';
-            const updatedItem = { ...item, status: newStatus };
-            await saveItemToCloud(updatedItem);
-            showToast(newStatus === 'Vendido' ? `"${item.name}" marcada como Vendida` : `"${item.name}" regresó a En Stock`);
-        };
+        // (La versión con modal de negociación está definida más arriba)
 
         // ==========================================
         // SIMULADOR DE COMPRAS (JOYA / CHATARRA)
@@ -1737,6 +2283,10 @@
         // NAVEGACIÓN ENTRE PESTAÑAS
         // ==========================================
         window.switchTab = function(tabName) {
+            if (tabName === 'usuarios' && !isSuperUser()) {
+                showToast('Acceso exclusivo para administración de pruebas');
+                return;
+            }
             document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
             const target = document.getElementById(`tab-${tabName}`);
             if (target) target.classList.remove('hidden');
@@ -1754,6 +2304,7 @@
                 inventario: ['Inventario', 'Control completo de piezas, pesos netos y valuaciones'],
                 calculadora: ['Simulador de Compras', 'Configura tarifas por gramo y simula compras de joya o chatarra'],
                 ventas: ['Ventas', 'Historial de piezas vendidas y ganancias realizadas'],
+                auditoria: ['Auditoría', 'Registro completo de movimientos en Inventario y Ventas'],
                 usuarios: ['Usuarios', 'Administra los accesos y roles de tu equipo']
             };
             if (titles[tabName]) {
@@ -1782,8 +2333,41 @@
         // ELIMINACIÓN CON MODAL PERSONALIZADO
         // ==========================================
         const confirmModal = document.getElementById('confirm-modal');
+        const deleteReasonWrapper = document.getElementById('delete-reason-wrapper');
+        const deleteReasonSelect = document.getElementById('delete-reason-select');
+        const deleteJustificationWrapper = document.getElementById('delete-justification-wrapper');
+        const deleteJustificationInput = document.getElementById('delete-justification-input');
+        const deleteJustificationError = document.getElementById('delete-justification-error');
+        const confirmModalDesc = document.getElementById('confirm-modal-desc');
+
+        if (deleteReasonSelect) {
+            deleteReasonSelect.addEventListener('change', () => {
+                const isOther = deleteReasonSelect.value === 'Otro';
+                if (deleteJustificationWrapper) deleteJustificationWrapper.classList.toggle('hidden', !isOther);
+                if (deleteJustificationError) deleteJustificationError.classList.add('hidden');
+            });
+        }
+
         window.promptDelete = function(id) {
+            const targetItem = inventory.find(i => i.id === id);
+            const isSale = Boolean(targetItem && targetItem.status === 'Vendido');
+            if (!isSale && !isSuperUser()) {
+                showToast('No tienes permisos para eliminar piezas del inventario');
+                return;
+            }
             itemToDeleteId = id;
+            const superMode = isSuperUser();
+            if (deleteReasonWrapper) deleteReasonWrapper.classList.toggle('hidden', superMode);
+            if (confirmModalDesc) {
+                confirmModalDesc.textContent = superMode
+                    ? 'Modo pruebas activo: se eliminará por completo sin dejar registro.'
+                    : 'Esta acción quedará registrada en la auditoría con tu usuario y el motivo.';
+            }
+            if (deleteReasonSelect) deleteReasonSelect.value = 'Error de registro';
+            if (deleteJustificationWrapper) deleteJustificationWrapper.classList.add('hidden');
+            if (deleteJustificationInput) deleteJustificationInput.value = '';
+            if (deleteJustificationError) deleteJustificationError.classList.add('hidden');
+
             confirmModal.classList.remove('hidden');
             confirmModal.classList.add('flex');
         };
@@ -1793,10 +2377,50 @@
             confirmModal.classList.remove('flex');
         });
         document.getElementById('confirm-delete-btn').addEventListener('click', async () => {
-            if (itemToDeleteId) {
-                await deleteItemFromCloud(itemToDeleteId);
-                showToast('Pieza eliminada');
+            if (!itemToDeleteId) return;
+            const targetItem = inventory.find(i => i.id === itemToDeleteId);
+            const superMode = isSuperUser();
+            const isSale = Boolean(targetItem && targetItem.status === 'Vendido');
+
+            if (!superMode) {
+                const reason = deleteReasonSelect ? deleteReasonSelect.value : 'Error de registro';
+                const justification = deleteJustificationInput ? deleteJustificationInput.value.trim() : '';
+                if (reason === 'Otro' && !justification) {
+                    if (deleteJustificationError) deleteJustificationError.classList.remove('hidden');
+                    return;
+                }
+                if (targetItem) {
+                    const m = calcItemMetrics(targetItem);
+                    await saveAuditLogToCloud({
+                        id: 'audit-' + Date.now(),
+                        category: isSale ? 'ventas' : 'inventario',
+                        action: isSale ? 'Venta eliminada' : 'Prenda eliminada',
+                        deletedAt: Date.now(),
+                        deletedBy: activeSessionUser ? `${activeSessionUser.name} (${activeSessionUser.username})` : 'Usuario',
+                        itemName: targetItem.name || 'Pieza',
+                        itemStatus: targetItem.status || '',
+                        amount: isSale ? m.salePrice : m.totalCost,
+                        reason,
+                        justification: reason === 'Otro' ? justification : ''
+                    });
+                }
             }
+
+            if (isSale) {
+                // Si se elimina desde Ventas, la pieza vuelve al inventario como En Stock
+                const restoredItem = {
+                    ...targetItem,
+                    status: 'En Stock',
+                    actualSalePrice: null,
+                    soldAt: null
+                };
+                await saveItemToCloud(restoredItem);
+                showToast(superMode ? 'Venta eliminada — pieza devuelta al inventario' : 'Venta eliminada, registrada en auditoría y devuelta al inventario');
+            } else {
+                await deleteItemFromCloud(itemToDeleteId);
+                showToast(superMode ? 'Eliminado por completo (sin registro)' : 'Pieza eliminada y registrada en auditoría');
+            }
+
             itemToDeleteId = null;
             confirmModal.classList.add('hidden');
             confirmModal.classList.remove('flex');
@@ -1918,6 +2542,9 @@
             itemNameManuallyEdited = false;
             document.getElementById('edit-item-id').value = '';
             document.getElementById('modal-title').textContent = 'Registrar Nueva Pieza';
+            document.getElementById('edit-reason-wrapper').classList.add('hidden');
+            document.getElementById('edit-reason-error').classList.add('hidden');
+            document.getElementById('edit-reason-input').value = '';
             document.getElementById('item-type').value = 'Joya';
             document.getElementById('item-category').value = 'Cadena';
             document.getElementById('item-weave').value = 'Cubano';
@@ -1940,6 +2567,9 @@
 
             document.getElementById('edit-item-id').value = item.id;
             document.getElementById('modal-title').textContent = 'Editar Pieza';
+            document.getElementById('edit-reason-wrapper').classList.remove('hidden');
+            document.getElementById('edit-reason-error').classList.add('hidden');
+            document.getElementById('edit-reason-input').value = '';
             document.getElementById('item-name').value = item.name || '';
             document.getElementById('item-type').value = typeVal;
             document.getElementById('item-category').value = item.category || 'Anillo';
@@ -2021,6 +2651,14 @@
             e.preventDefault();
             const existingId = document.getElementById('edit-item-id').value;
             const existing = existingId ? inventory.find(i => i.id === existingId) : null;
+            const editReason = document.getElementById('edit-reason-input').value.trim();
+
+            if (existingId && !editReason) {
+                document.getElementById('edit-reason-error').classList.remove('hidden');
+                return;
+            }
+            document.getElementById('edit-reason-error').classList.add('hidden');
+
             const typeVal = document.getElementById('item-type').value;
             const categoryVal = typeVal === 'Joya' ? document.getElementById('item-category').value : '';
             const weaveVal = (typeVal === 'Joya' && WEAVE_CATEGORIES.includes(categoryVal)) ? document.getElementById('item-weave').value : '';
@@ -2032,25 +2670,75 @@
             const totalCost = netWeight * costPerGram;
             const saleTotal = netWeight * salePerGram;
             const marginPercent = totalCost > 0 ? ((saleTotal - totalCost) / totalCost) * 100 : 0;
+            const newName = document.getElementById('item-name').value.trim();
+            const newKarat = document.getElementById('item-karat').value;
+            const now = Date.now();
+            const userLabel = getCurrentUserLabel();
+
+            let historyList = existing && Array.isArray(existing.history) ? [...existing.history] : [];
+            let changeSummary = '';
+
+            if (existing) {
+                const diffs = [];
+                if ((existing.name || '') !== newName) diffs.push(`Nombre: "${existing.name}" → "${newName}"`);
+                if ((existing.karat || '') !== newKarat) diffs.push(`Kilataje: ${existing.karat} → ${newKarat}`);
+                if (Number(existing.grossWeight || 0) !== grossWeight) diffs.push(`Peso bruto: ${fmtGrams(existing.grossWeight)} → ${fmtGrams(grossWeight)}`);
+                if (Number(existing.stoneWeight || 0) !== stoneWeight) diffs.push(`Piedra: ${fmtGrams(existing.stoneWeight)} → ${fmtGrams(stoneWeight)}`);
+                if (Number(existing.costPerGram || 0) !== costPerGram) diffs.push(`Costo/g: ${fmtMoney(existing.costPerGram)} → ${fmtMoney(costPerGram)}`);
+                changeSummary = diffs.length > 0 ? diffs.join(' • ') : 'Actualización de datos';
+
+                historyList.unshift({
+                    at: now,
+                    by: userLabel,
+                    action: 'Edición de prenda',
+                    detail: changeSummary,
+                    reason: editReason
+                });
+            } else {
+                historyList.unshift({
+                    at: now,
+                    by: userLabel,
+                    action: 'Agregada al inventario',
+                    detail: `Peso: ${fmtGrams(grossWeight)} • Costo/g: ${fmtMoney(costPerGram)} • ${newKarat}`,
+                    reason: ''
+                });
+            }
 
             const itemData = {
-                id: existingId || ('item-' + Date.now()),
-                name: document.getElementById('item-name').value.trim(),
+                id: existingId || ('item-' + now),
+                name: newName,
                 type: typeVal,
                 category: categoryVal,
                 weave: weaveVal,
-                karat: document.getElementById('item-karat').value,
+                karat: newKarat,
                 status: existing ? (existing.status || 'En Stock') : 'En Stock',
                 grossWeight,
                 stoneWeight,
                 costPerGram,
                 marginPercent: Number(marginPercent.toFixed(2)),
-                createdAt: existing ? (existing.createdAt || Date.now()) : Date.now()
+                history: historyList,
+                createdAt: existing ? (existing.createdAt || now) : now
             };
 
             await saveItemToCloud(itemData);
+
+            if (!isSuperUser()) {
+                await saveAuditLogToCloud({
+                    id: 'audit-' + now,
+                    category: 'inventario',
+                    action: existing ? 'Prenda editada' : 'Prenda agregada',
+                    deletedAt: now,
+                    deletedBy: userLabel,
+                    itemName: newName,
+                    itemStatus: itemData.status,
+                    amount: totalCost,
+                    reason: existing ? `${changeSummary} | Motivo: ${editReason}` : `Peso: ${fmtGrams(grossWeight)} • Costo/g: ${fmtMoney(costPerGram)}`,
+                    justification: ''
+                });
+            }
+
             closeItemModal();
-            showToast(existingId ? 'Pieza actualizada' : 'Nueva pieza registrada');
+            showToast(existingId ? 'Pieza actualizada y registrada en historial' : 'Nueva pieza registrada');
         });
 
         const autoCalcBtn = document.getElementById('auto-calc-rates-btn');

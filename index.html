@@ -1510,14 +1510,71 @@
             showToast('Datos de usuario actualizados');
         });
 
-        // ==========================================
-        // RENDERIZADO
-        // ==========================================
+        // Crear nuevo usuario (Panel de Control)
+        const userFormEl = document.getElementById('user-form');
+        if (userFormEl) {
+            userFormEl.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!isTestSuperAdmin()) {
+                    showToast('Solo prueba.adminjr puede crear usuarios');
+                    return;
+                }
+                const name = document.getElementById('new-user-name').value.trim();
+                const username = document.getElementById('new-user-username').value.trim();
+                const password = document.getElementById('new-user-password').value.trim();
+                const role = document.getElementById('new-user-role').value;
+                if (!name || !username || !password) return;
+                if (users.some(u => (u.username || '').trim().toLowerCase() === username.toLowerCase())) {
+                    showToast('Ese usuario ya existe');
+                    return;
+                }
+                users.push({
+                    id: 'u-' + Date.now(),
+                    name,
+                    username,
+                    password,
+                    role
+                });
+                await saveUsersToCloud();
+                renderUsers();
+                userFormEl.reset();
+                showToast(`Usuario "${name}" creado correctamente`);
+            });
+        }
+
+        // Cambiar categoría / rol de usuario (Panel de Control)
+        window.changeUserRole = async function(userId, newRole) {
+            if (!isTestSuperAdmin()) {
+                showToast('Solo prueba.adminjr puede cambiar roles');
+                return;
+            }
+            const idx = users.findIndex(u => u.id === userId);
+            if (idx === -1) return;
+            users[idx].role = newRole;
+            await saveUsersToCloud();
+            renderUsers();
+            showToast(`Rol de ${users[idx].name} actualizado a ${newRole}`);
+        };
+
+        // Eliminar usuario (Panel de Control)
+        window.deleteUser = async function(userId) {
+            if (!isTestSuperAdmin()) {
+                showToast('Solo prueba.adminjr puede eliminar usuarios');
+                return;
+            }
+            const target = users.find(u => u.id === userId);
+            if (!target || target.username === 'prueba.adminjr') return;
+            users = users.filter(u => u.id !== userId);
+            await saveUsersToCloud();
+            renderUsers();
+            showToast(`Usuario "${target.name}" eliminado`);
+        };
+
         function getStatusBadge(status) {
             const map = {
-                'En Stock': 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20',
-                'Reservado': 'bg-yellow-500/10 text-yellow-400 border border-yellow-500/20',
-                'Vendido': 'bg-neutral-500/10 text-neutral-400 border border-neutral-500/20'
+                'En Stock': 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30',
+                'Reservado': 'bg-gold/15 text-gold border border-gold/30',
+                'Vendido': 'bg-neutral-700/40 text-neutral-300 border border-neutral-600/40'
             };
             return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium ${map[status] || map['En Stock']}">${status}</span>`;
         }
@@ -1829,6 +1886,7 @@
             renderFullInventory();
             renderSales();
             renderAuditLogs();
+            if (isTestSuperAdmin()) renderUsers();
             lucide.createIcons();
         }
 

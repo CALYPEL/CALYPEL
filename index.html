@@ -1151,9 +1151,11 @@
             const stone = Number(item.stoneWeight) || 0;
             const netWeight = Math.max(0, gross - stone);
             const costPerGram = Number(item.costPerGram) || 0;
-            const totalCost = netWeight * costPerGram;
+            const totalCost = item.totalCost != null ? Number(item.totalCost) : (netWeight * costPerGram);
             const marginPercent = Number(item.marginPercent) || 0;
-            const suggestedSale = totalCost * (1 + marginPercent / 100);
+            const suggestedSale = item.salePerGram != null
+                ? (netWeight * Number(item.salePerGram))
+                : (totalCost * (1 + marginPercent / 100));
             const salePrice = (item.status === 'Vendido' && item.actualSalePrice != null)
                 ? Number(item.actualSalePrice)
                 : suggestedSale;
@@ -2486,7 +2488,13 @@
             manualNameEdited = true;
             const typeVal = item.type || 'Joya';
             const costPerG = Number(item.costPerGram || 0);
-            const salePerG = costPerG * (1 + (Number(item.marginPercent || 0) / 100));
+            const salePerG = item.salePerGram != null
+                ? Number(item.salePerGram)
+                : (costPerG * (1 + (Number(item.marginPercent || 0) / 100)));
+            const grossW = Number(item.grossWeight || 0);
+            const stoneW = Number(item.stoneWeight || 0);
+            const netW = Math.max(0, grossW - stoneW);
+            const exactTotalCost = item.totalCost != null ? Number(item.totalCost) : (netW * costPerG);
             document.getElementById('edit-item-id').value = item.id;
             document.getElementById('modal-title').textContent = 'Editar Pieza';
             document.getElementById('item-type').value = typeVal;
@@ -2494,10 +2502,11 @@
             document.getElementById('item-style').value = item.style || 'Cubano';
             document.getElementById('item-gold-color').value = item.goldColor || 'Amarillo';
             document.getElementById('item-karat').value = item.karat || '18K';
-            document.getElementById('item-gross').value = Number(item.grossWeight || 0).toFixed(2);
-            document.getElementById('item-stone').value = Number(item.stoneWeight || 0).toFixed(2);
+            document.getElementById('item-gross').value = grossW.toFixed(2);
+            document.getElementById('item-stone').value = stoneW.toFixed(2);
             document.getElementById('item-name').value = item.name || '';
             document.getElementById('item-cost-per-g').value = costPerG.toFixed(2);
+            document.getElementById('item-total-cost').value = exactTotalCost.toFixed(2);
             document.getElementById('item-sale-per-g').value = salePerG.toFixed(2);
             document.getElementById('edit-reason-wrapper').classList.remove('hidden');
             document.getElementById('edit-reason-input').value = '';
@@ -2505,7 +2514,7 @@
             const fundsSelEdit = document.getElementById('item-funds-select');
             if (fundsSelEdit && item.fundsSource) fundsSelEdit.value = item.fundsSource;
             toggleCategoryAndStyle();
-            updateModalPreview('rate');
+            updateModalPreview('total');
             itemModal.classList.remove('hidden');
             itemModal.classList.add('flex');
         };
@@ -2563,9 +2572,10 @@
             const grossWeight = parseFloat(document.getElementById('item-gross').value) || 0;
             const stoneWeight = parseFloat(document.getElementById('item-stone').value) || 0;
             const costPerGram = parseFloat(document.getElementById('item-cost-per-g').value) || 0;
+            const totalCostInputVal = parseFloat(document.getElementById('item-total-cost').value);
             const salePerGram = parseFloat(document.getElementById('item-sale-per-g').value) || 0;
             const netWeight = Math.max(0, grossWeight - stoneWeight);
-            const totalCost = netWeight * costPerGram;
+            const totalCost = (!isNaN(totalCostInputVal) && totalCostInputVal >= 0) ? totalCostInputVal : (netWeight * costPerGram);
             const marginPercent = totalCost > 0 ? (((netWeight * salePerGram) - totalCost) / totalCost) * 100 : 0;
 
             const history = existing && Array.isArray(existing.history) ? [...existing.history] : [];
@@ -2643,6 +2653,8 @@
                 grossWeight,
                 stoneWeight,
                 costPerGram,
+                totalCost: Number(totalCost.toFixed(2)),
+                salePerGram: Number(salePerGram.toFixed(2)),
                 fundsSource,
                 marginPercent: Number(marginPercent.toFixed(2)),
                 createdAt: existing ? (existing.createdAt || Date.now()) : Date.now(),

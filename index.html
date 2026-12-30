@@ -1376,11 +1376,13 @@
 
         document.getElementById('login-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            const u = document.getElementById('login-username').value.trim();
-            const p = document.getElementById('login-password').value;
-            const found = users.find(x => x.username === u && x.password === p);
+            const u = document.getElementById('login-username').value.trim().toLowerCase();
+            const p = document.getElementById('login-password').value.trim();
+            users = ensureDefaultUsers(users);
+            const found = users.find(x => (x.username || '').trim().toLowerCase() === u && (x.password || '') === p);
             const err = document.getElementById('login-error');
             if (!found) {
+                err.textContent = 'Usuario o contraseña incorrectos.';
                 err.classList.remove('hidden');
                 return;
             }
